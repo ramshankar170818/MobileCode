@@ -92,22 +92,37 @@
                                     <LinearItemsLayout ItemSpacing="15" Orientation="Vertical" />
                                 </CollectionView.ItemsLayout>
                                 <CollectionView.Header>
-                                    <StackLayout Padding="{OnPlatform Android='0,0,0,0', iOS='0,0,0,10'}">
-                                        <Label
-                                            FontFamily="OpenSansSemiBold"
-                                            FontSize="{OnPlatform Android='14',
-                                                                  iOS='14'}"
-                                            Text="Description"
-                                            TextColor="#AAAAAA" />
-                                        <Label
-                                            x:Name="Description"
-                                            FontFamily="OpenSansSemiBold"
-                                            FontSize="{OnPlatform Android='14',
-                                                                  iOS='14'}"
-                                            Text="{Binding PalletList.description}"
-                                            TextColor="#444444" />
-                                    </StackLayout>
-                                </CollectionView.Header>
+                            <StackLayout Padding="{OnPlatform Android='0,0,0,0', iOS='0,0,0,10'}">
+                                <StackLayout>
+                                    <Label
+                FontFamily="OpenSansSemiBold"
+                FontSize="{OnPlatform Android='14',
+                                      iOS='14'}"
+                Text="Description"
+                TextColor="#AAAAAA" />
+                                    <Label
+                x:Name="Description"
+                FontFamily="OpenSansSemiBold"
+                FontSize="{OnPlatform Android='14',
+                                      iOS='14'}"
+                Text="{Binding PalletList.description}"
+                TextColor="#444444" />
+                                </StackLayout>
+                                <!-- Quilt Count -->
+                                <StackLayout>
+                                    <Label
+            FontFamily="OpenSansSemiBold"
+            FontSize="{OnPlatform Android='14', iOS='14'}"
+            Text="Quilt Count"
+            TextColor="#AAAAAA" />
+                                    <Label
+            FontFamily="OpenSansSemiBold"
+            FontSize="{OnPlatform Android='14', iOS='14'}"
+            Text="{Binding PalletList.totalQuilts}"
+            TextColor="#444444" />
+                                </StackLayout>
+                            </StackLayout>
+                        </CollectionView.Header>
                                 <CollectionView.ItemTemplate>
                                     <DataTemplate>
                                         <StackLayout>
