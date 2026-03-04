@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QuiltsMobileApp.Views.ScanQRCodePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+    xmlns:scanditBarcode="clr-namespace:Scandit.DataCapture.Barcode.UI.Overlay;assembly=ScanditBarcodeCaptureDroid"
+    xmlns:scanditCore="clr-namespace:Scandit.DataCapture.Core.UI.Maui;assembly=ScanditCaptureCoreMaui"
+    ios:Page.UseSafeArea="true"
+    NavigationPage.HasNavigationBar="False">
+    <Grid x:Name="mainGrid">
+        <scanditCore:DataCaptureView x:Name="scanView" DataCaptureContext="{Binding DataCaptureContext}">
+            <!--<scanditBarcode:BarcodeCaptureOverlay></scanditBarcode:BarcodeCaptureOverlay>-->
+            <!--<scanditBarcode:BarcodeCaptureOverlay BarcodeCapture="{Binding BarcodeCapture}" Viewfinder="{Binding Viewfinder}" Style="Frame"/>-->
+        </scanditCore:DataCaptureView>
+
+        <StackLayout
+            x:Name="buttonStackLayout"
+            Margin="10"
+            HorizontalOptions="EndAndExpand"
+            Orientation="Horizontal"
+            Spacing="10"
+            VerticalOptions="Start">
+            <ImageButton
+                x:Name="flipCamera"
+                Padding="7"
+                Aspect="AspectFit"
+                BackgroundColor="#8f8584"
+                Clicked="flipCamera_Clicked"
+                CornerRadius="18"
+                HeightRequest="36"
+                HorizontalOptions="CenterAndExpand"
+                Source="switch_icon"
+                VerticalOptions="CenterAndExpand"
+                WidthRequest="36" />
+            <ImageButton
+                x:Name="_flashTurnOffOrOn"
+                Padding="7"
+                Aspect="AspectFit"
+                BackgroundColor="#8f8584"
+                Clicked="_flashTurnOffOrOn_Clicked"
+                CornerRadius="18"
+                HeightRequest="36"
+                HorizontalOptions="CenterAndExpand"
+                Source="flashlight"
+                VerticalOptions="CenterAndExpand"
+                WidthRequest="36" />
+            <ImageButton
+                Padding="7"
+                Aspect="AspectFit"
+                BackgroundColor="#8f8584"
+                Clicked="CloseScanner_Clicked"
+                CornerRadius="18"
+                HeightRequest="36"
+                HorizontalOptions="End"
+                Source="clear_icon.png"
+                VerticalOptions="Start"
+                WidthRequest="36" />
+        </StackLayout>
+    </Grid>
+</ContentPage>

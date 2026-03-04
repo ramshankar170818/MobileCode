@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+             xmlns:views="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:CustomView="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+             x:Class="QuiltsMobileApp.Views.ReceiveQuiltsPage"
+             NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+
+        <Grid BackgroundColor="#F4F7FC">
+            <Grid RowDefinitions="Auto,*"
+                  RowSpacing="0"
+                  BackgroundColor="#F4F7FC"
+                  Padding="{StaticResource PagePadding}">
+                <StackLayout Orientation="Horizontal"
+                             VerticalOptions="Center"
+                             Grid.Row="0"
+                             Margin="{StaticResource PageMarginNew}"
+                             Spacing="20">
+                    <ImageButton Source="Back"
+                                 BackgroundColor="Transparent"
+                                 Command="{Binding BackButtonCommand}" />
+                    <Label Text="Receive Quilts"
+                           FontFamily="OpenSansRegular"
+                           VerticalTextAlignment="Center"
+                           Style="{StaticResource MainTitleStyle}"
+                           TextColor="#444444" />
+
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+                    </StackLayout.GestureRecognizers>
+                </StackLayout>
+
+                <Grid Grid.Row="1"
+                      RowDefinitions="*">
+
+                    <StackLayout Spacing="30"
+                                 Grid.Row="0">
+
+                        <Frame  HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                Style="{StaticResource EntryFrameStyle}"
+                                BorderColor="#8FABC9">
+                            <Label  FontFamily="OpenSansRegular"
+                                    Margin="5,0,0,0"
+                                    Text="{Binding CustomerName}"
+                                    TextColor="#8FABC9"
+                                    FontSize="{OnPlatform Android='18',iOS='15'}"
+                                    VerticalOptions="CenterAndExpand"
+                                    HorizontalOptions="FillAndExpand" />
+                        </Frame>
+
+                        <Frame  HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                Style="{StaticResource EntryFrameStyle}"
+                                BorderColor="#8FABC9">
+                            <Label Text="{Binding CustomerId}"
+                                   FontFamily="OpenSansRegular"
+                                   Margin="5,0,0,0"
+                                   TextColor="#8FABC9"
+                                   FontSize="{OnPlatform Android='18',iOS='15'}"
+                                   VerticalOptions="CenterAndExpand"
+                                   HorizontalOptions="FillAndExpand" />
+                        </Frame>
+
+                        <Frame Grid.Row="0"
+                               HasShadow="False"
+                               HorizontalOptions="FillAndExpand"
+                               Style="{StaticResource OnBardingEntryFrameStyle}"
+                               BorderColor="#8FABC9">
+                            <Label IsEnabled="False"
+                                   Text="{Binding OrderStatus}"
+                                   FontFamily="OpenSansRegular"
+                                   Margin="5,0,0,0"
+                                   TextColor="#8FABC9"
+                                   FontSize="{OnPlatform Android='18',iOS='15'}"
+                                   VerticalOptions="CenterAndExpand"
+                                   HorizontalOptions="FillAndExpand" />
+                        </Frame>
+
+                    </StackLayout>
+
+                    <Button Text="Receive"
+                            Grid.Row="0"
+                            Style="{StaticResource ScanQRCodeButtonStyle}"
+                           
+                            Command="{Binding ReceiveCommand}" />
+                    <!--views:ShadowEffect.Color="#3D7CCA"
+                    views:ShadowEffect.Radius="{OnPlatform Android='8', iOS='5'}"
+                    views:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                    views:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='2'}"
+                    views:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='2'}"-->
+                </Grid>
+            </Grid>
+
+            <Grid BackgroundColor="#444444"
+                  Opacity=".97"
+                  IsVisible="{Binding WarningPopUpVisible}"
+                  Grid.RowSpan="1"
+                  VerticalOptions="FillAndExpand">
+                <ContentView>
+                    <ContentView.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ToggleReceiveWarningCommand}" />
+                    </ContentView.GestureRecognizers>
+                </ContentView>
+                <StackLayout  HorizontalOptions="Center"
+                              VerticalOptions="Center">
+                    <Frame  CornerRadius="22"
+                            Margin="10"
+                           
+                            HasShadow="False">
+                        <!--xct:ShadowEffect.Color="#000000"
+                        xct:ShadowEffect.Radius="5"
+                        xct:ShadowEffect.Opacity="0.4"
+                        xct:ShadowEffect.OffsetY="4"
+                        xct:ShadowEffect.OffsetX="4"-->
+                        <StackLayout Padding="{OnPlatform Android='20,20,20,20',iOS='0,0,0,0'}"
+                                     Spacing="20">
+                            <ImageButton Source="Group"
+                                         Aspect="AspectFit"
+                                         BackgroundColor="Transparent"
+                                         HorizontalOptions="CenterAndExpand"
+                                         VerticalOptions="Center" />
+                            <Label Text="{Binding PopUpMessage}"
+                                   FontFamily="OpenSansRegular"
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="#444444" />
+
+                            <StackLayout Orientation="Horizontal">
+                                <Button Text="No"
+                                        FontFamily="OpenSansRegular"
+                                        TextTransform="None"
+                                        TextColor="#3D7CCA"
+                                        FontSize="{OnPlatform Android='18',iOS='14'}"
+                                        BackgroundColor="White"
+                                        HeightRequest="{OnPlatform Android='40',iOS='30'}"
+                                        WidthRequest="{OnPlatform Android='136',iOS='126'}"
+                                        Command="{Binding ToggleReceiveWarningCommand}" />
+                                <Button Text="Yes"
+                                        FontFamily="OpenSansRegular"
+                                        TextTransform="None"
+                                        TextColor="White"
+                                        Style="{StaticResource HeaderButtonStyle}"
+                                        HorizontalOptions="CenterAndExpand"
+                                        VerticalOptions="EndAndExpand"
+                                        Command="{Binding ReceiveCommand}"
+                                        BackgroundColor="#3D7CCA" />
+                            </StackLayout>
+                        </StackLayout>
+                    </Frame>
+                </StackLayout>
+            </Grid>
+
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+        </Grid>
+
+    </ContentPage.Content>
+</ContentPage>

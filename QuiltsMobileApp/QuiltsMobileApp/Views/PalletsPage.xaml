@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+             xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
+             xmlns:customviews="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+             x:Class="QuiltsMobileApp.Views.PalletsPage"
+             NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <Grid>
+            <Grid RowDefinitions="Auto,*"
+                  RowSpacing="0"
+                  BackgroundColor="#F4F7FC"
+                  Padding="{StaticResource PagePadding}">
+                <StackLayout Orientation="Horizontal"
+                             VerticalOptions="Center"
+                             Grid.Row="0"
+                             Margin="{StaticResource PageMarginNew}"
+                             Spacing="20">
+                    <Label Text="Pallets"
+                           VerticalOptions="Center"
+                           Style="{StaticResource MainTitleStyle}"
+                           TextColor="#444444" />
+                    <Button Text="Create Pallet"
+                            TextTransform="None"
+                            TextColor="White"
+                            Style="{StaticResource HeaderButtonStyle}"
+                            HorizontalOptions="EndAndExpand"
+                            Command="{Binding GotoCreatePalletPageCommand}"
+                            BackgroundColor="{Binding IsCreatePallet,Converter={x:StaticResource SelectedButtonColorConverter}}" />
+
+                </StackLayout>
+
+                <Grid Grid.Row="1"
+                      RowDefinitions="Auto">
+                    <StackLayout Grid.Row="0"
+                                 Spacing="{OnPlatform Android='20',iOS='18'}">
+                        <StackLayout Spacing="0">
+                            <Grid ColumnDefinitions="5*,1*"
+                                  ColumnSpacing="5"
+                                  RowDefinitions="Auto">
+                                <Frame HasShadow="False"
+                                       HorizontalOptions="FillAndExpand"
+                                       Style="{StaticResource EntryFrameStyle}"
+                                       BorderColor="#8FABC9"
+                                       Grid.Column="0"
+                                       Grid.Row="0">
+                                    <controls:CustomEntry x:Name="Search"
+                                                          FontFamily="OpenSansRegular"
+                                                          TextTransform="Uppercase"
+                                                          Text="{Binding PalletSerialNumber}"
+                                                          FontSize="{OnPlatform Android='16',iOS='14'}"
+                                                          TextColor="#444444"
+                                                          Placeholder="Search"
+                                                          Unfocused="Search_Unfocused"
+                                                          Focused="Search_Focused"
+                                                          PlaceholderColor="#8FABC9"
+                                                          HorizontalTextAlignment="Start"
+                                                          HorizontalOptions="FillAndExpand"
+                                                          VerticalOptions="CenterAndExpand" />
+
+                                </Frame>
+
+                                <ImageButton Source="{Binding SearchOrResetSorce}"
+                                             CornerRadius="{OnPlatform Android='30',iOS='26'}"
+                                             Padding="15"
+                                             Grid.Column="1"
+                                             Grid.Row="0"
+                                             HorizontalOptions="CenterAndExpand"
+                                             VerticalOptions="CenterAndExpand"
+                                             Clicked="SearchClickedCommand"
+                                             BackgroundColor="{Binding IsSearchPerform,Converter={x:StaticResource SelectedButtonColorConverter}}" />
+                            </Grid>
+
+                            <Label x:Name="LblSerialError"
+                                   Text=""
+                                   FontFamily="OpenSansRegular"
+                                   FontSize="{OnPlatform Android='14',iOS='14'}"
+                                   IsVisible="false"
+                                   TextColor="Red"
+                                   Padding="10,0,0,0" />
+                        </StackLayout>
+                        <Grid RowDefinitions="*">
+                            <RefreshView Command="{Binding RefreshCommand}"
+                                         Grid.Row="0"
+                                         IsVisible="{Binding IsCAorLUuserVisible}"
+                                         RefreshColor="#3D7CCA"
+                                         IsRefreshing="{Binding IsRefreshing}">
+
+                                <CollectionView x:Name="lstCAorLuPallets"
+                                                ItemsSource="{Binding CAorLuPalletCollection}"
+                                                RemainingItemsThreshold="0"
+                                                RemainingItemsThresholdReachedCommand="{Binding LoadMoreDataCommand}"
+                                                BackgroundColor="#F4F7FC"
+                                                VerticalScrollBarVisibility="Never">
+                                    <CollectionView.ItemsLayout>
+                                        <LinearItemsLayout Orientation="Vertical"
+                                                           ItemSpacing="15" />
+                                    </CollectionView.ItemsLayout>
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackLayout Padding="2"
+                                                         BackgroundColor="#F4F7FC">
+                                                <Frame x:Name="lstCAorLuframe"
+                                                       HasShadow="False"
+                                                       VerticalOptions="FillAndExpand"
+                                                       HorizontalOptions="FillAndExpand"
+                                                       Style="{StaticResource ViewCellFrameStyle}"
+                                                       BorderColor="#8FABC9">
+                                                    <StackLayout Orientation="Horizontal"
+                                                                 HorizontalOptions="FillAndExpand"
+                                                                 Spacing="{OnPlatform Android='10',iOS='8'}">
+                                                        <Label Text="{Binding serialNumber}"
+                                                               FontFamily="OpenSansSemiBold"
+                                                               TextColor="#444444"
+                                                               FontSize="16"
+                                                               VerticalTextAlignment="Center" />
+                                                        <Image Source="Forword"
+                                                               HorizontalOptions="EndAndExpand" />
+                                                    </StackLayout>
+                                                    <Frame.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding GoToPalletDetailPageCommand}"
+                                                                              BindingContext="{Binding Source={x:Reference lstCAorLuPallets},Path=BindingContext}"
+                                                                              CommandParameter="{Binding Source={x:Reference lstCAorLuframe},Path=BindingContext}" />
+                                                    </Frame.GestureRecognizers>
+                                                </Frame>
+                                            </StackLayout>
+
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                    <CollectionView.Footer>
+                                        <ActivityIndicator IsRunning="True"
+                                                           IsVisible="{Binding IsLoading}"
+                                                           HeightRequest="40"
+                                                           WidthRequest="40"
+                                                           HorizontalOptions="Center" />
+                                    </CollectionView.Footer>
+                                </CollectionView>
+
+                            </RefreshView>
+
+                            <RefreshView Command="{Binding RefreshCommand}"
+                                         Grid.Row="0"
+                                         IsVisible="{Binding IsMAorWUuserVisible}"
+                                         RefreshColor="#3D7CCA"
+                                         IsRefreshing="{Binding IsRefreshing}">
+
+                                <CollectionView x:Name="lstPallets"
+                                                ItemsSource="{Binding PalletCollection}"
+                                                RemainingItemsThreshold="0"
+                                                RemainingItemsThresholdReachedCommand="{Binding LoadMoreDataCommand}"
+                                                BackgroundColor="#F4F7FC"
+                                                VerticalScrollBarVisibility="Never">
+                                    <CollectionView.ItemsLayout>
+                                        <LinearItemsLayout Orientation="Vertical"
+                                                           ItemSpacing="15" />
+                                    </CollectionView.ItemsLayout>
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackLayout Padding="2"
+                                                         BackgroundColor="#F4F7FC">
+                                                <Frame x:Name="lstframe"
+                                                       HasShadow="False"
+                                                       VerticalOptions="FillAndExpand"
+                                                       HorizontalOptions="FillAndExpand"
+                                                       Style="{StaticResource ViewCellFrameStyle}"
+                                                       BorderColor="#8FABC9">
+                                                    <StackLayout Orientation="Horizontal"
+                                                                 HorizontalOptions="FillAndExpand"
+                                                                 Spacing="{OnPlatform Android='10',iOS='8'}">
+                                                        <Label Text="{Binding serialNumber}"
+                                                               FontFamily="OpenSansSemiBold"
+                                                               TextColor="#444444"
+                                                               FontSize="16"
+                                                               VerticalTextAlignment="Center" />
+                                                        <Image Source="Forword"
+                                                               HorizontalOptions="EndAndExpand" />
+                                                    </StackLayout>
+                                                    <Frame.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding GoToPalletDetailPageCommand}"
+                                                                              BindingContext="{Binding Source={x:Reference lstPallets},Path=BindingContext}"
+                                                                              CommandParameter="{Binding Source={x:Reference lstframe},Path=BindingContext}" />
+                                                    </Frame.GestureRecognizers>
+                                                </Frame>
+                                            </StackLayout>
+
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                    <CollectionView.Footer>
+                                        <ActivityIndicator IsRunning="True"
+                                                           IsVisible="{Binding IsLoading}"
+                                                           HeightRequest="40"
+                                                           WidthRequest="40"
+                                                           HorizontalOptions="Center" />
+                                    </CollectionView.Footer>
+                                </CollectionView>
+
+                            </RefreshView>
+
+                        </Grid>
+                    </StackLayout>
+
+                    <Frame HasShadow="False"
+                           Padding="12"
+                           BackgroundColor="White"
+                           CornerRadius="10"
+                           IsVisible="{Binding NoInternetConnected}"
+                           Margin="0,0,0,20"
+                           VerticalOptions="End"
+                           HorizontalOptions="CenterAndExpand"
+                           xct:ShadowEffect.Color="#3D7CCA"
+                           xct:ShadowEffect.OffsetY="4"
+                           xct:ShadowEffect.Radius="4">
+                        <Label Text="No internet access!!"
+                               TextColor="#000000"
+                               FontFamily="OpenSansRegular"
+                               FontSize="14" />
+                    </Frame>
+                </Grid>
+            </Grid>
+            <customviews:CustomLoader IsVisible="{Binding IsBusy}" />
+
+        </Grid>
+
+    </ContentPage.Content>
+</ContentPage>

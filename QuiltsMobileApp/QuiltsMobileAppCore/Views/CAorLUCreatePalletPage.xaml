@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+             xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+             x:Class="QuiltsMobileApp.Views.CAorLUCreatePalletPage"
+             NavigationPage.HasNavigationBar="False"
+             xmlns:CustomView="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+             xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+        <converters:InverseToBoolConverter x:Key="InverseToBoolConverter" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <Grid>
+            <Grid RowDefinitions="Auto,*"
+                  RowSpacing="0"
+                  BackgroundColor="#F4F7FC"
+                  Padding="{StaticResource PagePadding}">
+                <Grid  VerticalOptions="Center"
+                       Grid.Row="0"
+                       Margin="{StaticResource PageMargin}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width=".5*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="2.5*" />
+                    </Grid.ColumnDefinitions>
+                    <StackLayout Grid.Column="0"
+                                 VerticalOptions="FillAndExpand"
+                                 HorizontalOptions="FillAndExpand">
+                        <ImageButton Source="Back"
+                                     BackgroundColor="Transparent"
+                                     Command="{Binding BackButtonCommand}"
+                                     VerticalOptions="CenterAndExpand"
+                                     HorizontalOptions="CenterAndExpand" />
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+                    <Label Text="Create Pallet"
+                           VerticalOptions="Center"
+                           Style="{StaticResource MainTitleStyle}"
+                           TextColor="#444444"
+                           Grid.Column="1" />
+                    <Button Text="Create Pallet"
+                            TextTransform="None"
+                            TextColor="White"
+                            Grid.Column="2"
+                            Style="{StaticResource HeaderButtonStyle}"
+                            Command="{Binding CreatePalletPageCommand}"
+                            BackgroundColor="{Binding IsCreatePallet,Converter={x:StaticResource SelectedButtonColorConverter}}" />
+
+                </Grid>
+
+                <Grid Grid.Row="1"
+                      RowDefinitions="Auto">
+
+                    <StackLayout Spacing="15"
+                                 Grid.Row="0">
+
+                        <StackLayout IsVisible="{Binding SerialStackIsVisible}"
+                                     Spacing="5">
+                            <Grid ColumnDefinitions="5*,1*"
+                                  ColumnSpacing="8"
+                                  RowDefinitions="Auto">
+                                <Frame  HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        Padding="20"
+                                        Grid.Column="0"
+                                        Grid.Row="0"
+                                        Style="{StaticResource EntryFrameStyle}"
+                                        BorderColor="#8FABC9">
+                                    <controls:CustomEntry x:Name="Search"
+                                                          TextTransform="Uppercase"
+                                                          Text="{Binding EnteredQuiltSrlNumber}"
+                                                          Margin="6,0,0,0"
+                                                          FontFamily="OpenSansRegular"
+                                                          TextChanged="Search_TextChanged"
+                                                          Unfocused="Search_Unfocused"
+                                                          Focused="Search_Focused"
+                                                          Placeholder="Serial Number"
+                                                          PlaceholderColor="#8FABC9"
+                                                          TextColor="#444444"
+                                                          Grid.Column="0"
+                                                          Grid.Row="0"
+                                                          FontSize="{OnPlatform Android='16',iOS='14'}"
+                                                          HorizontalOptions="FillAndExpand"
+                                                          VerticalOptions="CenterAndExpand">
+
+                                    </controls:CustomEntry>
+                                </Frame>
+
+                                <ImageButton Source="plusicon.png"
+                                             CornerRadius="{OnPlatform Android='30',iOS='28'}"
+                                             Padding="15"
+                                             Grid.Column="1"
+                                             Grid.Row="0"
+                                             HorizontalOptions="CenterAndExpand"
+                                             VerticalOptions="CenterAndExpand"
+                                             Command="{Binding AddButtonCommand}"
+                                             BackgroundColor="{Binding IsQuiltsAdd,Converter={x:StaticResource SelectedButtonColorConverter}}" />
+
+                            </Grid>
+
+                            <Label x:Name="LblSerialError"
+                                   Text=""
+                                   FontFamily="OpenSansRegular"
+                                   FontSize="{OnPlatform Android='14',iOS='14'}"
+                                   IsVisible="false"
+                                   TextColor="Red"
+                                   Padding="10,0,0,0" />
+
+                            <Label Text="To add multiple quilts at once, separate them by comma or add them by scanning the QR code."
+                                   FontFamily="OpenSansItalic"
+                                   FontSize="{OnPlatform Android='12',iOS='13'}" />
+                        </StackLayout>
+
+                        <StackLayout x:Name="lstPalletStacklayout"
+                                     Spacing="10">
+
+                            <StackLayout IsVisible="{Binding StackIsVisible}"
+                                         VerticalOptions="FillAndExpand">
+                                <Label x:Name="lblOR"
+                                       Text="OR"
+                                       IsVisible="{Binding LblOrIsviible}"
+                                       TextColor="#444444"
+                                       FontAttributes="Bold"
+                                       FontSize="22"
+                                       HorizontalTextAlignment="Center"
+                                       HorizontalOptions="CenterAndExpand" />
+
+                                <Frame   HasShadow="False"
+                                         HorizontalOptions="FillAndExpand"
+                                         Style="{StaticResource OnBardingEntryFrameStyle}"
+                                         BorderColor="#8FABC9">
+                                    <controls:CustomEntry x:Name="SearchQuiltNumber"
+                                                          FontFamily="OpenSansRegular"
+                                                          Margin="5,0,0,0"
+                                                          Text="{Binding NumberofQuilts}"
+                                                          Placeholder="Number of Quilts"
+                                                          PlaceholderColor="#8FABC9"
+                                                          TextColor="#444444"
+                                                          HeightRequest="40"
+                                                          Keyboard="Numeric"
+                                                          TextChanged="SearchQuiltNumber_TextChanged"
+                                                          FontSize="{OnPlatform Android='16',iOS='15'}"
+                                                          VerticalOptions="CenterAndExpand"
+                                                          HorizontalOptions="FillAndExpand">
+                                    </controls:CustomEntry>
+                                </Frame>
+                                <Label Text="Enter the total number of quilts that needs to be added to create the Mock pallet."
+                                       FontFamily="OpenSansItalic"
+                                       FontSize="{OnPlatform Android='12',iOS='13'}" />
+                                <StackLayout>
+                                    <StackLayout>
+                                        <Label  IsVisible="{Binding LblPalletSerialNoIsVisible}"
+                                                Text="Pallet Serial No.:"
+                                                TextColor="#AAAAAA"
+                                                FontFamily="OpenSansRegular"
+                                                FontSize="14" />
+                                        <Label Text="{Binding MockPallets.serialNumber}"
+                                               TextColor="#444444"
+                                               FontFamily="OpenSansRegular"
+                                               FontSize="20" />
+                                    </StackLayout>
+                                    <StackLayout>
+                                        <Label  IsVisible="{Binding LblTotalQuiltsIsVisible}"
+                                                Text="No. of Quilts:"
+                                                TextColor="#AAAAAA"
+                                                FontFamily="OpenSansRegular"
+                                                FontSize="14" />
+                                        <Label Text="{Binding MockPallets.totalQuilts}"
+                                               TextColor="#444444"
+                                               FontFamily="OpenSansRegular"
+                                               FontSize="20" />
+
+                                    </StackLayout>
+                                </StackLayout>
+
+                            </StackLayout>
+
+                            <CollectionView x:Name="lstpallet"
+                                            ItemsSource="{Binding QuiltListForCreate}">
+                                <CollectionView.ItemsLayout>
+                                    <LinearItemsLayout Orientation="Vertical"
+                                                       ItemSpacing="15" />
+                                </CollectionView.ItemsLayout>
+
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Frame CornerRadius="{OnPlatform Android='10',iOS='8'}"
+                                               Margin="0,0,5,0"
+                                               HasShadow="False"
+                                               HorizontalOptions="FillAndExpand"
+                                               Padding="{OnPlatform Android='16',iOS='14'}"
+                                               BorderColor="#8FABC9">
+                                            <StackLayout Orientation="Horizontal"
+                                                         Spacing="15">
+                                                <!--<chk:Checkbox x:Name="checkbox"
+                                                              CheckColor="White"
+                                                              FillColor="#3D7CCA"
+                                                              OutlineColor="#3D7CCA"
+                                                              Shape="Circle"
+                                                              IsChecked="{Binding IsCheckboxChecked, Mode=TwoWay}"
+                                                              BindingContext="{Binding .}"
+                                                              IsCheckedChanged="Checkbox_IsCheckedChanged" />-->
+
+                                                <Label Text="{Binding serialNumber}"
+                                                       FontSize="{OnPlatform Android='16',iOS='15'}"
+                                                       FontFamily="OpenSansSemiBold"
+                                                       VerticalTextAlignment="Center"
+                                                       TextColor="Black" />
+                                            </StackLayout>
+                                        </Frame>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+
+                                <CollectionView.Footer>
+                                    <StackLayout Padding="10">
+
+                                    </StackLayout>
+                                </CollectionView.Footer>
+                            </CollectionView>
+
+                        </StackLayout>
+
+                    </StackLayout>
+
+                    <Button Text="Scan QR Code"
+                            Grid.Row="0"
+                            Style="{StaticResource ScanQRCodeButtonStyle}"
+                            Command="{Binding ScanQRCodeCommand}"
+                            IsVisible="{Binding SerialStackIsVisible}"
+                            />
+                    <!--xct:ShadowEffect.Color="#3D7CCA"
+                    xct:ShadowEffect.Radius="{OnPlatform Android='8', iOS='5'}"
+                    xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                    xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='2'}"
+                    xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='2'}"-->
+                    <Button x:Name="BtnPrintQR"
+                            Text="Print QR Code"
+                            IsVisible="{Binding PrintQrCodeVisible}"
+                            Style="{StaticResource ScanQRCodeButtonStyle}"
+                            Command="{Binding PrintQRCodeCommand}"
+                            
+                            Grid.Row="0"
+                           />
+                    <!--xct:ShadowEffect.Color="#3D7CCA"
+                    xct:ShadowEffect.Radius="{OnPlatform Android='8', iOS='5'}"
+                    xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                    xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='2'}"
+                    xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='2'}"-->
+
+</Grid>
+            </Grid>
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+
+        </Grid>
+    </ContentPage.Content>
+
+</ContentPage>

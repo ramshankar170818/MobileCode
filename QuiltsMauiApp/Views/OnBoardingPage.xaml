@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QuiltsMobileApp.Views.OnBoardingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+    xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+    xmlns:customviews="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+    xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    ios:Page.UseSafeArea="true"
+    BackgroundColor="#F4F7FC"
+    NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+        <converters:SelectedFrameBorderColorConverter x:Key="SelectedFrameBorderColorConverter" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <ScrollView VerticalScrollBarVisibility="Never">
+            <Grid>
+                <Grid RowDefinitions="260,*" RowSpacing="0">
+                    <Image
+                        Grid.Row="0"
+                        Source="logo_on_boarding.png"
+                        VerticalOptions="CenterAndExpand" />
+
+                    <!--  xct:CornerRadiusEffect.CornerRadius="50,50,0,0"  -->
+                    <Border
+                        Grid.Row="1"
+                        BackgroundColor="White"
+                        HorizontalOptions="FillAndExpand"
+                        VerticalOptions="FillAndExpand">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="50,50,0,0" />
+                        </Border.StrokeShape>
+                        <Border.Shadow>
+                            <Shadow
+                                Brush="{OnPlatform Android='#444444',
+                                                   iOS='#444444'}"
+                                Opacity="0.5"
+                                Radius="{OnPlatform Android='50',
+                                                    iOS='30'}"
+                                Offset="0,0" />
+                        </Border.Shadow>
+                        <StackLayout>
+                            <StackLayout.Spacing>
+                                <OnPlatform x:TypeArguments="x:Double">
+                                    <On Platform="iOS" Value="16" />
+                                    <On Platform="Android" Value="20" />
+                                </OnPlatform>
+                            </StackLayout.Spacing>
+                            <Label
+                                Margin="0,15,0,0"
+                                FontFamily="OpenSansBold"
+                                FontSize="{OnPlatform Android='24',
+                                                      iOS='22'}"
+                                HorizontalOptions="CenterAndExpand"
+                                Text="Login"
+                                TextColor="#8FABC9" />
+                            <StackLayout Margin="12,0">
+                                <Frame
+                                    BackgroundColor="White"
+                                    BorderColor="{Binding EmailFrameBorderColor, Converter={x:StaticResource SelectedFrameBorderColorConverter}}"
+                                    HasShadow="False"
+                                    HorizontalOptions="FillAndExpand"
+                                    Style="{StaticResource OnBardingEntryFrameStyle}"
+                                    VerticalOptions="FillAndExpand">
+                                    <StackLayout
+                                        Orientation="Horizontal"
+                                        Spacing="{OnPlatform Android='10',
+                                                             iOS='8'}"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Image
+                                            x:Name="UserIcon"
+                                            HeightRequest="24"
+                                            Source="gray_user.png" />
+                                        <controls:CustomEntry
+                                            x:Name="Username"
+                                            Focused="Username_Focused"
+                                            FontFamily="OpenSansRegular"
+                                            FontSize="{OnPlatform Android='18 ',
+                                                                  iOS='14'}"
+                                            HorizontalOptions="FillAndExpand"
+                                            Placeholder="Username"
+                                            PlaceholderColor="#8FABC9"
+                                            Text="{Binding emailId}"
+                                            TextColor="#444444"
+                                            Unfocused="Username_Unfocused"
+                                            VerticalOptions="FillAndExpand">
+                                            <controls:CustomEntry.Behaviors>
+                                                <xct:EmailValidationBehavior
+                                                    x:Name="EmailValidation"
+                                                    DecorationFlags="Trim"
+                                                    IsValid="{Binding IsEmailValid}" />
+                                            </controls:CustomEntry.Behaviors>
+                                        </controls:CustomEntry>
+                                    </StackLayout>
+                                </Frame>
+                                <Label
+                                    x:Name="emailerrorMsg"
+                                    Padding="10,0,0,0"
+                                    FontFamily="OpenSansRegular"
+                                    FontSize="{OnPlatform Android='14',
+                                                          iOS='14'}"
+                                    IsVisible="{Binding IsNotValid, Source={x:Reference EmailValidation}}"
+                                    Text="{Binding LblEmailError}"
+                                    TextColor="Red" />
+                            </StackLayout>
+                            <StackLayout Margin="12,0">
+                                <Frame
+                                    BackgroundColor="White"
+                                    BorderColor="{Binding PasswordFrameBorderColor, Converter={x:StaticResource SelectedFrameBorderColorConverter}}"
+                                    HasShadow="False"
+                                    HorizontalOptions="FillAndExpand"
+                                    Style="{StaticResource OnBardingEntryFrameStyle}"
+                                    VerticalOptions="FillAndExpand">
+                                    <StackLayout
+                                        Orientation="Horizontal"
+                                        Spacing="{OnPlatform Android='10',
+                                                             iOS='8'}"
+                                        VerticalOptions="FillAndExpand">
+                                        <Image
+                                            x:Name="LockIcon"
+                                            HeightRequest="24"
+                                            Source="gray_lock.png"
+                                            VerticalOptions="CenterAndExpand" />
+                                        <controls:CustomEntry
+                                            x:Name="Password"
+                                            Focused="Password_Focused"
+                                            FontFamily="OpenSansRegular"
+                                            FontSize="{OnPlatform Android='18',
+                                                                  iOS='14'}"
+                                            HorizontalOptions="FillAndExpand"
+                                            IsPassword="{Binding IsPasswordVisible}"
+                                            Placeholder="Password"
+                                            PlaceholderColor="#8FABC9"
+                                            Text="{Binding password}"
+                                            TextChanged="Password_TextChanged"
+                                            TextColor="#444444"
+                                            Unfocused="Password_Unfocused"
+                                            VerticalOptions="FillAndExpand">
+                                            <controls:CustomEntry.Behaviors>
+                                                <xct:CharactersValidationBehavior
+                                                    x:Name="passwordValid"
+                                                    CharacterType="Any"
+                                                    IsValid="{Binding IsPasswordValid}"
+                                                    MinimumCharacterTypeCount="1" />
+
+                                            </controls:CustomEntry.Behaviors>
+                                        </controls:CustomEntry>
+                                        <ImageButton
+                                            x:Name="PasswordIcon"
+                                            BackgroundColor="Transparent"
+                                            Command="{Binding PasswordShowHideCommand}"
+                                            HeightRequest="28"
+                                            HorizontalOptions="End"
+                                            Source="{Binding ImageVisible}"
+                                            VerticalOptions="FillAndExpand" />
+                                    </StackLayout>
+
+                                </Frame>
+                                <Label
+                                    x:Name="passWorderrorMsg"
+                                    Padding="10,0,0,0"
+                                    FontFamily="OpenSansRegular"
+                                    FontSize="{OnPlatform Android='14',
+                                                          iOS='14'}"
+                                    IsVisible="{Binding IsNotValid, Source={x:Reference passwordValid}}"
+                                    Text="{Binding LblPasswordError}"
+                                    TextColor="Red" />
+
+                            </StackLayout>
+                            <StackLayout
+                                Margin="12,0"
+                                Orientation="Horizontal"
+                                Spacing="{OnPlatform Android='15',
+                                                     iOS='10'}">
+
+                                <Button
+                                    BackgroundColor="Transparent"
+                                    Command="{Binding ForgotPasswordCommand}"
+                                    FontAttributes="None"
+                                    FontFamily="OpenSansSemiBold"
+                                    FontSize="{OnPlatform Android='18',
+                                                          iOS='16'}"
+                                    HorizontalOptions="EndAndExpand"
+                                    Text="Forgot Password"
+                                    TextColor="#3D7CCA"
+                                    TextTransform="None" />
+
+                            </StackLayout>
+                            <Button
+                                Margin="12,0"
+                                BackgroundColor="{Binding IsLoggedIn, Converter={x:StaticResource SelectedButtonColorConverter}}"
+                                Command="{Binding LoginCommand}"
+                                FontFamily="OpenSansBold"
+                                Style="{StaticResource ButtonStyle}"
+                                Text="Login"
+                                TextColor="#FFFFFF"
+                                TextTransform="None" />
+
+                        </StackLayout>
+                    </Border>
+                </Grid>
+
+                <customviews:CustomLoader IsVisible="{Binding IsBusy}" VerticalOptions="FillAndExpand" />
+
+            </Grid>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

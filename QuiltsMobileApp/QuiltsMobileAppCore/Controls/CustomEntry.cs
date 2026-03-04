@@ -1,0 +1,10 @@
+﻿using Microsoft.Maui.Controls.Compatibility;
+using Microsoft.Maui.Controls;
+using Microsoft.Maui;
+
+namespace QuiltsMobileApp.Controls
+{
+    public class CustomEntry : Entry
+    {
+    }
+}

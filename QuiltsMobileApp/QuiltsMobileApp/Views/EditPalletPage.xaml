@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+             xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+             x:Class="QuiltsMobileApp.Views.EditPalletPage"
+             NavigationPage.HasNavigationBar="False"
+             xmlns:CustomView="clr-namespace:QuiltsMobileApp.Views.CustomViews">
+
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+        <converters:InverseToBoolConverter x:Key="InverseToBoolConverter" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+
+        <Grid>
+            <Grid RowDefinitions="Auto,*"
+                  RowSpacing="0"
+                  BackgroundColor="#F4F7FC"
+                  Padding="{StaticResource PagePadding}">
+                <Grid  VerticalOptions="Center"
+                       Grid.Row="0"
+                       Margin="{StaticResource PageMargin}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width=".7*" />
+                        <ColumnDefinition Width="4*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+                    <StackLayout HorizontalOptions="FillAndExpand"
+                                 Grid.Column="0"
+                                 VerticalOptions="FillAndExpand">
+                        <ImageButton Source="Back"
+                                     BackgroundColor="Transparent"
+                                     Command="{Binding BackButtonCommand}"
+                                     VerticalOptions="CenterAndExpand"
+                                     HorizontalOptions="Center" />
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+                    <Label  Text="Edit Pallet"
+                            VerticalOptions="Center"
+                            Style="{StaticResource MainTitleStyle}"
+                            TextColor="#444444"
+                            Grid.Column="1" />
+                    <Button Text="Save"
+                            TextTransform="None"
+                            TextColor="White"
+                            Grid.Column="2"
+                            HorizontalOptions="EndAndExpand"
+                            Style="{StaticResource HeaderButtonStyle}"
+                            Command="{Binding SavePalletCommand}"
+                            BackgroundColor="{Binding IsPalletSaved,Converter={x:StaticResource SelectedButtonColorConverter}}" />
+
+                </Grid>
+
+                <StackLayout Grid.Row="1"
+                             Spacing="20">
+                    <StackLayout>
+                        <Label Text="Pallet Serial Number"
+                               FontSize="14"
+                               FontFamily="OpenSansSemiBold"
+                               TextColor="#AAAAAA" />
+                        <Label x:Name="PalletSerialNummber"
+                               Text="{Binding PalletList.serialNumber} "
+                               FontFamily="OpenSansSemiBold"
+                               TextColor="#444444"
+                               FontSize="{OnPlatform Android='17',iOS='17'}" />
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Frame HasShadow="False"
+                               HorizontalOptions="FillAndExpand"
+                               Style="{StaticResource EntryFrameStyle}"
+                               BorderColor="#8FABC9">
+                            <controls:CustomEntry x:Name="TxtDescription"
+                                                  Text="{Binding Description}"
+                                                  PlaceholderColor="#8FABC9"
+                                                  FontFamily="OpenSansRegular"
+                                                  Margin="5,0,0,0"
+                                                  Placeholder="Description (Optional)"
+                                                  TextColor="#444444"
+                                                  FontSize="{OnPlatform Android='16',iOS='15'}"
+                                                  VerticalOptions="CenterAndExpand"
+                                                  HorizontalOptions="FillAndExpand"
+                                                  TextChanged="TxtDescription_TextChanged">
+                            </controls:CustomEntry>
+                        </Frame>
+
+                    </StackLayout>
+
+                    <CollectionView x:Name="PalletDetailList"
+                                    ItemsSource="{Binding QuiltCollection}"
+                                    VerticalScrollBarVisibility="Never">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Vertical"
+                                               ItemSpacing="15" />
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <StackLayout>
+                                    <Frame HasShadow="False"
+                                           VerticalOptions="FillAndExpand"
+                                           HorizontalOptions="FillAndExpand"
+                                           Margin="0,0,5,0"
+                                           Style="{StaticResource ViewCellFrameStyle}"
+                                           BorderColor="#8FABC9">
+                                        <StackLayout Orientation="Horizontal"
+                                                     x:Name="quilt"
+                                                     HorizontalOptions="FillAndExpand">
+
+                                            <Label Text="{Binding serialNumber}"
+                                                   FontFamily="OpenSansSemiBold"
+                                                   TextColor="#444444"
+                                                   FontSize="{OnPlatform Android='16',iOS='16'}"
+                                                   VerticalTextAlignment="Center" />
+                                            <Image Source="Delete"
+                                                   HorizontalOptions="EndAndExpand"
+                                                   VerticalOptions="CenterAndExpand">
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding QuiltDeleteCommand}"
+                                                                          BindingContext="{Binding Source={x:Reference PalletDetailList},Path=BindingContext}"
+                                                                          CommandParameter="{Binding Source={x:Reference quilt},Path=BindingContext}" />
+
+                                                </Image.GestureRecognizers>
+
+                                            </Image>
+                                        </StackLayout>
+                                    </Frame>
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                        <CollectionView.Footer>
+                            <StackLayout Padding="10">
+
+                            </StackLayout>
+                        </CollectionView.Footer>
+                    </CollectionView>
+
+                </StackLayout>
+
+            </Grid>
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+
+        </Grid>
+
+    </ContentPage.Content>
+</ContentPage>

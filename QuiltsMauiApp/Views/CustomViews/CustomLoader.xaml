@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView
+    x:Class="QuiltsMobileApp.Views.CustomViews.CustomLoader"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:SkiaSharp.Extended.UI.Controls;assembly=SkiaSharp.Extended.UI">
+    <ContentView.Content>
+        <StackLayout BackgroundColor="#20000000">
+            <StackLayout
+                HorizontalOptions="CenterAndExpand"
+                Orientation="Vertical"
+                VerticalOptions="CenterAndExpand">
+
+                <!--<forms:AnimationView x:Name="animationView"
+                       Animation="a1L65iidb7.json"
+                       AnimationSource="AssetOrBundle"
+                       RepeatCount="7" AutoPlay="True"
+                       CacheComposition="True"
+                       RepeatMode="Infinite"  MaxFrame="100"
+                       MaxProgress="100" MinFrame="0"
+                       MinProgress="0" Scale="1"
+                       Speed="1"
+                       VerticalOptions="StartAndExpand"
+                       HorizontalOptions="CenterAndExpand"
+                       WidthRequest="200"
+                       HeightRequest="200"/>-->
+                <controls:SKLottieView
+                    HeightRequest="200"
+                    HorizontalOptions="CenterAndExpand"
+                    RepeatCount="-1"
+                    Scale="1"
+                    Source="a1L65iidb7.json"
+                    VerticalOptions="StartAndExpand"
+                    WidthRequest="200" />
+
+            </StackLayout>
+        </StackLayout>
+    </ContentView.Content>
+</ContentView>

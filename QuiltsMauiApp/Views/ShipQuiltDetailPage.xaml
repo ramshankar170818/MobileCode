@@ -1,0 +1,1183 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="QuiltsMobileApp.Views.ShipQuiltDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:CustomView="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+    xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+    xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+    xmlns:system="clr-namespace:System;assembly=mscorlib"
+    xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <Grid BackgroundColor="#F4F7FC">
+            <Grid
+                Padding="{StaticResource PagePadding}"
+                BackgroundColor="#F4F7FC"
+                RowDefinitions="Auto,*,Auto"
+                RowSpacing="0">
+                <Grid
+                    Grid.Row="0"
+                    Margin="{StaticResource PageMargin}"
+                    VerticalOptions="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width=".5*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+                    <StackLayout
+                        Grid.Column="0"
+                        HorizontalOptions="FillAndExpand"
+                        VerticalOptions="FillAndExpand">
+                        <ImageButton
+                            BackgroundColor="Transparent"
+                            Command="{Binding BackButtonCommand}"
+                            HeightRequest="32"
+                            HorizontalOptions="CenterAndExpand"
+                            Source="back.png"
+                            VerticalOptions="CenterAndExpand" />
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+                    <Label
+                        Grid.Column="1"
+                        Style="{StaticResource MainTitleStyle}"
+                        Text="Ship Quilts"
+                        TextColor="#444444"
+                        VerticalOptions="Center" />
+                </Grid>
+                <ScrollView
+                    Grid.Row="1"
+                    Padding="0,0,0,20"
+                    VerticalScrollBarVisibility="Never">
+                    <Grid
+                        BackgroundColor="Transparent"
+                        RowDefinitions="*"
+                        VerticalOptions="FillAndExpand">
+
+                        <StackLayout Grid.Row="0" Spacing="20">
+                            <Grid ColumnDefinitions="auto,*" IsVisible="{Binding ShowReturnToCustomer}">
+                                <CheckBox Grid.Column="0" IsChecked="{Binding ReturnToCustomer, Mode=TwoWay}" />
+                                <Label
+                                    Grid.Column="1"
+                                    Margin="5,0,0,0"
+                                    FontFamily="OpenSansSemiBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='15'}"
+                                    HorizontalOptions="FillAndExpand"
+                                    Text="Return to Customer"
+                                    TextColor="#444444"
+                                    VerticalOptions="CenterAndExpand" />
+                            </Grid>
+
+                            <Frame
+                                BorderColor="#8FABC9"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                IsEnabled="{Binding ShipmentEnable}"
+                                Style="{StaticResource OnBardingEntryFrameStyle}">
+                                <StackLayout HorizontalOptions="FillAndExpand" Orientation="Horizontal">
+                                    <Label
+                                        x:Name="ShipmentType"
+                                        Margin="5,0,0,0"
+                                        FontFamily="OpenSansSemiBold"
+                                        FontSize="{OnPlatform Android='16',
+                                                              iOS='15'}"
+                                        HorizontalOptions="FillAndExpand"
+                                        IsEnabled="False"
+                                        Text="{Binding SelectedShipmentType.name, FallbackValue='Shipment Type', TargetNullValue='Shipment Type'}"
+                                        TextColor="{Binding SelectedShipmentType.SelectedColor, FallbackValue='#8FABC9', TargetNullValue='#8FABC9'}"
+                                        VerticalOptions="CenterAndExpand" />
+                                    <ImageButton
+                                        BackgroundColor="Transparent"
+                                        Command="{Binding SelectShipmentTypeTap}"
+                                        HorizontalOptions="EndAndExpand"
+                                        IsVisible="{Binding ShipmentEnable}"
+                                        Source="drop_down.png"
+                                        WidthRequest="20" />
+                                </StackLayout>
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectShipmentTypeTap}" />
+                                </Frame.GestureRecognizers>
+                            </Frame>
+
+                            <Frame
+                                BorderColor="#8FABC9"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                Style="{StaticResource OnBardingEntryFrameStyle}">
+                                <controls:CustomEntry
+                                    x:Name="shipmentNumber"
+                                    Margin="5,0,0,0"
+                                    FontFamily="OpenSansSemiBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='15'}"
+                                    HorizontalOptions="FillAndExpand"
+                                    Placeholder="Shipment Number"
+                                    PlaceholderColor="#8FABC9"
+                                    Text="{Binding ShipmentNumber}"
+                                    TextColor="#444444"
+                                    VerticalOptions="CenterAndExpand" />
+                            </Frame>
+
+                            <Grid RowDefinitions="*">
+                                <StackLayout Grid.Row="0" Spacing="20">
+
+
+                                    <Grid RowDefinitions="*">
+                                        <StackLayout Grid.Row="0" Spacing="20">
+
+                                            <Frame
+                                                BorderColor="#8FABC9"
+                                                HasShadow="False"
+                                                HorizontalOptions="FillAndExpand"
+                                                IsEnabled="{Binding RegionCustAndOrderEnable}"
+                                                IsVisible="{Binding MAorWUSelectionVisible}"
+                                                Style="{StaticResource OnBardingEntryFrameStyle}">
+                                                <StackLayout HorizontalOptions="FillAndExpand" Orientation="Horizontal">
+                                                    <Label
+                                                        Margin="5,0,0,0"
+                                                        FontFamily="OpenSansSemiBold"
+                                                        FontSize="{OnPlatform Android='16',
+                                                                              iOS='15'}"
+                                                        HorizontalOptions="FillAndExpand"
+                                                        LineBreakMode="TailTruncation"
+                                                        MaxLines="1"
+                                                        Text="{Binding SelectedCustomer.name, FallbackValue='Customer', TargetNullValue='Customer'}"
+                                                        TextColor="{Binding SelectedCustomer.SelectedColor, FallbackValue='#8FABC9', TargetNullValue='#8FABC9'}"
+                                                        VerticalOptions="CenterAndExpand" />
+                                                    <ImageButton
+                                                        BackgroundColor="Transparent"
+                                                        Command="{Binding SelectCustomerCommand}"
+                                                        HorizontalOptions="EndAndExpand"
+                                                        IsVisible="{Binding RegionCustAndOrderEnable}"
+                                                        Source="drop_down.png"
+                                                        WidthRequest="20" />
+                                                </StackLayout>
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding SelectCustomerCommand}" />
+                                                </Frame.GestureRecognizers>
+                                            </Frame>
+
+                                            <Grid RowDefinitions="*">
+                                                <StackLayout Grid.Row="0" Spacing="20">
+
+                                                    <Frame
+                                                        BorderColor="#8FABC9"
+                                                        HasShadow="False"
+                                                        HorizontalOptions="FillAndExpand"
+                                                        IsEnabled="{Binding RegionCustAndOrderEnable}"
+                                                        IsVisible="{Binding MAorWUSelectionVisible}"
+                                                        Style="{StaticResource OnBardingEntryFrameStyle}">
+                                                        <StackLayout HorizontalOptions="FillAndExpand" Orientation="Horizontal">
+                                                            <Label
+                                                                Margin="5,0,0,0"
+                                                                FontFamily="OpenSansSemiBold"
+                                                                FontSize="{OnPlatform Android='16',
+                                                                                      iOS='15'}"
+                                                                HorizontalOptions="FillAndExpand"
+                                                                Text="{Binding SelectedOrder.orderNumber, FallbackValue='Order Number', TargetNullValue='Order Number'}"
+                                                                TextColor="{Binding SelectedOrder.SelectedColor, FallbackValue='#8FABC9', TargetNullValue='#8FABC9'}"
+                                                                VerticalOptions="CenterAndExpand" />
+                                                            <ImageButton
+                                                                BackgroundColor="Transparent"
+                                                                Command="{Binding SelectOrderCommand}"
+                                                                HorizontalOptions="EndAndExpand"
+                                                                IsVisible="{Binding RegionCustAndOrderEnable}"
+                                                                Source="drop_down.png"
+                                                                WidthRequest="20" />
+                                                        </StackLayout>
+                                                        <Frame.GestureRecognizers>
+                                                            <TapGestureRecognizer Command="{Binding SelectOrderCommand}" />
+                                                        </Frame.GestureRecognizers>
+                                                    </Frame>
+
+                                                    <Grid RowDefinitions="*">
+                                                        <StackLayout Grid.Row="0" Spacing="20">
+
+                                                            <Frame
+                                                                BorderColor="#8FABC9"
+                                                                HasShadow="False"
+                                                                HorizontalOptions="FillAndExpand"
+                                                                IsVisible="{Binding ConsignedSelectionVisible}"
+                                                                Style="{StaticResource OnBardingEntryFrameStyle}">
+                                                                <StackLayout HorizontalOptions="FillAndExpand" Orientation="Horizontal">
+                                                                    <Label
+                                                                        Margin="5,0,0,0"
+                                                                        FontFamily="OpenSansSemiBold"
+                                                                        FontSize="{OnPlatform Android='16',
+                                                                                              iOS='15'}"
+                                                                        HorizontalOptions="FillAndExpand"
+                                                                        LineBreakMode="TailTruncation"
+                                                                        MaxLines="1"
+                                                                        Text="{Binding SelectedConsignedCustomer.customerName, FallbackValue='Customer', TargetNullValue='Customer'}"
+                                                                        TextColor="{Binding SelectedConsignedCustomer.SelectedColor, FallbackValue='#8FABC9', TargetNullValue='#8FABC9'}"
+                                                                        VerticalOptions="CenterAndExpand" />
+                                                                    <ImageButton
+                                                                        BackgroundColor="Transparent"
+                                                                        Command="{Binding SelectConsignedCustomerTap}"
+                                                                        HorizontalOptions="EndAndExpand"
+                                                                        Source="drop_down.png"
+                                                                        WidthRequest="20" />
+                                                                </StackLayout>
+                                                                <Frame.GestureRecognizers>
+                                                                    <TapGestureRecognizer Command="{Binding SelectConsignedCustomerTap}" />
+                                                                </Frame.GestureRecognizers>
+                                                            </Frame>
+
+                                                            <Grid RowDefinitions="*">
+                                                                <StackLayout Grid.Row="0" Spacing="20">
+
+                                                                    <Frame
+                                                                        BorderColor="#8FABC9"
+                                                                        HasShadow="False"
+                                                                        HorizontalOptions="FillAndExpand"
+                                                                        IsEnabled="{Binding LocationSelectionEnable}"
+                                                                        Style="{StaticResource OnBardingEntryFrameStyle}">
+                                                                        <StackLayout HorizontalOptions="FillAndExpand" Orientation="Horizontal">
+                                                                            <Label
+                                                                                Margin="5,0,0,0"
+                                                                                FontFamily="OpenSansSemiBold"
+                                                                                FontSize="{OnPlatform Android='16',
+                                                                                                      iOS='15'}"
+                                                                                HorizontalOptions="FillAndExpand"
+                                                                                LineBreakMode="TailTruncation"
+                                                                                MaxLines="1"
+                                                                                Text="{Binding SelectedLocation.name, FallbackValue='Location', TargetNullValue='Location'}"
+                                                                                TextColor="{Binding SelectedLocation.SelectedColor, FallbackValue='#8FABC9', TargetNullValue='#8FABC9'}"
+                                                                                VerticalOptions="CenterAndExpand" />
+                                                                            <ImageButton
+                                                                                BackgroundColor="Transparent"
+                                                                                Command="{Binding SelectLocationTap}"
+                                                                                HorizontalOptions="EndAndExpand"
+                                                                                IsVisible="{Binding LocationSelectionEnable}"
+                                                                                Source="drop_down.png"
+                                                                                WidthRequest="20" />
+                                                                        </StackLayout>
+                                                                        <Frame.GestureRecognizers>
+                                                                            <TapGestureRecognizer Command="{Binding SelectLocationTap}" />
+                                                                        </Frame.GestureRecognizers>
+                                                                    </Frame>
+
+                                                                    <Grid RowDefinitions="*">
+                                                                        <StackLayout Grid.Row="0" Spacing="20">
+                                                                            <Frame
+                                                                                BorderColor="#8FABC9"
+                                                                                HasShadow="False"
+                                                                                HorizontalOptions="FillAndExpand"
+                                                                                Style="{StaticResource OnBardingEntryFrameStyle}">
+                                                                                <StackLayout HorizontalOptions="FillAndExpand" Orientation="Horizontal">
+                                                                                    <Label
+                                                                                        Margin="5,0,0,0"
+                                                                                        FontFamily="OpenSansSemiBold"
+                                                                                        FontSize="{OnPlatform Android='16',
+                                                                                                              iOS='15'}"
+                                                                                        HorizontalOptions="FillAndExpand"
+                                                                                        IsEnabled="False"
+                                                                                        Text="{Binding SelectedCarrier.name, FallbackValue='Carrier', TargetNullValue='Carrier'}"
+                                                                                        TextColor="{Binding SelectedCarrier.SelectedColor, FallbackValue='#8FABC9', TargetNullValue='#8FABC9'}"
+                                                                                        VerticalOptions="CenterAndExpand" />
+                                                                                    <ImageButton
+                                                                                        BackgroundColor="Transparent"
+                                                                                        Command="{Binding SelectCarrierTap}"
+                                                                                        HorizontalOptions="EndAndExpand"
+                                                                                        Source="drop_down.png"
+                                                                                        WidthRequest="20" />
+                                                                                </StackLayout>
+                                                                                <Frame.GestureRecognizers>
+                                                                                    <TapGestureRecognizer Command="{Binding SelectCarrierTap}" />
+                                                                                </Frame.GestureRecognizers>
+                                                                            </Frame>
+
+                                                                            <Frame
+                                                                                BorderColor="#8FABC9"
+                                                                                HasShadow="False"
+                                                                                HorizontalOptions="FillAndExpand"
+                                                                                IsVisible="{Binding IsOtherCarrierNameEntryVisible}"
+                                                                                Style="{StaticResource OnBardingEntryFrameStyle}">
+                                                                                <controls:CustomEntry
+                                                                                    x:Name="otherCarrier"
+                                                                                    Margin="5,0,0,0"
+                                                                                    FontFamily="OpenSansSemiBold"
+                                                                                    FontSize="{OnPlatform Android='16',
+                                                                                                          iOS='15'}"
+                                                                                    HorizontalOptions="FillAndExpand"
+                                                                                    Placeholder="Carrier Name"
+                                                                                    PlaceholderColor="#8FABC9"
+                                                                                    Text="{Binding OrtherCarrierName}"
+                                                                                    TextChanged="OtherCarrier_TextChanged"
+                                                                                    TextColor="#444444"
+                                                                                    VerticalOptions="CenterAndExpand" />
+                                                                            </Frame>
+
+                                                                            <Grid RowDefinitions="*">
+                                                                                <StackLayout Grid.Row="0" Spacing="20">
+
+                                                                                    <Frame
+                                                                                        BorderColor="#8FABC9"
+                                                                                        HasShadow="False"
+                                                                                        HorizontalOptions="FillAndExpand"
+                                                                                        Style="{StaticResource OnBardingEntryFrameStyle}">
+                                                                                        <StackLayout HorizontalOptions="FillAndExpand" Orientation="Horizontal">
+                                                                                            <Label
+                                                                                                Margin="5,0,0,0"
+                                                                                                FontFamily="OpenSansSemiBold"
+                                                                                                FontSize="{OnPlatform Android='16',
+                                                                                                                      iOS='15'}"
+                                                                                                HorizontalOptions="FillAndExpand"
+                                                                                                IsEnabled="False"
+                                                                                                Text="{Binding SelectedETA.name, FallbackValue='ETA', TargetNullValue='ETA'}"
+                                                                                                TextColor="{Binding SelectedETA.SelectedColor, FallbackValue='#8FABC9', TargetNullValue='#8FABC9'}"
+                                                                                                VerticalOptions="CenterAndExpand" />
+                                                                                            <ImageButton
+                                                                                                BackgroundColor="Transparent"
+                                                                                                Command="{Binding SelectETATap}"
+                                                                                                HorizontalOptions="EndAndExpand"
+                                                                                                Source="drop_down.png"
+                                                                                                WidthRequest="20" />
+                                                                                        </StackLayout>
+                                                                                        <Frame.GestureRecognizers>
+                                                                                            <TapGestureRecognizer Command="{Binding SelectETATap}" />
+                                                                                        </Frame.GestureRecognizers>
+                                                                                    </Frame>
+
+                                                                                    <Frame
+                                                                                        BorderColor="#8FABC9"
+                                                                                        HasShadow="False"
+                                                                                        HorizontalOptions="FillAndExpand"
+                                                                                        Style="{StaticResource OnBardingEntryFrameStyle}">
+                                                                                        <controls:CustomEntry
+                                                                                            x:Name="proNumber"
+                                                                                            Margin="5,0,0,0"
+                                                                                            FontFamily="OpenSansSemiBold"
+                                                                                            FontSize="{OnPlatform Android='16',
+                                                                                                                  iOS='15'}"
+                                                                                            HorizontalOptions="FillAndExpand"
+                                                                                            Placeholder="PRO Number"
+                                                                                            PlaceholderColor="#8FABC9"
+                                                                                            Text="{Binding ProNumber}"
+                                                                                            TextColor="#444444"
+                                                                                            VerticalOptions="CenterAndExpand" />
+                                                                                    </Frame>
+
+                                                                                    <Frame
+                                                                                        BorderColor="#8FABC9"
+                                                                                        HasShadow="False"
+                                                                                        HorizontalOptions="FillAndExpand"
+                                                                                        Style="{StaticResource OnBardingEntryFrameStyle}">
+                                                                                        <StackLayout Orientation="Horizontal">
+                                                                                            <Label
+                                                                                                x:Name="EntryDatePicker"
+                                                                                                FontSize="{OnPlatform Android='16',
+                                                                                                                      iOS='15'}"
+                                                                                                HeightRequest="40"
+                                                                                                HorizontalOptions="FillAndExpand"
+                                                                                                Text="{Binding Source={x:Static system:DateTime.Now}, StringFormat='{0:MM/dd/yyyy}'}"
+                                                                                                TextColor="#444444"
+                                                                                                VerticalTextAlignment="Center" />
+                                                                                            <DatePicker
+                                                                                                x:Name="datePicker"
+                                                                                                DateSelected="datePicker_DateSelected"
+                                                                                                FontSize="13"
+                                                                                                Opacity="0" />
+                                                                                            <Image
+                                                                                                HorizontalOptions="End"
+                                                                                                Source="drop_down.png"
+                                                                                                WidthRequest="20">
+                                                                                                <Image.GestureRecognizers>
+                                                                                                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" />
+                                                                                                </Image.GestureRecognizers>
+                                                                                            </Image>
+                                                                                        </StackLayout>
+                                                                                        <Frame.GestureRecognizers>
+                                                                                            <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" />
+                                                                                        </Frame.GestureRecognizers>
+                                                                                    </Frame>
+                                                                                </StackLayout>
+
+                                                                                <Grid
+                                                                                    Grid.Row="0"
+                                                                                    BackgroundColor="Transparent"
+                                                                                    IsVisible="{Binding ETAListIsVisible}"
+                                                                                    VerticalOptions="StartAndExpand">
+                                                                                    <ContentView>
+                                                                                        <ContentView.GestureRecognizers>
+                                                                                            <TapGestureRecognizer Command="{Binding TogglePopupCommand}" />
+                                                                                        </ContentView.GestureRecognizers>
+                                                                                    </ContentView>
+                                                                                    <Frame
+                                                                                        Padding="{OnPlatform Android='12,12,12,8',
+                                                                                                             iOS='10'}"
+                                                                                        BackgroundColor="White"
+                                                                                        BorderColor="#803D7CCA"
+                                                                                        CornerRadius="{OnPlatform Android='30',
+                                                                                                                  iOS='26'}"
+                                                                                        HasShadow="{OnPlatform Android='True',
+                                                                                                               iOS='False'}"
+                                                                                        HeightRequest="{Binding ListHeight}"
+                                                                                        VerticalOptions="StartAndExpand">
+                                                                                        <!--
+                                                                                            xct:ShadowEffect.Color="{OnPlatform Android='#444444',iOS='#8FABC9'}"
+                                                                                            xct:ShadowEffect.Radius="{OnPlatform Android='5', iOS='5'}"
+                                                                                            xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                                                                                            xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='4'}"
+                                                                                            xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='4'}"
+                                                                                        -->
+                                                                                        <CollectionView
+                                                                                            ItemsSource="{Binding ETACollection}"
+                                                                                            SelectedItem="{Binding SelectedETA}"
+                                                                                            SelectionChangedCommand="{Binding ETAChangeCommand}"
+                                                                                            SelectionMode="Single">
+                                                                                            <CollectionView.ItemsLayout>
+                                                                                                <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                                                                                            </CollectionView.ItemsLayout>
+                                                                                            <CollectionView.ItemTemplate>
+                                                                                                <DataTemplate>
+                                                                                                    <StackLayout
+                                                                                                        Margin="0"
+                                                                                                        Padding="0"
+                                                                                                        Spacing="8"
+                                                                                                        VerticalOptions="CenterAndExpand">
+                                                                                                        <StackLayout Margin="10,3,10,3" Spacing="0">
+                                                                                                            <Label
+                                                                                                                FontFamily="OpenSansSemiBold"
+                                                                                                                FontSize="{OnPlatform Android='16',
+                                                                                                                                      iOS='15'}"
+                                                                                                                HorizontalOptions="FillAndExpand"
+                                                                                                                Text="{Binding name}"
+                                                                                                                TextColor="#444444" />
+                                                                                                        </StackLayout>
+                                                                                                        <BoxView
+                                                                                                            BackgroundColor="#50444444"
+                                                                                                            HeightRequest="1"
+                                                                                                            HorizontalOptions="FillAndExpand"
+                                                                                                            IsVisible="{Binding Seperator}"
+                                                                                                            VerticalOptions="Center" />
+                                                                                                    </StackLayout>
+                                                                                                </DataTemplate>
+                                                                                            </CollectionView.ItemTemplate>
+                                                                                            <CollectionView.EmptyView>
+                                                                                                <Label
+                                                                                                    Margin="20,0,0,0"
+                                                                                                    FontFamily="OpenSansSemiBold"
+                                                                                                    FontSize="{OnPlatform Android='16',
+                                                                                                                          iOS='17'}"
+                                                                                                    HorizontalOptions="FillAndExpand"
+                                                                                                    Text="No ETA's found"
+                                                                                                    TextColor="#444444"
+                                                                                                    VerticalOptions="CenterAndExpand"
+                                                                                                    VerticalTextAlignment="Center" />
+                                                                                            </CollectionView.EmptyView>
+                                                                                        </CollectionView>
+                                                                                    </Frame>
+                                                                                </Grid>
+                                                                            </Grid>
+
+                                                                        </StackLayout>
+
+                                                                        <Grid
+                                                                            Grid.Row="0"
+                                                                            BackgroundColor="Transparent"
+                                                                            IsVisible="{Binding CarrierIsVisible}"
+                                                                            VerticalOptions="StartAndExpand">
+                                                                            <ContentView>
+                                                                                <ContentView.GestureRecognizers>
+                                                                                    <TapGestureRecognizer Command="{Binding TogglePopupCommand}" />
+                                                                                </ContentView.GestureRecognizers>
+                                                                            </ContentView>
+                                                                            <Frame
+                                                                                Grid.Row="0"
+                                                                                Padding="{OnPlatform Android='12,12,12,8',
+                                                                                                     iOS='10'}"
+                                                                                BackgroundColor="White"
+                                                                                BorderColor="#803D7CCA"
+                                                                                CornerRadius="{OnPlatform Android='30',
+                                                                                                          iOS='26'}"
+                                                                                HasShadow="{OnPlatform Android='True',
+                                                                                                       iOS='False'}"
+                                                                                HeightRequest="{Binding ListHeight}"
+                                                                                VerticalOptions="StartAndExpand">
+                                                                                <!--
+                                                                                    xct:ShadowEffect.Color="{OnPlatform Android='#444444',iOS='#8FABC9'}"
+                                                                                    xct:ShadowEffect.Radius="{OnPlatform Android='5', iOS='5'}"
+                                                                                    xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                                                                                    xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='4'}"
+                                                                                    xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='4'}"
+                                                                                -->
+                                                                                <Grid RowDefinitions="auto,*">
+
+                                                                                    <SearchBar
+                                                                                        Grid.Row="0"
+                                                                                        FontFamily="OpenSansSemiBold"
+                                                                                        FontSize="{OnPlatform Android='16',
+                                                                                                              iOS='15'}"
+                                                                                        IsVisible="{Binding IsCarrierSearchBarVisible}"
+                                                                                        Placeholder="Search"
+                                                                                        PlaceholderColor="#21212180"
+                                                                                        TextChanged="SearchCarrier_TextChanged"
+                                                                                        TextColor="#444444" />
+
+                                                                                    <CollectionView
+                                                                                        Grid.Row="1"
+                                                                                        ItemsSource="{Binding CarrierCollection}"
+                                                                                        SelectedItem="{Binding SelectedCarrier}"
+                                                                                        SelectionChangedCommand="{Binding CarrierChangeCommand}"
+                                                                                        SelectionMode="Single">
+                                                                                        <CollectionView.ItemsLayout>
+                                                                                            <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                                                                                        </CollectionView.ItemsLayout>
+                                                                                        <CollectionView.ItemTemplate>
+                                                                                            <DataTemplate>
+                                                                                                <StackLayout
+                                                                                                    Margin="0"
+                                                                                                    Padding="0"
+                                                                                                    Spacing="8"
+                                                                                                    VerticalOptions="CenterAndExpand">
+                                                                                                    <StackLayout Margin="10,3,10,3" Spacing="0">
+                                                                                                        <Label
+                                                                                                            FontFamily="OpenSansSemiBold"
+                                                                                                            FontSize="{OnPlatform Android='16',
+                                                                                                                                  iOS='15'}"
+                                                                                                            HorizontalOptions="FillAndExpand"
+                                                                                                            Text="{Binding name}"
+                                                                                                            TextColor="#444444" />
+                                                                                                    </StackLayout>
+                                                                                                    <BoxView
+                                                                                                        BackgroundColor="#50444444"
+                                                                                                        HeightRequest="1"
+                                                                                                        HorizontalOptions="FillAndExpand"
+                                                                                                        IsVisible="{Binding Seperator}"
+                                                                                                        VerticalOptions="Center" />
+                                                                                                </StackLayout>
+                                                                                            </DataTemplate>
+                                                                                        </CollectionView.ItemTemplate>
+                                                                                        <CollectionView.EmptyView>
+                                                                                            <Label
+                                                                                                Margin="20,0,0,0"
+                                                                                                FontFamily="OpenSansSemiBold"
+                                                                                                FontSize="{OnPlatform Android='16',
+                                                                                                                      iOS='17'}"
+                                                                                                HorizontalOptions="FillAndExpand"
+                                                                                                Text="No Carrier found"
+                                                                                                TextColor="#444444"
+                                                                                                VerticalOptions="CenterAndExpand"
+                                                                                                VerticalTextAlignment="Center" />
+                                                                                        </CollectionView.EmptyView>
+                                                                                    </CollectionView>
+                                                                                </Grid>
+                                                                            </Frame>
+                                                                        </Grid>
+                                                                    </Grid>
+
+                                                                </StackLayout>
+
+                                                                <Grid
+                                                                    Grid.Row="0"
+                                                                    BackgroundColor="Transparent"
+                                                                    IsVisible="{Binding LocationListIsVisible}"
+                                                                    VerticalOptions="StartAndExpand">
+                                                                    <ContentView>
+                                                                        <ContentView.GestureRecognizers>
+                                                                            <TapGestureRecognizer Command="{Binding TogglePopupCommand}" />
+                                                                        </ContentView.GestureRecognizers>
+                                                                    </ContentView>
+                                                                    <Frame
+                                                                        Padding="{OnPlatform Android='12,12,12,8',
+                                                                                             iOS='10'}"
+                                                                        BackgroundColor="White"
+                                                                        BorderColor="#803D7CCA"
+                                                                        CornerRadius="{OnPlatform Android='30',
+                                                                                                  iOS='26'}"
+                                                                        HasShadow="{OnPlatform Android='True',
+                                                                                               iOS='False'}"
+                                                                        HeightRequest="{Binding ListHeight}"
+                                                                        VerticalOptions="StartAndExpand">
+                                                                        <!--
+                                                                            xct:ShadowEffect.Color="{OnPlatform Android='#444444',iOS='#8FABC9'}"
+                                                                            xct:ShadowEffect.Radius="{OnPlatform Android='5', iOS='5'}"
+                                                                            xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                                                                            xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='4'}"
+                                                                            xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='4'}"
+                                                                        -->
+                                                                        <Grid RowDefinitions="auto,*">
+                                                                            <SearchBar
+                                                                                Grid.Row="0"
+                                                                                FontFamily="OpenSansSemiBold"
+                                                                                FontSize="{OnPlatform Android='16',
+                                                                                                      iOS='15'}"
+                                                                                IsVisible="{Binding IsLocationSearchBarVisible}"
+                                                                                Placeholder="Search"
+                                                                                PlaceholderColor="#21212180"
+                                                                                TextChanged="SearchLocation_TextChanged"
+                                                                                TextColor="#444444" />
+                                                                            <CollectionView
+                                                                                Grid.Row="1"
+                                                                                ItemsSource="{Binding LocatonCollection}"
+                                                                                SelectedItem="{Binding SelectedLocation}"
+                                                                                SelectionChangedCommand="{Binding LocationChangeCommand}"
+                                                                                SelectionMode="Single">
+                                                                                <CollectionView.ItemsLayout>
+                                                                                    <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                                                                                </CollectionView.ItemsLayout>
+                                                                                <CollectionView.ItemTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <StackLayout
+                                                                                            Margin="0"
+                                                                                            Padding="0"
+                                                                                            Spacing="8"
+                                                                                            VerticalOptions="CenterAndExpand">
+                                                                                            <StackLayout Margin="10,3,10,3" Spacing="0">
+                                                                                                <Label
+                                                                                                    FontFamily="OpenSansSemiBold"
+                                                                                                    FontSize="{OnPlatform Android='16',
+                                                                                                                          iOS='15'}"
+                                                                                                    HorizontalOptions="FillAndExpand"
+                                                                                                    LineBreakMode="TailTruncation"
+                                                                                                    MaxLines="1"
+                                                                                                    Text="{Binding name}"
+                                                                                                    TextColor="#444444" />
+                                                                                            </StackLayout>
+                                                                                            <BoxView
+                                                                                                BackgroundColor="#50444444"
+                                                                                                HeightRequest="1"
+                                                                                                HorizontalOptions="FillAndExpand"
+                                                                                                IsVisible="{Binding Seperator}"
+                                                                                                VerticalOptions="Center" />
+                                                                                        </StackLayout>
+                                                                                    </DataTemplate>
+                                                                                </CollectionView.ItemTemplate>
+                                                                                <CollectionView.EmptyView>
+                                                                                    <Label
+                                                                                        Margin="20,0,0,0"
+                                                                                        FontFamily="OpenSansSemiBold"
+                                                                                        FontSize="{OnPlatform Android='16',
+                                                                                                              iOS='17'}"
+                                                                                        HorizontalOptions="FillAndExpand"
+                                                                                        Text="No location found"
+                                                                                        TextColor="#444444"
+                                                                                        VerticalOptions="CenterAndExpand"
+                                                                                        VerticalTextAlignment="Center" />
+                                                                                </CollectionView.EmptyView>
+                                                                            </CollectionView>
+
+                                                                        </Grid>
+                                                                    </Frame>
+                                                                </Grid>
+                                                            </Grid>
+
+                                                        </StackLayout>
+
+                                                        <Grid
+                                                            BackgroundColor="Transparent"
+                                                            IsVisible="{Binding ConsignedCustomerListVisible}"
+                                                            VerticalOptions="StartAndExpand">
+                                                            <ContentView>
+                                                                <ContentView.GestureRecognizers>
+                                                                    <TapGestureRecognizer Command="{Binding TogglePopupCommand}" />
+                                                                </ContentView.GestureRecognizers>
+                                                            </ContentView>
+                                                            <Frame
+                                                                Padding="{OnPlatform Android='12,12,12,8',
+                                                                                     iOS='10'}"
+                                                                BackgroundColor="White"
+                                                                BorderColor="#803D7CCA"
+                                                                CornerRadius="{OnPlatform Android='30',
+                                                                                          iOS='26'}"
+                                                                HasShadow="{OnPlatform Android='True',
+                                                                                       iOS='False'}"
+                                                                HeightRequest="{Binding ListHeight}"
+                                                                VerticalOptions="StartAndExpand">
+                                                                <!--
+                                                                    xct:ShadowEffect.Color="{OnPlatform Android='#444444',iOS='#8FABC9'}"
+                                                                    xct:ShadowEffect.Radius="{OnPlatform Android='5', iOS='5'}"
+                                                                    xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                                                                    xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='4'}"
+                                                                    xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='4'}"
+                                                                -->
+                                                                <StackLayout>
+
+                                                                    <SearchBar
+                                                                        FontFamily="OpenSansSemiBold"
+                                                                        FontSize="{OnPlatform Android='16',
+                                                                                              iOS='15'}"
+                                                                        IsVisible="{Binding IsConsignedSearchBarVisible}"
+                                                                        Placeholder="Search"
+                                                                        PlaceholderColor="#21212180"
+                                                                        TextChanged="SearchConsignedCustomer_TextChanged"
+                                                                        TextColor="#444444" />
+
+                                                                    <CollectionView
+                                                                        ItemsSource="{Binding ConsignedCustomerList}"
+                                                                        SelectedItem="{Binding SelectedConsignedCustomer}"
+                                                                        SelectionChangedCommand="{Binding ConsignedCustomerChangeCommand}"
+                                                                        SelectionMode="Single">
+                                                                        <CollectionView.ItemsLayout>
+                                                                            <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                                                                        </CollectionView.ItemsLayout>
+                                                                        <CollectionView.ItemTemplate>
+                                                                            <DataTemplate>
+                                                                                <StackLayout
+                                                                                    Margin="0"
+                                                                                    Padding="0"
+                                                                                    Spacing="8"
+                                                                                    VerticalOptions="CenterAndExpand">
+                                                                                    <StackLayout Margin="10,3,10,3" Spacing="0">
+                                                                                        <Label
+                                                                                            FontFamily="OpenSansSemiBold"
+                                                                                            FontSize="{OnPlatform Android='16',
+                                                                                                                  iOS='15'}"
+                                                                                            HorizontalOptions="FillAndExpand"
+                                                                                            LineBreakMode="TailTruncation"
+                                                                                            MaxLines="1"
+                                                                                            Text="{Binding customerName}"
+                                                                                            TextColor="#444444" />
+                                                                                    </StackLayout>
+                                                                                    <BoxView
+                                                                                        BackgroundColor="#50444444"
+                                                                                        HeightRequest="1"
+                                                                                        HorizontalOptions="FillAndExpand"
+                                                                                        IsVisible="{Binding Seperator}"
+                                                                                        VerticalOptions="Center" />
+                                                                                </StackLayout>
+                                                                            </DataTemplate>
+                                                                        </CollectionView.ItemTemplate>
+                                                                        <CollectionView.EmptyView>
+                                                                            <Label
+                                                                                Margin="20,0,0,0"
+                                                                                FontFamily="OpenSansSemiBold"
+                                                                                FontSize="{OnPlatform Android='16',
+                                                                                                      iOS='17'}"
+                                                                                HorizontalOptions="FillAndExpand"
+                                                                                Text="No customer found"
+                                                                                TextColor="#444444"
+                                                                                VerticalOptions="CenterAndExpand"
+                                                                                VerticalTextAlignment="Center" />
+                                                                        </CollectionView.EmptyView>
+                                                                    </CollectionView>
+                                                                </StackLayout>
+                                                            </Frame>
+                                                        </Grid>
+                                                    </Grid>
+                                                </StackLayout>
+
+                                                <Grid
+                                                    BackgroundColor="Transparent"
+                                                    IsVisible="{Binding OrderListVisible}"
+                                                    VerticalOptions="StartAndExpand">
+                                                    <ContentView>
+                                                        <ContentView.GestureRecognizers>
+                                                            <TapGestureRecognizer Command="{Binding TogglePopupCommand}" />
+                                                        </ContentView.GestureRecognizers>
+                                                    </ContentView>
+                                                    <Frame
+                                                        Padding="{OnPlatform Android='12,12,12,8',
+                                                                             iOS='10'}"
+                                                        BackgroundColor="White"
+                                                        BorderColor="#803D7CCA"
+                                                        CornerRadius="{OnPlatform Android='30',
+                                                                                  iOS='26'}"
+                                                        HasShadow="{OnPlatform Android='True',
+                                                                               iOS='False'}"
+                                                        HeightRequest="{Binding ListHeight}"
+                                                        VerticalOptions="StartAndExpand">
+                                                        <!--
+                                                            xct:ShadowEffect.Color="{OnPlatform Android='#444444',iOS='#8FABC9'}"
+                                                            xct:ShadowEffect.Radius="{OnPlatform Android='5', iOS='5'}"
+                                                            xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                                                            xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='4'}"
+                                                            xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='4'}"
+                                                        -->
+                                                        <CollectionView
+                                                            ItemsSource="{Binding OrderDetailsList}"
+                                                            SelectedItem="{Binding SelectedOrder}"
+                                                            SelectionChangedCommand="{Binding OrderChangeCommand}"
+                                                            SelectionMode="Single">
+                                                            <CollectionView.ItemsLayout>
+                                                                <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                                                            </CollectionView.ItemsLayout>
+                                                            <CollectionView.ItemTemplate>
+                                                                <DataTemplate>
+                                                                    <StackLayout
+                                                                        Margin="0"
+                                                                        Padding="0"
+                                                                        Spacing="8"
+                                                                        VerticalOptions="CenterAndExpand">
+                                                                        <StackLayout Margin="10,3,10,3" Spacing="0">
+                                                                            <Label
+                                                                                FontFamily="OpenSansSemiBold"
+                                                                                FontSize="{OnPlatform Android='16',
+                                                                                                      iOS='15'}"
+                                                                                HorizontalOptions="FillAndExpand"
+                                                                                LineBreakMode="TailTruncation"
+                                                                                MaxLines="1"
+                                                                                Text="{Binding orderNumber}"
+                                                                                TextColor="#444444" />
+                                                                        </StackLayout>
+                                                                        <BoxView
+                                                                            BackgroundColor="#50444444"
+                                                                            HeightRequest="1"
+                                                                            HorizontalOptions="FillAndExpand"
+                                                                            IsVisible="{Binding Seperator}"
+                                                                            VerticalOptions="Center" />
+                                                                    </StackLayout>
+                                                                </DataTemplate>
+                                                            </CollectionView.ItemTemplate>
+                                                            <CollectionView.EmptyView>
+                                                                <Label
+                                                                    Margin="20,0,0,0"
+                                                                    FontFamily="OpenSansSemiBold"
+                                                                    FontSize="{OnPlatform Android='16',
+                                                                                          iOS='17'}"
+                                                                    HorizontalOptions="FillAndExpand"
+                                                                    Text="No order found"
+                                                                    TextColor="#444444"
+                                                                    VerticalOptions="CenterAndExpand"
+                                                                    VerticalTextAlignment="Center" />
+                                                            </CollectionView.EmptyView>
+                                                        </CollectionView>
+                                                    </Frame>
+                                                </Grid>
+
+                                            </Grid>
+                                        </StackLayout>
+
+                                        <Grid
+                                            BackgroundColor="Transparent"
+                                            IsVisible="{Binding CustomerListIsVisible}"
+                                            VerticalOptions="StartAndExpand">
+                                            <ContentView>
+                                                <ContentView.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding TogglePopupCommand}" />
+                                                </ContentView.GestureRecognizers>
+                                            </ContentView>
+                                            <Frame
+                                                Padding="{OnPlatform Android='12,12,12,8',
+                                                                     iOS='10'}"
+                                                BackgroundColor="White"
+                                                BorderColor="#803D7CCA"
+                                                CornerRadius="{OnPlatform Android='30',
+                                                                          iOS='26'}"
+                                                HasShadow="{OnPlatform Android='True',
+                                                                       iOS='False'}"
+                                                HeightRequest="{Binding ListHeight}"
+                                                VerticalOptions="StartAndExpand">
+                                                <!--
+                                                    xct:ShadowEffect.Color="{OnPlatform Android='#444444',iOS='#8FABC9'}"
+                                                    xct:ShadowEffect.Radius="{OnPlatform Android='5', iOS='5'}"
+                                                    xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                                                    xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='4'}"
+                                                    xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='4'}"
+                                                -->
+                                                <CollectionView
+                                                    ItemsSource="{Binding CustomerList}"
+                                                    SelectedItem="{Binding SelectedCustomer}"
+                                                    SelectionChangedCommand="{Binding CustomerChangeCommand}"
+                                                    SelectionMode="Single">
+                                                    <CollectionView.ItemsLayout>
+                                                        <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                                                    </CollectionView.ItemsLayout>
+                                                    <CollectionView.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <StackLayout
+                                                                Margin="0"
+                                                                Padding="0"
+                                                                Spacing="8"
+                                                                VerticalOptions="CenterAndExpand">
+                                                                <StackLayout Margin="10,3,10,3" Spacing="0">
+                                                                    <Label
+                                                                        FontFamily="OpenSansSemiBold"
+                                                                        FontSize="{OnPlatform Android='16',
+                                                                                              iOS='15'}"
+                                                                        HorizontalOptions="FillAndExpand"
+                                                                        LineBreakMode="TailTruncation"
+                                                                        MaxLines="1"
+                                                                        Text="{Binding name}"
+                                                                        TextColor="#444444" />
+                                                                </StackLayout>
+                                                                <BoxView
+                                                                    BackgroundColor="#50444444"
+                                                                    HeightRequest="1"
+                                                                    HorizontalOptions="FillAndExpand"
+                                                                    IsVisible="{Binding Seperator}"
+                                                                    VerticalOptions="Center" />
+                                                            </StackLayout>
+                                                        </DataTemplate>
+                                                    </CollectionView.ItemTemplate>
+                                                    <CollectionView.EmptyView>
+                                                        <Label
+                                                            Margin="20,0,0,0"
+                                                            FontFamily="OpenSansSemiBold"
+                                                            FontSize="{OnPlatform Android='16',
+                                                                                  iOS='17'}"
+                                                            HorizontalOptions="FillAndExpand"
+                                                            Text="No customer found"
+                                                            TextColor="#444444"
+                                                            VerticalOptions="CenterAndExpand"
+                                                            VerticalTextAlignment="Center" />
+                                                    </CollectionView.EmptyView>
+                                                </CollectionView>
+                                            </Frame>
+                                        </Grid>
+                                    </Grid>
+                                </StackLayout>
+
+                                <Grid
+                                    BackgroundColor="Transparent"
+                                    IsVisible="{Binding CompanyListIsVisible}"
+                                    VerticalOptions="StartAndExpand">
+                                    <ContentView>
+                                        <ContentView.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding TogglePopupCommand}" />
+                                        </ContentView.GestureRecognizers>
+                                    </ContentView>
+                                    <Frame
+                                        Padding="{OnPlatform Android='12,12,12,8',
+                                                             iOS='10'}"
+                                        BackgroundColor="White"
+                                        BorderColor="#803D7CCA"
+                                        CornerRadius="{OnPlatform Android='30',
+                                                                  iOS='26'}"
+                                        HasShadow="{OnPlatform Android='True',
+                                                               iOS='False'}"
+                                        HeightRequest="{Binding ListHeight}"
+                                        VerticalOptions="StartAndExpand">
+
+                                        <!--
+                                            xct:ShadowEffect.Color="{OnPlatform Android='#444444',iOS='#8FABC9'}"
+                                            xct:ShadowEffect.Radius="{OnPlatform Android='5', iOS='5'}"
+                                            xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                                            xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='4'}"
+                                            xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='4'}"
+                                        -->
+                                        <CollectionView
+                                            ItemsSource="{Binding CompanyList}"
+                                            SelectedItem="{Binding SelectedCompany}"
+                                            SelectionChangedCommand="{Binding CompanyChangeCommand}"
+                                            SelectionMode="Single">
+                                            <CollectionView.ItemsLayout>
+                                                <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                                            </CollectionView.ItemsLayout>
+                                            <CollectionView.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackLayout
+                                                        Margin="0"
+                                                        Padding="0"
+                                                        Spacing="8"
+                                                        VerticalOptions="CenterAndExpand">
+                                                        <StackLayout Margin="10,3,10,3" Spacing="0">
+                                                            <Label
+                                                                FontFamily="OpenSansSemiBold"
+                                                                FontSize="{OnPlatform Android='16',
+                                                                                      iOS='15'}"
+                                                                HorizontalOptions="FillAndExpand"
+                                                                Text="{Binding name}"
+                                                                TextColor="#444444" />
+                                                        </StackLayout>
+                                                        <BoxView
+                                                            BackgroundColor="#50444444"
+                                                            HeightRequest="1"
+                                                            HorizontalOptions="FillAndExpand"
+                                                            IsVisible="{Binding Seperator}"
+                                                            VerticalOptions="Center" />
+                                                    </StackLayout>
+                                                </DataTemplate>
+                                            </CollectionView.ItemTemplate>
+                                            <CollectionView.EmptyView>
+                                                <Label
+                                                    Margin="20,0,0,0"
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="{OnPlatform Android='16',
+                                                                          iOS='17'}"
+                                                    HorizontalOptions="FillAndExpand"
+                                                    Text="No company found"
+                                                    TextColor="#444444"
+                                                    VerticalOptions="CenterAndExpand"
+                                                    VerticalTextAlignment="Center" />
+                                            </CollectionView.EmptyView>
+                                        </CollectionView>
+                                    </Frame>
+                                </Grid>
+                            </Grid>
+                        </StackLayout>
+
+                        <Grid
+                            Grid.Row="0"
+                            BackgroundColor="Transparent"
+                            IsVisible="{Binding ShipmentTypeListIsVisible}"
+                            VerticalOptions="StartAndExpand">
+                            <ContentView>
+                                <ContentView.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding TogglePopupCommand}" />
+                                </ContentView.GestureRecognizers>
+                            </ContentView>
+                            <Frame
+                                Grid.Row="0"
+                                Padding="{OnPlatform Android='12',
+                                                     iOS='10'}"
+                                BackgroundColor="White"
+                                BorderColor="#803D7CCA"
+                                CornerRadius="{OnPlatform Android='30',
+                                                          iOS='26'}"
+                                HasShadow="{OnPlatform Android='True',
+                                                       iOS='False'}"
+                                HeightRequest="{Binding ListHeight}"
+                                IsVisible="{Binding ShipmentTypeListIsVisible}"
+                                VerticalOptions="StartAndExpand">
+                                <!--
+                                    xct:ShadowEffect.Color="{OnPlatform Android='#444444',iOS='#8FABC9'}"
+                                    xct:ShadowEffect.Radius="{OnPlatform Android='5', iOS='5'}"
+                                    xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                                    xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='4'}"
+                                    xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='4'}"
+                                -->
+                                <CollectionView
+                                    x:Name="ShipmentTypeList"
+                                    ItemsSource="{Binding ShipmentTypesCollection}"
+                                    SelectedItem="{Binding SelectedShipmentType}"
+                                    SelectionChangedCommand="{Binding ShipmentTypeChangeCommand}"
+                                    SelectionMode="Single">
+                                    <CollectionView.ItemsLayout>
+                                        <LinearItemsLayout ItemSpacing="6" Orientation="Vertical" />
+                                    </CollectionView.ItemsLayout>
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackLayout
+                                                Margin="0"
+                                                Padding="0"
+                                                Spacing="10">
+                                                <StackLayout Margin="10,0,10,0" Spacing="0">
+                                                    <Label
+                                                        FontFamily="OpenSansSemiBold"
+                                                        FontSize="{OnPlatform Android='16',
+                                                                              iOS='15'}"
+                                                        HorizontalOptions="FillAndExpand"
+                                                        Text="{Binding name}"
+                                                        TextColor="#444444" />
+                                                </StackLayout>
+                                                <BoxView
+                                                    BackgroundColor="#50444444"
+                                                    HeightRequest="1"
+                                                    HorizontalOptions="FillAndExpand"
+                                                    IsVisible="{Binding Seperator}"
+                                                    VerticalOptions="Center" />
+                                            </StackLayout>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                    <CollectionView.EmptyView>
+                                        <Label
+                                            Margin="20,0,0,0"
+                                            FontFamily="OpenSansSemiBold"
+                                            FontSize="{OnPlatform Android='16',
+                                                                  iOS='17'}"
+                                            HorizontalOptions="FillAndExpand"
+                                            Text="No shipmentTypeFound found"
+                                            TextColor="#444444"
+                                            VerticalOptions="CenterAndExpand"
+                                            VerticalTextAlignment="Center" />
+                                    </CollectionView.EmptyView>
+                                </CollectionView>
+                            </Frame>
+                        </Grid>
+
+                    </Grid>
+
+                </ScrollView>
+
+                <Button
+                    Grid.Row="2"
+                    BackgroundColor="{Binding IsShipmentEnable, Converter={x:StaticResource SelectedButtonColorConverter}}"
+                    Command="{Binding ShipCommand}"
+                    Style="{StaticResource ScanQRCodeButtonStyle}"
+                    Text="Ship" />
+                <!--
+                    xct:ShadowEffect.Color="#3D7CCA"
+                    xct:ShadowEffect.Radius="{OnPlatform Android='8', iOS='5'}"
+                    xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                    xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='2'}"
+                    xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='2'}"
+                -->
+            </Grid>
+
+            <Grid
+                Grid.RowSpan="1"
+                BackgroundColor="#444444"
+                IsVisible="{Binding ConfirmationPopupVisible}"
+                Opacity=".97"
+                VerticalOptions="FillAndExpand">
+                <ContentView>
+                    <ContentView.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ToggleConfirmation}" />
+                    </ContentView.GestureRecognizers>
+                </ContentView>
+                <StackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                    <Frame
+                        Margin="10"
+                        CornerRadius="22"
+                        HasShadow="False">
+                        <!--
+                            xct:ShadowEffect.Color="#000000"
+                            xct:ShadowEffect.Radius="5"
+                            xct:ShadowEffect.Opacity="0.4"
+                            xct:ShadowEffect.OffsetY="4"
+                            xct:ShadowEffect.OffsetX="4"
+                        -->
+                        <Grid
+                            Padding="{OnPlatform Android='18,20,18,20',
+                                                 iOS='0,0,0,0'}"
+                            RowDefinitions="auto,*,auto"
+                            RowSpacing="20">
+                            <ImageButton
+                                Grid.Row="0"
+                                Aspect="AspectFit"
+                                BackgroundColor="Transparent"
+                                HorizontalOptions="CenterAndExpand"
+                                Source="group.png"
+                                VerticalOptions="Center"
+                                HeightRequest="56"/>
+                            <ScrollView Grid.Row="1">
+                                <Label
+                                    FontFamily="OpenSansRegular"
+                                    HorizontalTextAlignment="Center"
+                                    Text="{Binding PopUpMessage}"
+                                    TextColor="#444444" />
+
+                            </ScrollView>
+
+                            <StackLayout Grid.Row="2" Orientation="Horizontal">
+                                <Button
+                                    BackgroundColor="White"
+                                    Command="{Binding ToggleConfirmation}"
+                                    FontFamily="OpenSansRegular"
+                                    FontSize="{OnPlatform Android='17',
+                                                          iOS='16'}"
+                                    HeightRequest="{OnPlatform Android='40',
+                                                               iOS='30'}"
+                                    Text="No"
+                                    TextColor="#3D7CCA"
+                                    TextTransform="None"
+                                    WidthRequest="{OnPlatform Android='136',
+                                                              iOS='126'}" />
+                                <Button
+                                    BackgroundColor="#3D7CCA"
+                                    Command="{Binding ConfirmationCommand}"
+                                    FontFamily="OpenSansRegular"
+                                    FontSize="{OnPlatform Android='17',
+                                                          iOS='16'}"
+                                    HorizontalOptions="CenterAndExpand"
+                                    Style="{StaticResource HeaderButtonStyle}"
+                                    Text="Yes"
+                                    TextColor="White"
+                                    TextTransform="None"
+                                    VerticalOptions="EndAndExpand" />
+                            </StackLayout>
+                        </Grid>
+                    </Frame>
+                </StackLayout>
+            </Grid>
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

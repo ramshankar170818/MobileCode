@@ -1,0 +1,260 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<pages:PopupPage xmlns:pages="http://rotorgames.com"
+                 xmlns="http://xamarin.com/schemas/2014/forms"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
+                 xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+                 xmlns:viewmodels="clr-namespace:QuiltsMobileApp.ViewModels"
+                 CloseWhenBackgroundIsClicked="True"
+                 x:Name="qMUpdateStatusPopupPage"
+                 x:Class="QuiltsMobileApp.Views.CustomViews.QMUpdateStatusPopupPage"
+                 BackgroundClickedCommand="{Binding ToggleUpdateQuiltMaintenancePopupCommand}"
+                 BackgroundClickedCommandParameter="{x:Reference UpdateQuiltMaintenancePopup}">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+        <converters:InverseToBoolConverter x:Key="InverseToBoolConverter" />
+        <ResourceDictionary>
+            <Color x:Key="LightRadioButtonColor">#FFFFFF</Color>
+            <Color x:Key="DarkRadioButtonColor">#FFFFFF</Color>
+            <ControlTemplate x:Key="ThemeRadioTemplate">
+                <Frame Padding="0"
+                       BackgroundColor="{AppThemeBinding Dark={StaticResource DarkRadioButtonColor},
+                                                      Light={StaticResource LightRadioButtonColor}}"
+                       BorderColor="{AppThemeBinding Dark={StaticResource DarkRadioButtonColor},
+                                                  Light={StaticResource LightRadioButtonColor}}"
+                       HasShadow="False">
+                    <Grid Margin="4">
+                        <Grid BackgroundColor="Transparent">
+                            <Ellipse Fill="White"
+                                     HeightRequest="20"
+                                     HorizontalOptions="Center"
+                                     Stroke="#3D7CCA"
+                                     StrokeThickness="1"
+                                     VerticalOptions="Center"
+                                     WidthRequest="20" />
+                            <Ellipse x:Name="Check"
+                                     BackgroundColor="Transparent"
+                                     Fill="#3D7CCA"
+                                     HeightRequest="12"
+                                     HorizontalOptions="Center"
+                                     Stroke="#3D7CCA"
+                                     StrokeThickness="0"
+                                     VerticalOptions="Center"
+                                     WidthRequest="12" />
+                        </Grid>
+                    </Grid>
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroupList>
+                            <VisualStateGroup x:Name="CheckedStates">
+                                <VisualState x:Name="Checked">
+                                    <VisualState.Setters>
+                                        <Setter TargetName="Check"
+                                                Property="Opacity"
+                                                Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Unchecked">
+                                    <VisualState.Setters>
+                                        <Setter TargetName="Check"
+                                                Property="Opacity"
+                                                Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateGroupList>
+                    </VisualStateManager.VisualStateGroups>
+                </Frame>
+            </ControlTemplate>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid x:Name="UpdateQuiltMaintenancePopup"
+          BackgroundColor="#80444444"
+          Grid.RowSpan="1"
+          VerticalOptions="FillAndExpand">
+        <ContentView>
+            <ContentView.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ToggleUpdateQuiltMaintenancePopupCommand}" />
+            </ContentView.GestureRecognizers>
+        </ContentView>
+
+        <Grid RowDefinitions="Auto"
+              HorizontalOptions="Center"
+              VerticalOptions="Center">
+
+            <Frame  CornerRadius="20"
+                    Margin="20"
+                    Grid.Row="0"
+                    xct:ShadowEffect.Color="#000000"
+                    xct:ShadowEffect.Radius="5"
+                    xct:ShadowEffect.Opacity="0.3"
+                    xct:ShadowEffect.OffsetY="4"
+                    HasShadow="False"
+                    BackgroundColor="White"
+                    VerticalOptions="Center">
+
+                <StackLayout VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             BackgroundColor="White"
+                             Spacing="20">
+                    <Label Text="Update Status"
+                           FontFamily="OpenSansBold"
+                           FontSize="{OnPlatform Android='20',iOS='16'}"
+                           TextColor="#8FABC9"
+                           HorizontalTextAlignment="Center"
+                           HorizontalOptions="FillAndExpand" />
+
+                    <CollectionView x:Name="qpstatuslist"
+                                    ItemsSource="{Binding QuiltPalletStatusList}"
+                                    HeightRequest="{Binding PopupHeight}">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical"
+                                             Span="1"
+                                             VerticalItemSpacing="15"
+                                             HorizontalItemSpacing="15" />
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <StackLayout >
+
+                                    <xct:Expander IsExpanded="{Binding IsExpanded}"
+                                                  Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:QuiltsMaintenancePageViewModel}},Path=ExpandCommand}">
+                                        <xct:Expander.Header>
+                                            <StackLayout Orientation="Horizontal"
+                                                         Spacing="10"
+                                                         HorizontalOptions="StartAndExpand">
+                                                <RadioButton GroupName="allliststatus"
+                                                             ControlTemplate="{StaticResource ThemeRadioTemplate}"
+                                                             IsChecked="{Binding IsChecked}"
+                                                             BindingContext="{Binding .}">
+                                                    <RadioButton.Triggers>
+                                                        <DataTrigger TargetType="RadioButton"
+                                                                     Value="True"
+                                                                     Binding="{Binding Source={RelativeSource AncestorType={x:Type xct:Expander}},Path=IsExpanded}">
+                                                            <Setter Property="IsChecked"
+                                                                    Value="True" />
+                                                        </DataTrigger>
+                                                    </RadioButton.Triggers>
+                                                    <RadioButton.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" />
+                                                    </RadioButton.GestureRecognizers>
+                                                </RadioButton>
+
+                                                <Label Text="{Binding name}"
+                                                       FontFamily="OpenSansSemiBold"
+                                                       FontSize="{OnPlatform Android='16',iOS='14'}"
+                                                       TextColor="#444444"
+                                                       VerticalTextAlignment="Center"
+                                                       HorizontalOptions="FillAndExpand" />
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped_2" />
+                                                </StackLayout.GestureRecognizers>
+                                            </StackLayout>
+                                        </xct:Expander.Header>
+                                        <xct:Expander.ContentTemplate>
+                                            <DataTemplate>
+
+                                                <StackLayout BindableLayout.ItemsSource="{Binding subStatus}"
+                                                             Spacing="5">
+                                                    <BindableLayout.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <StackLayout Spacing="10"
+                                                                         Padding="15,8,0,0"
+                                                                         Orientation="Horizontal">
+                                                                <RadioButton GroupName="subliststatus"
+                                                                             IsChecked="{Binding SubItemChecked,Mode=TwoWay}"
+                                                                             ControlTemplate="{StaticResource ThemeRadioTemplate}"
+                                                                             BindingContext="{Binding .}">
+
+                                                                    <RadioButton.GestureRecognizers>
+                                                                        <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped_1" />
+                                                                    </RadioButton.GestureRecognizers>
+                                                                </RadioButton>
+
+                                                                <Label Text="{Binding subName}"
+                                                                       FontFamily="OpenSansSemiBold"
+                                                                       FontSize="{OnPlatform Android='16',iOS='14'}"
+                                                                       TextColor="#444444"
+                                                                       VerticalTextAlignment="Center"
+                                                                       HorizontalOptions="FillAndExpand" />
+                                                            </StackLayout>
+                                                        </DataTemplate>
+                                                    </BindableLayout.ItemTemplate>
+                                                </StackLayout>
+                                            </DataTemplate>
+                                        </xct:Expander.ContentTemplate>
+                                    </xct:Expander>
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Button Text="Update"
+                            FontFamily="OpenSansBold"
+                            TextTransform="None"
+                            xct:ShadowEffect.Color="#8FABC9"
+                            xct:ShadowEffect.OffsetY="4"
+                            xct:ShadowEffect.Radius="4"
+                            TextColor="White"
+                            Style="{StaticResource HeaderButtonStyle}"
+                            HorizontalOptions="CenterAndExpand"
+                            Command="{Binding UpdateQuiltPalletStatusCommand}"
+                            BackgroundColor="{Binding IsUpdateColor,Converter={x:StaticResource SelectedButtonColorConverter}}" />
+
+                </StackLayout>
+            </Frame>
+
+            <Grid  Grid.Row="0"
+                   BackgroundColor="#80444444"
+                   IsVisible="{Binding IsUpdateStatusWarningPopUpVisible}">
+                <Frame  CornerRadius="20"
+                        HasShadow="False"
+                        xct:ShadowEffect.Color="#000000"
+                        xct:ShadowEffect.Radius="5"
+                        xct:ShadowEffect.Opacity="0.3"
+                        xct:ShadowEffect.OffsetY="4"
+                        VerticalOptions="CenterAndExpand"
+                        Margin="20"
+                        BackgroundColor="White">
+                    <StackLayout x:Name="logoutstack"
+                                 VerticalOptions="Center"
+                                 Spacing="{OnPlatform Android='35',iOS='30'}"
+                                 Padding="{OnPlatform Android='10',iOS='10'}"
+                                 HorizontalOptions="FillAndExpand">
+                        <Label Text="{Binding UpdateConfirmationMessage}"
+                               FontFamily="OpenSansSemiBold"
+                               FontSize="15"
+                               TextColor="#444444"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center" />
+                        <StackLayout Orientation="Horizontal"
+                                     HorizontalOptions="FillAndExpand">
+                            <Button Text="No"
+                                    TextTransform="None"
+                                    TextColor="#3D7CCA"
+                                    BackgroundColor="White"
+                                    BorderColor="#3D7CCA"
+                                    Style="{StaticResource HeaderButtonStyle}"
+                                    BorderWidth="1"
+                                    HorizontalOptions="CenterAndExpand"
+                                    Command="{Binding NoUpdateCommand}" />
+                            <Button Text="Yes"
+                                    TextTransform="None"
+                                    TextColor="White"
+                                    Style="{StaticResource HeaderButtonStyle}"
+                                    HorizontalOptions="CenterAndExpand"
+                                    VerticalOptions="EndAndExpand"
+                                    Command="{Binding YesUpdateCommand}"
+                                    BackgroundColor="#3D7CCA" />
+                        </StackLayout>
+                    </StackLayout>
+                </Frame>
+            </Grid>
+        </Grid>
+    </Grid>
+
+</pages:PopupPage>

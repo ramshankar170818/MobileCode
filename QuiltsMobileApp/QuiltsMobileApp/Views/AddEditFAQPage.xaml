@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+             x:Class="QuiltsMobileApp.Views.AddEditFAQPage"
+              NavigationPage.HasNavigationBar="False">
+    <ContentPage.Content>
+        <Grid>
+            <Grid RowDefinitions="Auto,*,Auto"
+                  RowSpacing="0"
+                  BackgroundColor="#F4F7FC"
+                  Padding="{StaticResource PagePadding}">
+
+                <Grid VerticalOptions="Center"
+                      Grid.Row="0"
+                      Margin="{StaticResource PageMargin}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width=".5*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+                    <StackLayout Grid.Column="0"
+                                 VerticalOptions="FillAndExpand"
+                                 HorizontalOptions="FillAndExpand">
+                        <ImageButton Source="Back"
+                                     BackgroundColor="Transparent"
+                                     Command="{Binding BackButtonCommand}"
+                                     VerticalOptions="CenterAndExpand"
+                                     HorizontalOptions="CenterAndExpand" />
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+
+                    <Label Text="{Binding HeaderText}"
+                           Grid.Column="1"
+                           VerticalOptions="Center"
+                           TextColor="#444444"
+                           Style="{StaticResource MainTitleStyle}" />
+                </Grid>
+                <StackLayout Grid.Row="1" Padding="10" Spacing="10">
+                    <Label Text="Question" FontFamily="OpenSansSemiBold" FontAttributes="Bold" FontSize="{OnPlatform Android='17',iOS='20'}"
+                               TextColor="#444444"/>
+                    <Frame HasShadow="False"
+                               HorizontalOptions="FillAndExpand"
+                               Style="{StaticResource EntryFrameStyle}"
+                               BorderColor="#8FABC9">
+                        <controls:CustomEntry x:Name="txtQuestion"
+                                                  Text="{Binding Question}"
+                                                  PlaceholderColor="#8FABC9"
+                                                  FontFamily="OpenSansRegular"
+                                                  Margin="5,0,0,0"
+                                                  Placeholder="Enter Question"
+                                                  TextColor="#444444"
+                                                  FontSize="{OnPlatform Android='16',iOS='15'}"
+                                                  VerticalOptions="CenterAndExpand"
+                                                  HorizontalOptions="FillAndExpand"/>
+
+                    </Frame>
+                    <Label Text="Answer" FontFamily="OpenSansSemiBold" FontAttributes="Bold" FontSize="{OnPlatform Android='17',iOS='20'}"
+                               TextColor="#444444" Margin="0,20,0,0"/>
+                    <Frame HasShadow="False"
+                               HorizontalOptions="FillAndExpand"
+                               Style="{StaticResource EntryFrameStyle}"
+                               BorderColor="#8FABC9">
+                        <controls:CustomEntry x:Name="txtAnswer"
+                                                  Text="{Binding Answer}"
+                                                  PlaceholderColor="#8FABC9"
+                                                  FontFamily="OpenSansRegular"
+                                                  Margin="5,0,0,0"
+                                                  Placeholder="Enter Answer"
+                                                  TextColor="#444444"
+                                                  FontSize="{OnPlatform Android='16',iOS='15'}"
+                                                  VerticalOptions="CenterAndExpand"
+                                                  HorizontalOptions="FillAndExpand"
+                                                  />
+
+                    </Frame>
+                </StackLayout>
+                <StackLayout Grid.Row="2" Orientation="Horizontal" Padding="15" Spacing="10">
+                    <Button Text="Cancel" 
+                                        TextTransform="None" TextColor="#3D7CCA" 
+                                        BackgroundColor="White"
+                                        BorderColor="#3D7CCA"
+                                        Style="{StaticResource HeaderButtonStyle}"
+                                        BorderWidth="1"  HorizontalOptions="FillAndExpand" Command="{Binding CancelButtonCommand}"/>
+                    <Button Text="Save" TextTransform="None" TextColor="White" 
+                                        Style="{StaticResource HeaderButtonStyle}" 
+                                        HorizontalOptions="FillAndExpand" VerticalOptions="EndAndExpand" BackgroundColor="#3D7CCA" Command="{Binding SaveButtonCommand}"/>
+                </StackLayout>
+            </Grid>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

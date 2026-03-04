@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<TabbedPage
+    x:Class="QuiltsMobileApp.TabbedPage1"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:android="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;assembly=Microsoft.Maui.Controls"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+    xmlns:views="clr-namespace:QuiltsMobileApp.Views"
+    android:TabbedPage.IsSwipePagingEnabled="False"
+    android:TabbedPage.ToolbarPlacement="Bottom"
+    ios:Page.PrefersHomeIndicatorAutoHidden="True"
+    NavigationPage.HasNavigationBar="False"
+    SelectedTabColor="#3D7CCA"
+    UnselectedTabColor="#8FABC9">
+
+    <NavigationPage Title="Home" IconImageSource="home.png" >
+        <x:Arguments>
+            <views:HomePage />
+        </x:Arguments>
+
+    </NavigationPage>
+    <NavigationPage Title="Pallets" IconImageSource="box.png">
+        <x:Arguments>
+            <views:PalletsPage />
+        </x:Arguments>
+    </NavigationPage>
+    <NavigationPage Title="Quilts" IconImageSource="layers.png">
+        <x:Arguments>
+            <views:QuiltsPage />
+        </x:Arguments>
+    </NavigationPage>
+    <NavigationPage Title="Profile" IconImageSource="user.png">
+        <x:Arguments>
+            <views:ProfilePage />
+        </x:Arguments>
+    </NavigationPage>
+
+</TabbedPage>

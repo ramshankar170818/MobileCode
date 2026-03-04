@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QuiltsMobileApp.Views.QuiltsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:CustomView="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+    xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+    xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+    xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Name="quiltsPage"
+    NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+
+        <Grid>
+            <Grid
+                Padding="{StaticResource PagePadding}"
+                BackgroundColor="#F4F7FC"
+                RowDefinitions="Auto,*"
+                RowSpacing="0">
+
+                <StackLayout
+                    Grid.Row="0"
+                    Margin="{StaticResource PageMarginNew}"
+                    Orientation="Horizontal"
+                    VerticalOptions="Center">
+                    <Label
+                        Style="{StaticResource MainTitleStyle}"
+                        Text="Manage Quilts"
+                        TextColor="#444444"
+                        VerticalOptions="Center" />
+                    <Button
+                        x:Name="BtnQuiltLookUp"
+                        BackgroundColor="{Binding IsQuiltLookUp, Converter={x:StaticResource SelectedButtonColorConverter}}"
+                        Command="{Binding QuiltLookUpCommand}"
+                        HorizontalOptions="EndAndExpand"
+                        Style="{StaticResource HeaderButtonStyle}"
+                        Text="Quilt Lookup"
+                        TextColor="White"
+                        TextTransform="None" />
+                </StackLayout>
+
+                <Grid
+                    Grid.Row="1"
+                    RowDefinitions="auto,*"
+                    RowSpacing="20">
+
+                    <StackLayout Grid.Row="0" Spacing="5">
+                        <Frame
+                            BorderColor="#8FABC9"
+                            HasShadow="False"
+                            HorizontalOptions="FillAndExpand"
+                            Style="{StaticResource EntryFrameStyle}">
+                            <controls:CustomEntry
+                                x:Name="Search"
+                                Margin="6,0,0,0"
+                                FontFamily="OpenSansRegular"
+                                FontSize="{OnPlatform Android='18',
+                                                      iOS='16'}"
+                                HorizontalOptions="FillAndExpand"
+                                Placeholder="Serial Number"
+                                PlaceholderColor="#8FABC9"
+                                Text="{Binding QuiltSerialNumber}"
+                                TextChanged="Search_TextChanged"
+                                TextColor="#444444"
+                                TextTransform="Uppercase"
+                                VerticalOptions="CenterAndExpand" />
+                        </Frame>
+
+                        <Label
+                            x:Name="LblSerialError"
+                            Padding="10,0,0,0"
+                            FontFamily="OpenSansRegular"
+                            FontSize="{OnPlatform Android='14',
+                                                  iOS='14'}"
+                            IsVisible="false"
+                            Text=""
+                            TextColor="Red" />
+
+                    </StackLayout>
+                    <CollectionView
+                        x:Name="QuiltlookUpCollection"
+                        Grid.Row="1"
+                        ItemsSource="{Binding QuiltsCollection}"
+                        VerticalScrollBarVisibility="Never">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout ItemSpacing="15" Orientation="Vertical" />
+
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+
+                            <DataTemplate>
+                                <Frame
+                                    x:Name="FrameLookUp"
+                                    Margin="0,0,0,5"
+                                    Padding="{OnPlatform Android='12',
+                                                         iOS='10'}"
+                                    CornerRadius="{OnPlatform Android='12',
+                                                              iOS='12'}"
+                                    HasShadow="False"
+                                    HorizontalOptions="FillAndExpand">
+                                    <!--
+                                        xct:ShadowEffect.Color="#8FABC9"
+                                        xct:ShadowEffect.Radius="5"
+                                        xct:ShadowEffect.Opacity="0.3"
+                                        xct:ShadowEffect.OffsetY="4"
+                                    -->
+                                    <StackLayout Orientation="Vertical" Spacing="12">
+                                        <StackLayout Spacing="3">
+                                            <StackLayout
+                                                HorizontalOptions="FillAndExpand"
+                                                Orientation="Horizontal"
+                                                VerticalOptions="Center">
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="14"
+                                                    Text="Quilts Serial Number"
+                                                    TextColor="#8FABC9"
+                                                    VerticalOptions="Center"
+                                                    VerticalTextAlignment="Center" />
+                                                <Image
+                                                    HeightRequest="20"
+                                                    HorizontalOptions="EndAndExpand"
+                                                    Source="cross.png"
+                                                    VerticalOptions="Center">
+                                                    <Image.GestureRecognizers>
+                                                        <TapGestureRecognizer
+                                                            BindingContext="{Binding Source={x:Reference QuiltlookUpCollection}, Path=BindingContext}"
+                                                            Command="{Binding ToggleCrossCommand}"
+                                                            CommandParameter="{Binding Source={x:Reference FrameLookUp}, Path=BindingContext}" />
+
+                                                    </Image.GestureRecognizers>
+
+                                                </Image>
+                                            </StackLayout>
+                                            <Label
+                                                x:Name="QuiltsSerialNumber"
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="16"
+                                                Text="{Binding quiltSerialNumber}"
+                                                TextColor="#444444" />
+
+                                        </StackLayout>
+
+                                        <StackLayout Spacing="3">
+
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="14"
+                                                Text="Quilt Type"
+                                                TextColor="#8FABC9" />
+                                            <Label
+                                                x:Name="quiltType"
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="16"
+                                                Text="{Binding quiltType}"
+                                                TextColor="#444444" />
+
+                                        </StackLayout>
+
+                                        <StackLayout Spacing="3">
+
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="14"
+                                                Text="Pallet Serial Number"
+                                                TextColor="#8FABC9" />
+                                            <Label
+                                                x:Name="pSrlNumb"
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="16"
+                                                Text="{Binding PalletSrlNumb}"
+                                                TextColor="#444444" />
+
+                                        </StackLayout>
+
+                                        <StackLayout IsVisible="{Binding Source={x:Reference quiltsPage}, Path=BindingContext.ShowOrderNickName}" Spacing="3">
+
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="14"
+                                                Text="Order Nick Name"
+                                                TextColor="#8FABC9" />
+                                            <Label
+                                                x:Name="pNickName"
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="16"
+                                                Text="{Binding orderNickName}"
+                                                TextColor="#444444" />
+
+                                        </StackLayout>
+
+                                        <StackLayout Spacing="3">
+
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="14"
+                                                Text="Quilt Status"
+                                                TextColor="#8FABC9" />
+                                            <Label
+                                                x:Name="QuiltStatus"
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="16"
+                                                Text="{Binding quiltStatus}"
+                                                TextColor="#444444" />
+
+                                        </StackLayout>
+                                        <StackLayout Spacing="3">
+
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="14"
+                                                Text="Origin"
+                                                TextColor="#8FABC9" />
+                                            <Label
+                                                x:Name="Origin"
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="16"
+                                                Text="{Binding Origin}"
+                                                TextColor="#444444" />
+
+                                        </StackLayout>
+
+                                        <StackLayout Spacing="3">
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="14"
+                                                Text="Destination"
+                                                TextColor="#8FABC9" />
+                                            <Label
+                                                x:Name="Destination"
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="16"
+                                                Text="{Binding Destination}"
+                                                TextColor="#444444" />
+
+                                        </StackLayout>
+                                        <StackLayout Spacing="3">
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="14"
+                                                Text="Current Location"
+                                                TextColor="#8FABC9" />
+                                            <Label
+                                                x:Name="CurrentLocation"
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="16"
+                                                Text="{Binding CurrentLocation}"
+                                                TextColor="#444444" />
+
+                                        </StackLayout>
+                                        <StackLayout Spacing="3">
+
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="14"
+                                                Text="Last Known Location"
+                                                TextColor="#8FABC9" />
+                                            <Label
+                                                x:Name="LastKnownLocation"
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="16"
+                                                Text="{Binding LastKnownLocation}"
+                                                TextColor="#444444" />
+
+                                        </StackLayout>
+
+                                        <Grid ColumnDefinitions=".8*,1.2*,*">
+                                            <StackLayout Orientation="Horizontal" Spacing="10">
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="14"
+                                                    Text="Used"
+                                                    TextColor="#8FABC9" />
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="16"
+                                                    Text="{Binding IsQuiltUsed}"
+                                                    TextColor="#444444" />
+
+                                            </StackLayout>
+                                            <StackLayout
+                                                Grid.Column="1"
+                                                Orientation="Horizontal"
+                                                Spacing="10">
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="14"
+                                                    Text="Consigned"
+                                                    TextColor="#8FABC9" />
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="16"
+                                                    Text="{Binding IsQuiltConsigned}"
+                                                    TextColor="#444444" />
+
+                                            </StackLayout>
+
+                                            <StackLayout
+                                                Grid.Column="2"
+                                                Orientation="Horizontal"
+                                                Spacing="10">
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="14"
+                                                    Text="Counter"
+                                                    TextColor="#8FABC9" />
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="16"
+                                                    Text="{Binding counter}"
+                                                    TextColor="#444444" />
+
+                                            </StackLayout>
+                                        </Grid>
+                                        <StackLayout
+                                            Grid.Column="1"
+                                            Orientation="Horizontal"
+                                            Spacing="10">
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="14"
+                                                Text="Transfer Order No."
+                                                TextColor="#8FABC9" />
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="16"
+                                                Text="{Binding transferOrderNumber}"
+                                                TextColor="#444444" />
+
+                                        </StackLayout>
+                                    </StackLayout>
+                                </Frame>
+
+                            </DataTemplate>
+
+                        </CollectionView.ItemTemplate>
+                        <CollectionView.Footer>
+                            <StackLayout Padding="15" />
+                        </CollectionView.Footer>
+
+                    </CollectionView>
+
+                </Grid>
+                <Button
+                    Grid.Row="1"
+                    Command="{Binding ScanQRCodeCommand}"
+                    Style="{StaticResource ScanQRCodeButtonStyle}"
+                    Text="Scan QR Code" />
+                <!--
+                    xct:ShadowEffect.Color="#3D7CCA"
+                    xct:ShadowEffect.Radius="{OnPlatform Android='8', iOS='5'}"
+                    xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                    xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='2'}"
+                    xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='2'}"
+                -->
+            </Grid>
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+
+        </Grid>
+
+    </ContentPage.Content>
+</ContentPage>

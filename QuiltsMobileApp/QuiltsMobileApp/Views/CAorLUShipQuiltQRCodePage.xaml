@@ -1,0 +1,335 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+             xmlns:viewmodels="clr-namespace:QuiltsMobileApp.ViewModels"
+             xmlns:views="http://xamarin.com/schemas/2020/toolkit"
+             xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+             xmlns:CustomView="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+             xmlns:aib="clr-namespace:IntelliAbb.Xamarin.Controls;assembly=IntelliAbb.Xamarin.Controls"
+             x:Class="QuiltsMobileApp.Views.CAorLUShipQuiltQRCodePage"
+             NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+        <converters:InverseToBoolConverter x:Key="InverseToBoolConverter" />
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <Grid>
+            <Grid RowDefinitions="Auto,*"
+                  RowSpacing="0"
+                  BackgroundColor="#F4F7FC"
+                  Padding="{StaticResource PagePadding}">
+                <Grid  VerticalOptions="Center"
+                       Grid.Row="0"
+                       Margin="{StaticResource PageMargin}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width=".5*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="2.0*" />
+                    </Grid.ColumnDefinitions>
+                    <StackLayout Grid.Column="0"
+                                 VerticalOptions="FillAndExpand"
+                                 HorizontalOptions="FillAndExpand">
+                        <ImageButton Source="Back"
+                                     BackgroundColor="Transparent"
+                                     Command="{Binding BackButtonCommand}"
+                                     VerticalOptions="CenterAndExpand"
+                                     HorizontalOptions="CenterAndExpand" />
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+                    <Label Text="Ship Quilts"
+                           VerticalOptions="Center"
+                           Style="{StaticResource MainTitleStyle}"
+                           TextColor="#444444"
+                           Grid.Column="1" />
+                    <Button Text="Ship"
+                            FontFamily="OpenSansRegular"
+                            TextTransform="None"
+                            TextColor="White"
+                            Grid.Column="2"
+                            CornerRadius="{OnPlatform Android='26',iOS='22'}"
+                            FontSize="{OnPlatform Android='14',iOS='12'}"
+                            HorizontalOptions="EndAndExpand"
+                            WidthRequest="{OnPlatform Android='136',iOS='125'}"
+                            Margin="{OnPlatform iOS='10'}"
+                            Padding="{OnPlatform Android='0',iOS='5'}"
+                            Command="{Binding GotoShipQuiltDetailPageCommand}"
+                            BackgroundColor="{Binding IsShipQuilt,Converter={x:StaticResource SelectedButtonColorConverter}}" />
+                </Grid>
+                <StackLayout Grid.Row="1"
+                             Padding="5,0,5,0"
+                             Spacing="10">
+
+                    <StackLayout VerticalOptions="FillAndExpand">
+                        <Grid ColumnDefinitions="5*,1*"
+                              ColumnSpacing="8"
+                              RowDefinitions="Auto">
+                            <Frame HasShadow="False"
+                                   HorizontalOptions="FillAndExpand"
+                                   Style="{StaticResource EntryFrameStyle}"
+                                   Grid.Column="0"
+                                   Grid.Row="0"
+                                   BorderColor="#8FABC9">
+                                <controls:CustomEntry x:Name="Search"
+                                                      Margin="6,0,0,0"
+                                                      TextTransform="Uppercase"
+                                                      Text="{Binding EnteredQuiltOrPalletSrlNumber}"
+                                                      FontFamily="OpenSansRegular"
+                                                      TextChanged="Search_TextChanged"
+                                                      Unfocused="Search_Unfocused"
+                                                      Focused="Search_Focused"
+                                                      Placeholder="Serial Number"
+                                                      PlaceholderColor="#8FABC9"
+                                                      FontSize="{OnPlatform Android='16',iOS='15'}"
+                                                      TextColor="#444444"
+                                                      VerticalOptions="CenterAndExpand"
+                                                      HorizontalOptions="FillAndExpand">
+
+                                </controls:CustomEntry>
+                            </Frame>
+                            <ImageButton Source="plusicon"
+                                         CornerRadius="{OnPlatform Android='30',iOS='28'}"
+                                         Padding="15"
+                                         Grid.Column="1"
+                                         Grid.Row="0"
+                                         HorizontalOptions="CenterAndExpand"
+                                         VerticalOptions="CenterAndExpand"
+                                         Command="{Binding AddButtonCommand}"
+                                         BackgroundColor="{Binding IsQuiltAdd,Converter={x:StaticResource SelectedButtonColorConverter}}" />
+
+                        </Grid>
+                        <Label x:Name="LblSerialError"
+                               Text=""
+                               FontFamily="OpenSansRegular"
+                               FontSize="{OnPlatform Android='14',iOS='14'}"
+                               IsVisible="false"
+                               TextColor="Red"
+                               Padding="10,0,0,0" />
+
+                        <Label Text="To add multiple quilts/pallets at once, separate them by comma or add them by scanning the QR code."
+                               FontFamily="OpenSansItalic"
+                               TextColor="#444444"
+                               FontSize="{OnPlatform Android='14',iOS='13'}" />
+
+                        <StackLayout x:Name="OrderCollectionStack"
+                                     VerticalOptions="FillAndExpand">
+                            <StackLayout Orientation="Horizontal"
+                                         Spacing="10"
+                                         Padding="5,0,5,0">
+                                <Label Text="Quilts"
+                                       FontFamily="OpenSansSemiBold"
+                                       TextColor="Black"
+                                       FontSize="16" />
+                                <Label Text="Create Pallet"
+                                       FontFamily="OpenSansSemiBold"
+                                       TextColor="#3D7CCA"
+                                       HorizontalOptions="EndAndExpand"
+                                       VerticalTextAlignment="Center"
+                                       FontSize="14"
+                                       IsVisible="{Binding CreatePalletVisible}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding GotoCreateQRCodePageCommand}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+
+                                <Label Text="{Binding SelectAndClear}"
+                                       FontFamily="OpenSansSemiBold"
+                                       TextColor="{Binding IsSelect,Converter={x:StaticResource SelectedButtonColorConverter}}"
+                                       HorizontalOptions="EndAndExpand"
+                                       FontSize="14"
+                                       VerticalTextAlignment="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SelectAllCommand}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </StackLayout>
+
+                            <StackLayout x:Name='MockPCollection'
+                                         Spacing="15"
+                                         Orientation="Vertical"
+                                         BindableLayout.ItemsSource="{Binding MockPalletforUpdate}">
+
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate>
+                                        <Frame CornerRadius="{OnPlatform Android='10',iOS='8'}"
+                                               HasShadow="False"
+                                               HorizontalOptions="FillAndExpand"
+                                               Padding="{OnPlatform Android='0,8,0,12',iOS='0,8,0,12'}"
+                                               BorderColor="#8FABC9">
+                                            <views:Expander Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:CAorLUShipQuiltQRCodeViewModel}},Path=ExpandCommand}">
+                                                <views:Expander.Header>
+                                                    <StackLayout Orientation="Horizontal"
+                                                                 Spacing="15"
+                                                                 Padding="15,10,15,5">
+                                                        <aib:Checkbox Shape="Circle"
+                                                                      CheckColor="White"
+                                                                      FillColor="#3D7CCA"
+                                                                      OutlineColor="#3D7CCA"
+                                                                      IsChecked="{Binding IsCheckboxChecked, Mode=TwoWay}"
+                                                                      BindingContext="{Binding .}"
+                                                                      IsCheckedChanged="Checkbox_IsCheckedChanged_Mock" />
+                                                        <Label Text="{Binding serialNumber}"
+                                                               FontFamily="OpenSansSemiBold"
+                                                               VerticalTextAlignment="Center"
+                                                               TextColor="#444444"
+                                                               FontSize="{OnPlatform Android='16',iOS='15'}" />
+                                                        <Image Source="plus"
+                                                               HorizontalOptions="EndAndExpand"
+                                                               IsVisible="{Binding PlusIconVisibleOrNot}">
+                                                            <Image.Triggers>
+                                                                <DataTrigger TargetType="Image"
+                                                                             Binding="{Binding Source={RelativeSource AncestorType={x:Type views:Expander}},Path=IsExpanded}"
+                                                                             Value="True">
+                                                                    <Setter Property="Source"
+                                                                            Value="Minus" />
+                                                                </DataTrigger>
+                                                            </Image.Triggers>
+                                                        </Image>
+                                                    </StackLayout>
+                                                </views:Expander.Header>
+                                                <views:Expander.ContentTemplate>
+                                                    <DataTemplate>
+
+                                                        <StackLayout Orientation="Horizontal"
+                                                                     Spacing="10">
+                                                            <Label Text="{Binding totalQuilts}"
+                                                                   FontFamily="OpenSansSemiBold"
+                                                                   VerticalTextAlignment="Center"
+                                                                   TextColor="#444444"
+                                                                   Margin="20,0,0,0"
+                                                                   FontSize="{OnPlatform Android='18',iOS='18'}" />
+                                                            <Label Text="Quilts"
+                                                                   FontFamily="OpenSansSemiBold"
+                                                                   VerticalTextAlignment="Center"
+                                                                   TextColor="#444444"
+                                                                   FontSize="{OnPlatform Android='18',iOS='18'}" />
+                                                        </StackLayout>
+                                                    </DataTemplate>
+                                                </views:Expander.ContentTemplate>
+                                            </views:Expander>
+                                        </Frame>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+
+                            </StackLayout>
+
+                            <CollectionView x:Name='OrderCollection'
+                                            ItemsSource="{Binding QuiltPalletforUpdate}">
+                                <CollectionView.ItemsLayout>
+                                    <LinearItemsLayout Orientation="Vertical"
+                                                       ItemSpacing="15" />
+                                </CollectionView.ItemsLayout>
+
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Frame CornerRadius="{OnPlatform Android='10',iOS='8'}"
+                                               HasShadow="False"
+                                               HorizontalOptions="FillAndExpand"
+                                               Padding="{OnPlatform Android='0,8,0,12',iOS='0,8,0,12'}"
+                                               BorderColor="#8FABC9">
+                                            <views:Expander Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:CAorLUShipQuiltQRCodeViewModel}},Path=ExpandCommand}">
+                                                <views:Expander.Header>
+                                                    <StackLayout Orientation="Horizontal"
+                                                                 Spacing="15"
+                                                                 Padding="15,10,15,5">
+                                                        <aib:Checkbox Shape="Circle"
+                                                                      CheckColor="White"
+                                                                      FillColor="#3D7CCA"
+                                                                      OutlineColor="#3D7CCA"
+                                                                      IsChecked="{Binding IsCheckboxChecked, Mode=TwoWay}"
+                                                                      BindingContext="{Binding .}"
+                                                                      IsCheckedChanged="Checkbox_IsCheckedChanged" />
+                                                        <Label Text="{Binding serialNumber}"
+                                                               FontFamily="OpenSansSemiBold"
+                                                               VerticalTextAlignment="Center"
+                                                               TextColor="#444444"
+                                                               FontSize="{OnPlatform Android='16',iOS='15'}" />
+                                                        <Image Source="plus"
+                                                               HorizontalOptions="EndAndExpand"
+                                                               IsVisible="{Binding PlusIconVisibleOrNot}">
+                                                            <Image.Triggers>
+                                                                <DataTrigger TargetType="Image"
+                                                                             Binding="{Binding Source={RelativeSource AncestorType={x:Type views:Expander}},Path=IsExpanded}"
+                                                                             Value="True">
+                                                                    <Setter Property="Source"
+                                                                            Value="Minus" />
+                                                                </DataTrigger>
+                                                            </Image.Triggers>
+                                                        </Image>
+                                                    </StackLayout>
+                                                </views:Expander.Header>
+                                                <views:Expander.ContentTemplate>
+                                                    <DataTemplate>
+
+                                                        <StackLayout BindableLayout.ItemsSource="{Binding quilts}"
+                                                                     Spacing="10">
+                                                            <BindableLayout.ItemTemplate>
+                                                                <DataTemplate>
+                                                                    <StackLayout Spacing="15"
+                                                                                 Padding="0,8,0,3">
+                                                                        <BoxView HeightRequest=".5"
+                                                                                 HorizontalOptions="FillAndExpand"
+                                                                                 VerticalOptions="Center"
+                                                                                 BackgroundColor="#C1C1C1" />
+                                                                        <StackLayout Orientation="Horizontal"
+                                                                                     Spacing="15"
+                                                                                     VerticalOptions="CenterAndExpand"
+                                                                                     Margin="15,0,15,0">
+
+                                                                            <Label Text="{Binding serialNumber}"
+                                                                                   HorizontalOptions="FillAndExpand"
+                                                                                   FontFamily="OpenSansSemiBold"
+                                                                                   VerticalTextAlignment="Center"
+                                                                                   TextColor="#444444"
+                                                                                   FontSize="{OnPlatform Android='16',iOS='12'}" />
+                                                                            <Label Text="{Binding quiltStatus}"
+                                                                                   FontFamily="OpenSansSemiBoldItalic"
+                                                                                   FontAttributes="Italic"
+                                                                                   HorizontalOptions="EndAndExpand"
+                                                                                   VerticalTextAlignment="Center"
+                                                                                   TextColor="#444444"
+                                                                                   FontSize="{OnPlatform Android='14',iOS='10'}" />
+                                                                        </StackLayout>
+                                                                    </StackLayout>
+                                                                </DataTemplate>
+                                                            </BindableLayout.ItemTemplate>
+                                                        </StackLayout>
+                                                    </DataTemplate>
+                                                </views:Expander.ContentTemplate>
+                                            </views:Expander>
+                                        </Frame>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+
+                                <CollectionView.Footer>
+                                    <StackLayout Padding="10">
+
+                                    </StackLayout>
+                                </CollectionView.Footer>
+                            </CollectionView>
+
+                        </StackLayout>
+                    </StackLayout>
+
+                    <Button Text="Scan QR Code"
+                            Style="{StaticResource ScanQRCodeButtonStyle}"
+                            Command="{Binding ScanQRCodeCommand}"
+                            views:ShadowEffect.Color="#3D7CCA"
+                            views:ShadowEffect.Radius="{OnPlatform Android='8', iOS='5'}"
+                            views:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                            views:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='2'}"
+                            views:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='2'}" />
+
+                </StackLayout>
+
+            </Grid>
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+
+        </Grid>
+
+    </ContentPage.Content>
+
+</ContentPage>

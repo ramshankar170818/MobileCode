@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:scanditCore="clr-namespace:Scandit.DataCapture.Core.UI.Unified;assembly=ScanditCaptureCoreUnified"
+             xmlns:scanditBarcode="clr-namespace:Scandit.DataCapture.Barcode.UI.Unified;assembly=ScanditBarcodeCaptureUnified"
+             x:Class="QuiltsMobileApp.Views.ScanQRCodePage"
+             xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core"
+             ios:Page.UseSafeArea="true"
+             NavigationPage.HasNavigationBar="False">
+    <Grid x:Name="mainGrid">
+        <scanditCore:DataCaptureView x:Name="scanView" DataCaptureContext="{Binding DataCaptureContext}">
+            <scanditBarcode:BarcodeCaptureOverlay BarcodeCapture="{Binding BarcodeCapture}" Viewfinder="{Binding Viewfinder}" Style="Frame"/>
+        </scanditCore:DataCaptureView>
+
+        <StackLayout x:Name="buttonStackLayout" HorizontalOptions="EndAndExpand" VerticalOptions="Start" Spacing="10" Margin="10" Orientation="Horizontal">
+            <ImageButton Source="SwitchIcon" Aspect="AspectFit" HeightRequest="36" WidthRequest="36" x:Name="flipCamera" CornerRadius="18" Padding="7" Clicked="flipCamera_Clicked" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand" BackgroundColor="#8f8584"/>
+            <ImageButton Source="flashlight" Aspect="AspectFit" HeightRequest="36" WidthRequest="36" x:Name="_flashTurnOffOrOn" CornerRadius="18" Padding="7" Clicked="_flashTurnOffOrOn_Clicked" HorizontalOptions="CenterAndExpand"   VerticalOptions="CenterAndExpand"
+          BackgroundColor="#8f8584" />
+            <ImageButton Source="ClearIcon" Aspect="AspectFit"  HeightRequest="36" WidthRequest="36" Padding="7"  CornerRadius="18" Clicked="CloseScanner_Clicked" HorizontalOptions="End" VerticalOptions="Start" BackgroundColor="#8f8584"/>
+        </StackLayout>
+    </Grid>
+</ContentPage>

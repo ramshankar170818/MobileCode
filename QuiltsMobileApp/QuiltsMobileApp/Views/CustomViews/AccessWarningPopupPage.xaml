@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<pages:PopupPage xmlns:pages="http://rotorgames.com"
+                 xmlns="http://xamarin.com/schemas/2014/forms"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 x:Class="QuiltsMobileApp.Views.CustomViews.AccessWarningPopupPage"
+                 CloseWhenBackgroundIsClicked="True">
+
+
+    <Frame  CornerRadius="10"  HasShadow="False" VerticalOptions="EndAndExpand" 
+            BackgroundColor="White">
+        <StackLayout x:Name="logoutstack" VerticalOptions="Center" 
+                     Spacing="{OnPlatform Android='25',iOS='22'}"
+                     HorizontalOptions="FillAndExpand">
+            <Label Text="Quilt Tracker need permission"
+                   FontFamily="OpenSansBold"
+                   FontSize="18" TextColor="#444444"
+                   HorizontalOptions="Center" VerticalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+            <Label Text="If you want to use your camera to scan QR codes, go to settings and grant access to your camera."
+                   FontFamily="OpenSansRegular"
+                   FontSize="15" TextColor="#444444"
+                   HorizontalOptions="Center" VerticalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+
+            <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                <Button Text="Not Now" TextTransform="None" 
+                        TextColor="#3D7CCA" 
+                        BorderColor="#3D7CCA"
+                        BorderWidth="1"
+                        Style="{StaticResource HeaderButtonStyle}"
+                        HorizontalOptions="CenterAndExpand"
+                        Clicked="LaterButton_Clicked" BackgroundColor="White"/>
+                <Button Text="Settings" 
+                        TextTransform="None" TextColor="White" 
+                        BackgroundColor="#3D7CCA"
+                        Style="{StaticResource HeaderButtonStyle}"
+                        HorizontalOptions="CenterAndExpand"
+                        Clicked="EnableButton_Clicked"/>
+            </StackLayout>
+        </StackLayout>
+    </Frame>
+</pages:PopupPage>

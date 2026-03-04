@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 25.0.1703.7
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuiltsMobileApp.iOS", "QuiltsMobileApp.iOS.csproj", "{C05F65B1-DDA2-45AD-8213-414D49F60EBF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|iPhoneSimulator = Debug|iPhoneSimulator
+		Release|iPhoneSimulator = Release|iPhoneSimulator
+		Debug|iPhone = Debug|iPhone
+		Release|iPhone = Release|iPhone
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C05F65B1-DDA2-45AD-8213-414D49F60EBF}.Debug|iPhoneSimulator.ActiveCfg = Debug|iPhoneSimulator
+		{C05F65B1-DDA2-45AD-8213-414D49F60EBF}.Debug|iPhoneSimulator.Build.0 = Debug|iPhoneSimulator
+		{C05F65B1-DDA2-45AD-8213-414D49F60EBF}.Release|iPhoneSimulator.ActiveCfg = Release|iPhoneSimulator
+		{C05F65B1-DDA2-45AD-8213-414D49F60EBF}.Release|iPhoneSimulator.Build.0 = Release|iPhoneSimulator
+		{C05F65B1-DDA2-45AD-8213-414D49F60EBF}.Debug|iPhone.ActiveCfg = Debug|iPhone
+		{C05F65B1-DDA2-45AD-8213-414D49F60EBF}.Debug|iPhone.Build.0 = Debug|iPhone
+		{C05F65B1-DDA2-45AD-8213-414D49F60EBF}.Release|iPhone.ActiveCfg = Release|iPhone
+		{C05F65B1-DDA2-45AD-8213-414D49F60EBF}.Release|iPhone.Build.0 = Release|iPhone
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B6EEF02F-317A-4C85-88F0-150DBED9C2B4}
+	EndGlobalSection
+EndGlobal

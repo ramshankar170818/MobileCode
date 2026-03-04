@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="QuiltsMobileApp.Views.EditProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:CustomView="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+    xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+    xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+    xmlns:validation="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+        <converters:SelectedFrameBorderColorConverter x:Key="SelectedFrameBorderColorConverter" />
+        <ResourceDictionary>
+            <Style x:Key="InvalidStyle" TargetType="Entry">
+                <Setter Property="TextColor" Value="Red" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <Grid>
+
+            <Grid
+                Padding="{StaticResource PagePadding}"
+                BackgroundColor="#F4F7FC"
+                RowDefinitions="Auto,*">
+
+                <Grid
+                    Grid.Row="0"
+                    Margin="{StaticResource PageMargin}"
+                    VerticalOptions="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width=".5*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="2.0*" />
+                    </Grid.ColumnDefinitions>
+                    <StackLayout
+                        Grid.Column="0"
+                        HorizontalOptions="FillAndExpand"
+                        VerticalOptions="FillAndExpand">
+                        <ImageButton
+                            BackgroundColor="Transparent"
+                            Command="{Binding BackButtonCommand}"
+                            HeightRequest="32"
+                            HorizontalOptions="CenterAndExpand"
+                            Source="back.png"
+                            VerticalOptions="CenterAndExpand" />
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+                    <Label
+                        Grid.Column="1"
+                        Style="{StaticResource MainTitleStyle}"
+                        Text="Edit Profile"
+                        TextColor="#444444"
+                        VerticalOptions="Center" />
+                    <Button
+                        Grid.Column="2"
+                        BackgroundColor="{Binding IsProfileUpdate, Converter={x:StaticResource SelectedButtonColorConverter}}"
+                        Command="{Binding SaveEditProfileCommand}"
+                        Style="{StaticResource HeaderButtonStyle}"
+                        Text="Save"
+                        TextColor="White"
+                        TextTransform="None" />
+
+                </Grid>
+
+                <ScrollView
+                    Grid.Row="1"
+                    HorizontalScrollBarVisibility="Never"
+                    VerticalOptions="FillAndExpand"
+                    VerticalScrollBarVisibility="Never">
+                    <StackLayout Spacing="20" VerticalOptions="FillAndExpand">
+                        <StackLayout>
+                            <Frame
+                                BorderColor="#8FABC9"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                Style="{StaticResource OnBardingEntryFrameStyle}">
+
+                                <controls:CustomEntry
+                                    x:Name="_firstName"
+                                    Margin="10,0,0,0"
+                                    FontFamily="OpenSansSemiBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='17'}"
+                                    HorizontalOptions="FillAndExpand"
+                                    Placeholder="First Name"
+                                    Text="{Binding UserFirstName}"
+                                    TextChanged="FirstName_TextChanged"
+                                    TextColor="#444444"
+                                    VerticalOptions="CenterAndExpand">
+                                    <controls:CustomEntry.Behaviors>
+                                        <validation:CharactersValidationBehavior
+                                            x:Name="firstNameEntryValidation"
+                                            CharacterType="Alphanumeric"
+                                            InvalidStyle="{StaticResource InvalidStyle}"
+                                            MinimumCharacterTypeCount="1" />
+                                    </controls:CustomEntry.Behaviors>
+                                </controls:CustomEntry>
+                            </Frame>
+                            <Label
+                                Margin="10,0,0,0"
+                                FontFamily="OpenSansRegular"
+                                FontSize="14"
+                                IsVisible="{Binding IsNotValid, Source={x:Reference firstNameEntryValidation}}"
+                                Text="Please enter First Name."
+                                TextColor="Red" />
+                        </StackLayout>
+
+                        <StackLayout>
+                            <Frame
+                                BorderColor="#8FABC9"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                Style="{StaticResource OnBardingEntryFrameStyle}">
+                                <controls:CustomEntry
+                                    x:Name="_lastName"
+                                    Margin="10,0,0,0"
+                                    FontFamily="OpenSansSemiBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='17'}"
+                                    HorizontalOptions="FillAndExpand"
+                                    Placeholder="Last Name"
+                                    Text="{Binding UserLastName, Mode=TwoWay}"
+                                    TextChanged="LastName_TextChanged"
+                                    TextColor="#444444"
+                                    VerticalOptions="CenterAndExpand">
+                                    <controls:CustomEntry.Behaviors>
+                                        <validation:CharactersValidationBehavior
+                                            x:Name="lastNameEntryValidation"
+                                            CharacterType="Alphanumeric"
+                                            InvalidStyle="{StaticResource InvalidStyle}"
+                                            MinimumCharacterTypeCount="1" />
+                                    </controls:CustomEntry.Behaviors>
+                                </controls:CustomEntry>
+                            </Frame>
+
+                            <Label
+                                Margin="10,0,0,0"
+                                FontFamily="OpenSansRegular"
+                                FontSize="14"
+                                IsVisible="{Binding IsNotValid, Source={x:Reference lastNameEntryValidation}}"
+                                Text="Please enter Last Name."
+                                TextColor="Red" />
+                        </StackLayout>
+
+                        <Frame
+                            BorderColor="#AAAAAA"
+                            HasShadow="False"
+                            HorizontalOptions="FillAndExpand"
+                            Style="{StaticResource OnBardingEntryFrameStyle}">
+                            <Label
+                                x:Name="_email"
+                                Margin="10,0,0,0"
+                                FontAttributes="Bold"
+                                FontFamily="OpenSansSemiBold"
+                                FontSize="{OnPlatform Android='16',
+                                                      iOS='17'}"
+                                Text="{Binding Email}"
+                                TextColor="#AAAAAA"
+                                VerticalOptions="Center" />
+
+                        </Frame>
+
+                        <StackLayout>
+                            <Frame
+                                BorderColor="#8FABC9"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                Style="{StaticResource OnBardingEntryFrameStyle}">
+
+                                <controls:CustomEntry
+                                    x:Name="_phoneNumber"
+                                    Margin="10,0,0,0"
+                                    FontFamily="OpenSansSemiBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='17'}"
+                                    HorizontalOptions="FillAndExpand"
+                                    Placeholder="Mobile Number"
+                                    Text="{Binding UserPhoneNumber}"
+                                    TextChanged="PhoneNumber_TextChanged"
+                                    TextColor="#444444"
+                                    VerticalOptions="CenterAndExpand">
+                                    <Entry.Behaviors>
+                                        <validation:CharactersValidationBehavior
+                                            x:Name="phoneValidation"
+                                            CharacterType="Digit"
+                                            InvalidStyle="{StaticResource InvalidStyle}"
+                                            IsValid="{Binding IsPhoneValid}"
+                                            MaximumCharacterTypeCount="17"
+                                            MinimumCharacterTypeCount="10" />
+                                    </Entry.Behaviors>
+                                </controls:CustomEntry>
+                            </Frame>
+                            <Label
+                                Margin="10,0,0,0"
+                                FontFamily="OpenSansRegular"
+                                FontSize="14"
+                                IsVisible="{Binding IsNotValid, Source={x:Reference phoneValidation}}"
+                                Text="Phone No. is required or has an invalid value. Please correct."
+                                TextColor="Red" />
+                        </StackLayout>
+
+                        <Grid
+                            BackgroundColor="Transparent"
+                            IsVisible="{Binding IsLocationPickerVisible}"
+                            RowDefinitions="*"
+                            VerticalOptions="FillAndExpand">
+                            <Frame
+                                BorderColor="{Binding IsLocationChangeEnable, Converter={x:StaticResource SelectedFrameBorderColorConverter}}"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                IsEnabled="{Binding IsLocationChangeEnable}"
+                                Style="{StaticResource OnBardingEntryFrameStyle}"
+                                VerticalOptions="Start">
+                                <StackLayout HorizontalOptions="FillAndExpand" Orientation="Horizontal">
+                                    <Label
+                                        x:Name="_loation"
+                                        Margin="10,0,0,0"
+                                        FontFamily="OpenSansSemiBold"
+                                        FontSize="{OnPlatform Android='16',
+                                                              iOS='17'}"
+                                        HorizontalOptions="StartAndExpand"
+                                        Text="{Binding Location}"
+                                        TextColor="#444444"
+                                        VerticalTextAlignment="Center" />
+                                    <Image
+                                        HorizontalOptions="End"
+                                        IsVisible="{Binding IsLocationChangeEnable}"
+                                        Source="drop_down.png" />
+                                </StackLayout>
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ChangeLocationCommand}" />
+                                </Frame.GestureRecognizers>
+
+                            </Frame>
+
+                            <Grid
+                                Grid.Row="0"
+                                BackgroundColor="Transparent"
+                                IsVisible="{Binding LocationListVisible}"
+                                VerticalOptions="FillAndExpand">
+                                <ContentView>
+                                    <ContentView.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TogglePopupCommand}" />
+                                    </ContentView.GestureRecognizers>
+                                </ContentView>
+                                <StackLayout HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+                                    <Frame
+                                        Grid.Row="0"
+                                        Padding="{OnPlatform Android='12,12,12,8',
+                                                             iOS='10'}"
+                                        BackgroundColor="White"
+                                        BorderColor="#803D7CCA"
+                                        CornerRadius="{OnPlatform Android='30',
+                                                                  iOS='26'}"
+                                        HasShadow="{OnPlatform Android='True',
+                                                               iOS='False'}"
+                                        HeightRequest="{Binding LocationListHeight}"
+                                        VerticalOptions="StartAndExpand">
+                                        <Frame.Shadow>
+                                            <Shadow
+                                                Brush="{OnPlatform Android='#444444',
+                                                                   iOS='#8FABC9'}"
+                                                Opacity="{OnPlatform Android='1',
+                                                                     iOS='0.3'}"
+                                                Radius="{OnPlatform Android='5',
+                                                                    iOS='5'}">
+                                                <Shadow.Offset>
+                                                    <OnPlatform x:TypeArguments="Point">
+                                                        <On Platform="Android" Value="0,0" />
+                                                        <On Platform="iOS" Value="0,0" />
+                                                    </OnPlatform>
+                                                </Shadow.Offset>
+                                            </Shadow>
+                                        </Frame.Shadow>
+                                        <CollectionView
+                                            ItemSizingStrategy="MeasureFirstItem"
+                                            ItemsSource="{Binding LocationList}"
+                                            SelectedItem="{Binding SelectedLocation}"
+                                            SelectionChangedCommand="{Binding SelectLocationCommand}"
+                                            SelectionMode="Single"
+                                            VerticalOptions="FillAndExpand"
+                                            VerticalScrollBarVisibility="Never">
+                                            <CollectionView.ItemsLayout>
+                                                <LinearItemsLayout ItemSpacing="8" Orientation="Vertical" />
+                                            </CollectionView.ItemsLayout>
+                                            <CollectionView.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackLayout
+                                                        Margin="0"
+                                                        Padding="0"
+                                                        Spacing="10">
+                                                        <Label
+                                                            Margin="10,3,10,3"
+                                                            FontFamily="OpenSansSemiBold"
+                                                            FontSize="{OnPlatform Android='16',
+                                                                                  iOS='17'}"
+                                                            HorizontalOptions="FillAndExpand"
+                                                            Text="{Binding name}"
+                                                            TextColor="#444444" />
+                                                        <BoxView
+                                                            BackgroundColor="#50444444"
+                                                            HeightRequest="1"
+                                                            HorizontalOptions="FillAndExpand"
+                                                            IsVisible="{Binding Seperator}" />
+                                                    </StackLayout>
+                                                </DataTemplate>
+                                            </CollectionView.ItemTemplate>
+                                        </CollectionView>
+
+                                    </Frame>
+
+                                </StackLayout>
+                            </Grid>
+                        </Grid>
+
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding TogglePopupCommand}" />
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+                </ScrollView>
+
+            </Grid>
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+        </Grid>
+
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pages:PopupPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit" 
+    BackgroundColor="#F4F7FC"
+    xmlns:animations="clr-namespace:RGPopup.Maui.Animations;assembly=RGPopup.Maui"
+    xmlns:pages="clr-namespace:RGPopup.Maui.Pages;assembly=RGPopup.Maui"
+    x:Class="QuiltsMobileApp.Views.CustomViews.ScanQRCodePopupPage">
+    <pages:PopupPage.Animation>
+        <animations:ScaleAnimation
+            PositionIn="Center"
+            PositionOut="Center"
+            DurationIn="5"
+            DurationOut="5"
+            EasingIn="SinIn"
+            EasingOut="SinOut"
+            HasBackgroundAnimation="True" />
+    </pages:PopupPage.Animation>
+    <Frame HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand" Margin="0"
+           BackgroundColor="Transparent" HasShadow="False" 
+           CornerRadius="10" Padding="0" IsClippedToBounds="True">
+        
+                <Grid  RowSpacing="0" 
+                       HorizontalOptions="FillAndExpand"
+                      x:Name="scanningVisible"
+                      BackgroundColor="Transparent"
+                      VerticalOptions="FillAndExpand">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1.5*"/>
+                        <RowDefinition Height=".5*"/>
+                    </Grid.RowDefinitions>
+                    
+                        <!--<zxing:ZXingScannerView Grid.Row="0"  HorizontalOptions="FillAndExpand"
+                                            x:Name="_scanView" OnScanResult="ScanView_OnScanResult"
+                                            IsScanning="True" IsAnalyzing="True" IsTorchOn="False"
+                                            VerticalOptions="Fill" BackgroundColor="Transparent" />-->
+
+
+
+
+                    <Image x:Name="line" 
+                          Grid.Row="0" 
+                           Source="animate_line" 
+                           VerticalOptions="Start"/>
+
+                    <StackLayout Grid.Row="0" x:Name="buttonStackLayout"
+                                 HorizontalOptions="EndAndExpand"
+                                 VerticalOptions="Start" Spacing="10"
+                                 Margin="10" Orientation="Horizontal">
+                <ImageButton Source="switch_icon" Aspect="AspectFit"
+                                     HeightRequest="36" WidthRequest="36"
+                                     x:Name="flipCamera" CornerRadius="18"
+                                     Padding="7"
+                                     HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand"
+                                     BackgroundColor="#8f8584" Clicked="FlipCamera_Clicked"/>
+                        <ImageButton Source="flashlight" Aspect="AspectFit"
+                                     HeightRequest="36" WidthRequest="36"
+                                     x:Name="_flashTurnOffOrOn" CornerRadius="18"
+                                     Padding="7"
+                                     HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand"
+                                     BackgroundColor="#8f8584"  Clicked="FlashTurnOffOrOn_Clicked"/>
+                        <ImageButton Source="clear_icon.png" Aspect="AspectFit"
+                                     HeightRequest="36" WidthRequest="36"
+                                     Padding="7"  CornerRadius="18"
+                                     HorizontalOptions="End" VerticalOptions="Start"
+                                     BackgroundColor="#8f8584"  Clicked="ImageButton_Clicked">
+                           
+                        </ImageButton>
+                    </StackLayout>
+
+
+                    <Frame Grid.Row="1" Margin="-5,-10,-5,0"
+                           HasShadow="False" 
+                           Padding="10"
+                           IsClippedToBounds="True"
+                           BackgroundColor="#F4F7FC"
+                           HorizontalOptions="FillAndExpand"
+                           VerticalOptions="FillAndExpand"
+                            >
+                <!--xct:CornerRadiusEffect.CornerRadius="15,15,0,0"  
+                xct:ShadowEffect.Color="{OnPlatform Android='#444444',iOS='#444444'}" 
+                xct:ShadowEffect.Radius="{OnPlatform Android='40', iOS='30'}"-->
+                <StackLayout Grid.Row="0"
+                                         VerticalOptions="CenterAndExpand"
+                                         Spacing="20">
+                                <Image Source="LogoOnBoarding"
+                                       VerticalOptions="Center"
+                                       Grid.Row="0" />
+                                <Label FontFamily="OpenSansBold"
+                                       FontSize="24" 
+                                       TextColor="#444444" 
+                                       Text="Scan your QR Code" 
+                                       VerticalOptions="Center" 
+                                       HorizontalOptions="Center"/>
+
+                            </StackLayout>
+                        
+                    </Frame>
+
+                </Grid>
+            
+        
+    </Frame>
+</pages:PopupPage>

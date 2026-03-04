@@ -1,0 +1,128 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<UseMaui>true</UseMaui>
+		<TargetFrameworks>net8.0-android</TargetFrameworks>
+		<!--net8.0-ios;-->
+		<!--<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net8.0-windows10.0.19041.0</TargetFrameworks>-->
+		<OutputType>Library</OutputType>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">11.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">13.1</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.19041.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
+		<EnableDefaultMauiItems>False</EnableDefaultMauiItems>
+		<SingleProject>true</SingleProject>
+	</PropertyGroup>
+	<ItemGroup>
+	  <None Remove="App.xaml" />
+	  <None Remove="SplashPage.xaml" />
+	  <None Remove="Style\GeneralDevicesStyle.xaml" />
+	  <None Remove="Style\SmallDevicesStyle.xaml" />
+	  <None Remove="Views\AddEditFAQPage.xaml" />
+	  <None Remove="Views\AddMergePage.xaml" />
+	  <None Remove="Views\AssignAndSaveQuiltPage.xaml" />
+	  <None Remove="Views\AssignQuiltQRCodePage.xaml" />
+	  <None Remove="Views\AssignQuiltsPage.xaml" />
+	  <None Remove="Views\CAorLUCreatePalletPage.xaml" />
+	  <None Remove="Views\CAorLUShipQuiltQRCodePage.xaml" />
+	  <None Remove="Views\ChangepasswordPage.xaml" />
+	  <None Remove="Views\CreatePalletPage.xaml" />
+	  <None Remove="Views\CustomViews\AccessWarningPopupPage.xaml" />
+	  <None Remove="Views\CustomViews\AppUpdatePopUpPage.xaml" />
+	  <None Remove="Views\CustomViews\AssignPalletUpdateWarningPopupPage.xaml" />
+	  <None Remove="Views\CustomViews\CustomLoader.xaml" />
+	  <None Remove="Views\CustomViews\EolPopupPage.xaml" />
+	  <None Remove="Views\CustomViews\ForgotPasswordPagePopup.xaml" />
+	  <None Remove="Views\CustomViews\LogoutPopupPage.xaml" />
+	  <None Remove="Views\CustomViews\QMUpdateStatusPopupPage.xaml" />
+	  <None Remove="Views\CustomViews\ScanQRCodePopupPage.xaml" />
+	  <None Remove="Views\CustomViews\WarningMessagePopupPage.xaml" />
+	  <None Remove="Views\EditPalletPage.xaml" />
+	  <None Remove="Views\EditProfilePage.xaml" />
+	  <None Remove="Views\ForgotPasswordPage.xaml" />
+	  <None Remove="Views\HelpPage.xaml" />
+	  <None Remove="Views\HomePage.xaml" />
+	  <None Remove="Views\OnBoardingPage.xaml" />
+	  <None Remove="Views\OrderDetailsPage.xaml" />
+	  <None Remove="Views\PalletDetailsPage.xaml" />
+	  <None Remove="Views\PalletsPage.xaml" />
+	  <None Remove="Views\ProfilePage.xaml" />
+	  <None Remove="Views\QuiltsMaintenancePage.xaml" />
+	  <None Remove="Views\QuiltsPage.xaml" />
+	  <None Remove="Views\ReceiveQuiltQRCodePage.xaml" />
+	  <None Remove="Views\ReceiveQuiltsPage.xaml" />
+	  <None Remove="Views\ScanQRCodePage.xaml" />
+	  <None Remove="Views\SetNewPasswordPage.xaml" />
+	  <None Remove="Views\ShipQuiltDetailPage.xaml" />
+	  <None Remove="Views\ShipQuiltQRCodePage.xaml" />
+	  <None Remove="Views\ShipQuiltsPage.xaml" />
+	  <None Remove="Views\TabbedPage1.xaml" />
+	</ItemGroup>
+	<ItemGroup>
+	  <MauiXaml Include="App.xaml" />
+	  <MauiXaml Include="SplashPage.xaml" />
+	  <MauiXaml Include="Style\GeneralDevicesStyle.xaml" />
+	  <MauiXaml Include="Style\SmallDevicesStyle.xaml" />
+	  <MauiXaml Include="Views\AddEditFAQPage.xaml" />
+	  <MauiXaml Include="Views\AddMergePage.xaml" />
+	  <MauiXaml Include="Views\AssignAndSaveQuiltPage.xaml" />
+	  <MauiXaml Include="Views\AssignQuiltQRCodePage.xaml" />
+	  <MauiXaml Include="Views\AssignQuiltsPage.xaml" />
+	  <MauiXaml Include="Views\CAorLUCreatePalletPage.xaml" />
+	  <MauiXaml Include="Views\CAorLUShipQuiltQRCodePage.xaml" />
+	  <MauiXaml Include="Views\ChangepasswordPage.xaml" />
+	  <MauiXaml Include="Views\CreatePalletPage.xaml" />
+	  <MauiXaml Include="Views\CustomViews\AccessWarningPopupPage.xaml" />
+	  <MauiXaml Include="Views\CustomViews\AppUpdatePopUpPage.xaml" />
+	  <MauiXaml Include="Views\CustomViews\AssignPalletUpdateWarningPopupPage.xaml" />
+	  <MauiXaml Include="Views\CustomViews\CustomLoader.xaml" />
+	  <MauiXaml Include="Views\CustomViews\EolPopupPage.xaml" />
+	  <MauiXaml Include="Views\CustomViews\ForgotPasswordPagePopup.xaml" />
+	  <MauiXaml Include="Views\CustomViews\LogoutPopupPage.xaml" />
+	  <MauiXaml Include="Views\CustomViews\QMUpdateStatusPopupPage.xaml" />
+	  <MauiXaml Include="Views\CustomViews\ScanQRCodePopupPage.xaml" />
+	  <MauiXaml Include="Views\CustomViews\WarningMessagePopupPage.xaml" />
+	  <MauiXaml Include="Views\EditPalletPage.xaml" />
+	  <MauiXaml Include="Views\EditProfilePage.xaml" />
+	  <MauiXaml Include="Views\ForgotPasswordPage.xaml" />
+	  <MauiXaml Include="Views\HelpPage.xaml" />
+	  <MauiXaml Include="Views\HomePage.xaml" />
+	  <MauiXaml Include="Views\OnBoardingPage.xaml" />
+	  <MauiXaml Include="Views\OrderDetailsPage.xaml" />
+	  <MauiXaml Include="Views\PalletDetailsPage.xaml" />
+	  <MauiXaml Include="Views\PalletsPage.xaml" />
+	  <MauiXaml Include="Views\ProfilePage.xaml" />
+	  <MauiXaml Include="Views\QuiltsMaintenancePage.xaml" />
+	  <MauiXaml Include="Views\QuiltsPage.xaml" />
+	  <MauiXaml Include="Views\ReceiveQuiltQRCodePage.xaml" />
+	  <MauiXaml Include="Views\ReceiveQuiltsPage.xaml" />
+	  <MauiXaml Include="Views\ScanQRCodePage.xaml" />
+	  <MauiXaml Include="Views\SetNewPasswordPage.xaml" />
+	  <MauiXaml Include="Views\ShipQuiltDetailPage.xaml" />
+	  <MauiXaml Include="Views\ShipQuiltQRCodePage.xaml" />
+	  <MauiXaml Include="Views\ShipQuiltsPage.xaml" />
+	  <MauiXaml Include="Views\TabbedPage1.xaml" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="$(MauiVersion)" />
+		<!--<PackageReference Include="Com.Airbnb.Xamarin.Forms.Lottie" Version="4.1.0" />-->
+		<!--<PackageReference Include="IntelliAbb.Xamarin.Controls" Version="1.0.148" />-->
+		<PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="Plugin.LatestVersionCompat" Version="8.0.0" />
+		<!--<PackageReference Include="Plugin.Permissions" Version="6.0.1" />-->
+		<!--<PackageReference Include="Rg.Plugins.Popup" Version="2.1.0" />-->
+		<PackageReference Include="RGPopup.Maui" Version="1.1.2" />
+		<PackageReference Include="Scandit.DataCapture.Core" Version="7.2.1" />
+		<PackageReference Include="Scandit.DataCapture.Core.Maui" Version="7.2.1" />
+		<PackageReference Include="Scandit.DataCapture.Barcode" Version="7.2.1" />
+		<!--<PackageReference Include="Scandit.DataCapture.Barcode.Xamarin.Forms" Version="6.22.2" />
+    <PackageReference Include="Scandit.DataCapture.Core.Xamarin.Forms" Version="6.22.2" />-->
+		<!--<PackageReference Include="Xam.Plugin.LatestVersion" Version="2.1.1-beta.107" />-->
+		<PackageReference Include="CommunityToolkit.Maui" Version="9.1.1" />
+		<!--<PackageReference Include="ZXing.Net.Mobile" Version="2.4.1" />
+    <PackageReference Include="ZXing.Net.Mobile.Forms" Version="2.4.1" />-->
+	</ItemGroup>
+</Project>

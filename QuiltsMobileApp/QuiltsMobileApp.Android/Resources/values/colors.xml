@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<color name="splash_background">#F4F7FC</color>
+	<color name="launcher_background">#FFFFFF</color>
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorAccent">#3D7CCA</color>
+	<color name="tabIndicatorColor">#3F51B5</color>
+	<color name="radioButton">#AAAAAA</color>
+	<color name="title_black">#60000000</color>
+</resources>

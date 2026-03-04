@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QuiltsMobileApp.Views.ShipQuiltsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:CustomView="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+    xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+    x:Name="ShipQuiltPage"
+    NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <Grid BackgroundColor="#F4F7FC">
+            <Grid
+                Padding="{StaticResource PagePadding}"
+                BackgroundColor="#F4F7FC"
+                RowDefinitions="Auto,*"
+                RowSpacing="0">
+                <Grid
+                    Grid.Row="0"
+                    Margin="{StaticResource PageMarginNew}"
+                    ColumnDefinitions="auto,*,auto"
+                    VerticalOptions="Center">
+                    <ImageButton
+                        Grid.Column="0"
+                        Command="{Binding BackButtonCommand}"
+                        HorizontalOptions="Center"
+                        Source="back.png"
+                        Style="{StaticResource BackButtonImageStyle}" />
+                    <Label
+                        Grid.Column="1"
+                        Style="{StaticResource MainTitleStyle}"
+                        Text="Ship Quilts"
+                        TextColor="#444444"
+                        VerticalTextAlignment="Center" />
+                    <Button
+                        Grid.Column="2"
+                        Padding="10"
+                        BackgroundColor="#3D7CCA"
+                        Command="{Binding OtherShipmentCommand}"
+                        CornerRadius="22"
+                        FontFamily="OpenSansBold"
+                        FontSize="14"
+                        HeightRequest="45"
+                        HorizontalOptions="EndAndExpand"
+                        Text="Other Shipments"
+                        TextColor="White"
+                        TextTransform="None"
+                        WidthRequest="150" />
+                </Grid>
+
+                <Grid Grid.Row="1">
+                    <CollectionView
+                        x:Name="ShipQuilCollection"
+                        EmptyView="No Data Found"
+                        ItemsSource="{Binding ShipQuilts}"
+                        RemainingItemsThreshold="0"
+                        RemainingItemsThresholdReachedCommand="{Binding LoadMoreShipDetailsCommand}"
+                        Scrolled="ShipQuilCollection_Scrolled"
+                        VerticalScrollBarVisibility="Never">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout ItemSpacing="15" Orientation="Vertical" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame
+                                    Margin="0,2,0,0"
+                                    Padding="{OnPlatform Android='20',
+                                                         iOS='16'}"
+                                    BorderColor="#8FABC9"
+                                    CornerRadius="{OnPlatform Android='20',
+                                                              iOS='16'}"
+                                    HasShadow="False"
+                                    HorizontalOptions="FillAndExpand">
+                                    <StackLayout Spacing="18">
+                                        <StackLayout>
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="{OnPlatform Android='16',
+                                                                      iOS='16'}"
+                                                TextColor="#444444">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding customerName}" />
+                                                        <Span Text=" (" />
+                                                        <Span Text="{Binding customerNumber}" />
+                                                        <Span Text=")" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                            <StackLayout Orientation="Horizontal">
+                                                <Label
+                                                    FontAttributes="Italic"
+                                                    FontFamily="OpenSansSemiBoldItalic"
+                                                    FontSize="{OnPlatform Android='14',
+                                                                          iOS='13'}"
+                                                    Text="Order Number:"
+                                                    TextColor="#3D7CCA"
+                                                    TextDecorations="Underline" />
+                                                <Label
+                                                    FontAttributes="Italic"
+                                                    FontFamily="OpenSansSemiBoldItalic"
+                                                    FontSize="{OnPlatform Android='14',
+                                                                          iOS='13'}"
+                                                    Text="{Binding orderNumber}"
+                                                    TextColor="#3D7CCA"
+                                                    TextDecorations="Underline" />
+                                                <StackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Path=BindingContext.OrderTapCommand, Source={x:Reference ShipQuilCollection}}" CommandParameter="{Binding .}" />
+                                                </StackLayout.GestureRecognizers>
+                                            </StackLayout>
+                                            <Label
+                                                FontFamily="OpenSansSemiBoldItalic"
+                                                FontSize="{OnPlatform Android='16',
+                                                                      iOS='16'}"
+                                                Text="{Binding shipTo.shipToLocation}"
+                                                TextColor="#444444" />
+                                        </StackLayout>
+                                        <Grid
+                                            ColumnDefinitions="*,*"
+                                            RowDefinitions="*,*"
+                                            RowSpacing="15">
+                                            <StackLayout
+                                                Grid.Row="0"
+                                                Grid.Column="0"
+                                                HorizontalOptions="StartAndExpand">
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="14"
+                                                    Text="Quilts Ordered"
+                                                    TextColor="#8FABC9" />
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="16"
+                                                    Text="{Binding quiltsAdded}"
+                                                    TextColor="#444444" />
+                                            </StackLayout>
+                                            <StackLayout
+                                                Grid.Row="0"
+                                                Grid.Column="1"
+                                                HorizontalOptions="StartAndExpand">
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="14"
+                                                    Text="Assigned"
+                                                    TextColor="#8FABC9" />
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="16"
+                                                    Text="{Binding quiltsAssigned}"
+                                                    TextColor="#444444" />
+                                            </StackLayout>
+                                            <StackLayout
+                                                Grid.Row="1"
+                                                Grid.Column="0"
+                                                HorizontalOptions="StartAndExpand">
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="14"
+                                                    Text="Shipped"
+                                                    TextColor="#8FABC9" />
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="16"
+                                                    Text="{Binding quiltsShipped}"
+                                                    TextColor="#444444" />
+                                            </StackLayout>
+                                            <StackLayout
+                                                Grid.Row="1"
+                                                Grid.Column="1"
+                                                HorizontalOptions="StartAndExpand">
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="14"
+                                                    HorizontalTextAlignment="Start"
+                                                    Text="Remaining to Ship"
+                                                    TextColor="#8FABC9" />
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="16"
+                                                    Text="{Binding quiltsRemainingtoShip}"
+                                                    TextColor="#444444" />
+                                            </StackLayout>
+                                        </Grid>
+                                        <StackLayout
+                                            BackgroundColor="#CFE3F6"
+                                            HeightRequest="1"
+                                            HorizontalOptions="FillAndExpand" />
+                                        <Label
+                                            BackgroundColor="Transparent"
+                                            FontFamily="OpenSansBold"
+                                            FontSize="{OnPlatform Android='18',
+                                                                  iOS='16'}"
+                                            HorizontalOptions="CenterAndExpand"
+                                            IsEnabled="{Binding IsShipmentEnable}"
+                                            Text="Ship"
+                                            TextColor="{Binding IsShipmentEnable, Converter={x:StaticResource SelectedButtonColorConverter}}">
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding Path=BindingContext.GoToShipQuiltQRCodePageCommand, Source={x:Reference ShipQuiltPage}}" CommandParameter="{Binding .}" />
+                                            </Label.GestureRecognizers>
+                                        </Label>
+                                    </StackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                        <CollectionView.Footer>
+                            <StackLayout Padding="10" />
+                        </CollectionView.Footer>
+                    </CollectionView>
+
+                </Grid>
+                <Button
+                    x:Name="imgButton"
+                    Grid.Row="1"
+                    Margin="0,0,20,20"
+                    Padding="0"
+                    BackgroundColor="#3D7CCA"
+                    Clicked="ImgButton_Clicked"
+                    CornerRadius="25"
+                    FontFamily="OpenSansBold"
+                    FontSize="28"
+                    HeightRequest="50"
+                    HorizontalOptions="End"
+                    IsVisible="False"
+                    Rotation="-90"
+                    Text="&gt;"
+                    TextColor="White"
+                    VerticalOptions="End"
+                    WidthRequest="50" />
+            </Grid>
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

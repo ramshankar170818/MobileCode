@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages:PopupPage
+    xmlns:pages="clr-namespace:RGPopup.Maui.Pages;assembly=RGPopup.Maui"
+            xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            CloseWhenBackgroundIsClicked="False"
+            x:Class="QuiltsMobileApp.Views.CustomViews.AppUpdatePopUpPage">
+
+
+    <Frame CornerRadius="20"  HasShadow="False" VerticalOptions="CenterAndExpand" 
+            Margin="12" BackgroundColor="White" Padding="5,10,5,10">
+                <StackLayout VerticalOptions="Center" 
+                     Spacing="{OnPlatform Android='20',iOS='20'}"
+                     Padding="{OnPlatform Android='10',iOS='10'}" 
+                     HorizontalOptions="FillAndExpand">
+                    <ImageButton Source="Group" Aspect="AspectFit" 
+                                                 BackgroundColor="Transparent" 
+                                                 HorizontalOptions="CenterAndExpand"  
+                                                 VerticalOptions="Center"/>
+                    <Label Text="A New Update Available"
+                           FontFamily="OpenSansBold"
+                           FontSize="18" TextColor="#444444"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                    <Label FontFamily="OpenSansSemiBold"
+                           FontSize="15" TextColor="#444444"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center">
+                          <Label.FormattedText>
+                              <FormattedString>
+                                  <Span Text="A new version of the quilt tracker app is now available on the "/>
+                                  <Span x:Name="_storeName" Text=" "/>
+                              </FormattedString>
+                          </Label.FormattedText>
+                      </Label>
+                    <Button Text="Update" TextTransform="None" 
+                        TextColor="White"
+                        Style="{StaticResource HeaderButtonStyle}" 
+                        HorizontalOptions="CenterAndExpand" 
+                        Clicked="Update_Clicked" BackgroundColor="#3D7CCA"/>
+
+                </StackLayout>
+            </Frame>
+        
+    
+</pages:PopupPage>

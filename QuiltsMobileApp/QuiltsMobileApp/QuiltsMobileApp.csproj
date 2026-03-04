@@ -1,0 +1,119 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+    <BuildWithMSBuildOnMono>true</BuildWithMSBuildOnMono>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageReference Include="Plugin.Permissions" Version="6.0.1" />
+    <PackageReference Include="Scandit.DataCapture.Barcode.Xamarin.Forms" Version="6.22.2" />
+    <PackageReference Include="Scandit.DataCapture.Core.Xamarin.Forms" Version="6.22.2" />
+    <PackageReference Include="Xam.Plugin.LatestVersion" Version="2.1.1-beta.107" />
+    <PackageReference Include="Xamarin.Forms" Version="5.0.0.2662" />
+    <PackageReference Include="Xamarin.Essentials" Version="1.8.1" />
+    <PackageReference Include="Xamarin.CommunityToolkit" Version="2.0.6" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="ZXing.Net.Mobile" Version="2.4.1" />
+    <PackageReference Include="ZXing.Net.Mobile.Forms" Version="2.4.1" />
+    <PackageReference Include="IntelliAbb.Xamarin.Controls" Version="1.0.148" />
+    <PackageReference Include="Com.Airbnb.Xamarin.Forms.Lottie" Version="4.1.0" />
+    <PackageReference Include="Rg.Plugins.Popup" Version="2.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="CustomFonts\OpenSans-Bold.ttf" />
+    <EmbeddedResource Include="CustomFonts\OpenSans-Italic.ttf" />
+    <EmbeddedResource Include="CustomFonts\OpenSans-Light.ttf" />
+    <EmbeddedResource Include="CustomFonts\OpenSans-Medium.ttf" />
+    <EmbeddedResource Include="CustomFonts\OpenSans-Regular.ttf" />
+    <EmbeddedResource Include="CustomFonts\OpenSans-SemiBold.ttf" />
+    <EmbeddedResource Include="CustomFonts\OpenSans-SemiBoldItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="AppNew.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\AssignAndSaveQuiltPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\CustomViews\AccessWarningPopupPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\CustomViews\AppUpdatePopUpPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\CustomViews\WarningMessagePopupPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\AddEditFAQPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\HelpPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\OrderDetailsPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\ScanQRCodePage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Style\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="CustomFonts\OpenSans-Bold.ttf" />
+    <None Remove="CustomFonts\OpenSans-Italic.ttf" />
+    <None Remove="CustomFonts\OpenSans-Light.ttf" />
+    <None Remove="CustomFonts\OpenSans-Medium.ttf" />
+    <None Remove="CustomFonts\OpenSans-Regular.ttf" />
+    <None Remove="CustomFonts\OpenSans-SemiBold.ttf" />
+    <None Remove="CustomFonts\OpenSans-SemiBoldItalic.ttf" />
+    <None Remove="ViewModels\QuiltsMaintenancePageViewModel.cs~RFf1b206.TMP" />
+    <None Remove="Views\CustomViews\" />
+    <None Remove="Syncfusion.Xamarin.SfAutoComplete" />
+    <None Remove="dotMorten.Xamarin.Forms.AutoSuggestBox" />
+    <None Remove="Views\ProfilePage.xaml~RFfe7c70.TMP" />
+    <None Remove="Xamarin.CommunityToolkit" />
+    <None Remove="Syncfusion.Xamarin.Expander" />
+    <None Remove="Syncfusion.Xamarin.SfListView" />
+    <None Remove="Accordion" />
+    <None Remove="PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" />
+    <None Remove="Xam.Plugins.Forms.ImageCircle" />
+    <None Remove="Xam.Plugin.DeviceInfo" />
+    <None Remove="Xam.Plugin.LatestVersion" />
+    <None Remove="Newtonsoft.Json" />
+    <None Remove="Plugin.Toast" />
+    <None Remove="Sharpnado.Tabs" />
+    <None Remove="Com.Airbnb.Xamarin.Forms.Lottie" />
+    <None Remove="Style\" />
+    <None Remove="ZXing.Net.Mobile" />
+    <None Remove="ZXing.Net.Mobile.Forms" />
+    <None Remove="IntelliAbb.Xamarin.Controls" />
+    <None Remove="Xamarin.Forms.SaveOpenPDFPackage" />
+    <None Remove="Rg.Plugins.Popup" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\.editorconfig" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Views\CAorLUShipQuiltQRCodePage.xaml.cs">
+      <DependentUpon>CAorLUShipQuiltQRCodePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\AddEditFAQPage.xaml.cs">
+      <DependentUpon>AddEditFAQPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\CustomViews\EolPopupPage.xaml.cs">
+      <DependentUpon>EolPopupPage.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+</Project>

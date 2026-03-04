@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QuiltsMobileApp.Views.PalletsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+    xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+    xmlns:customviews="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+    xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter"/>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <Grid>
+            <Grid
+                Padding="{StaticResource PagePadding}"
+                BackgroundColor="#F4F7FC"
+                RowDefinitions="Auto,*"
+                RowSpacing="0">
+                <StackLayout
+                    Grid.Row="0"
+                    Margin="{StaticResource PageMarginNew}"
+                    Orientation="Horizontal"
+                    Spacing="20"
+                    VerticalOptions="Center">
+                    <Label
+                        Style="{StaticResource MainTitleStyle}"
+                        Text="Pallets"
+                        TextColor="#444444"
+                        VerticalOptions="Center"/>
+                    <Button
+                        BackgroundColor="{Binding IsCreatePallet, Converter={x:StaticResource SelectedButtonColorConverter}}"
+                        Command="{Binding GotoCreatePalletPageCommand}"
+                        HorizontalOptions="EndAndExpand"
+                        Style="{StaticResource HeaderButtonStyle}"
+                        Text="Create Pallet"
+                        TextColor="White"
+                        TextTransform="None"/>
+
+                </StackLayout>
+
+                <Grid Grid.Row="1"
+                      RowDefinitions="Auto,*">
+
+                    <VerticalStackLayout Grid.Row="0" Margin="0,0,0,15"
+                            Spacing="0">
+                        <Grid
+                            ColumnDefinitions="5*,1*"
+                            ColumnSpacing="5"
+                            RowDefinitions="Auto">
+                            <Frame
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                BorderColor="#8FABC9"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                Style="{StaticResource EntryFrameStyle}">
+                                <controls:CustomEntry
+                                    x:Name="Search"
+                                    Focused="Search_Focused"
+                                    FontFamily="OpenSansRegular"
+                                    FontSize="{OnPlatform Android='16',
+                                                              iOS='14'}"
+                                    HorizontalOptions="FillAndExpand"
+                                    HorizontalTextAlignment="Start"
+                                    Placeholder="Search"
+                                    PlaceholderColor="#8FABC9"
+                                    Text="{Binding PalletSerialNumber}"
+                                    TextColor="#444444"
+                                    TextTransform="Uppercase" Unfocused="Search_Unfocused"
+                                    VerticalOptions="CenterAndExpand"/>
+
+                            </Frame>
+
+                            <ImageButton x:Name="SearchButton"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Padding="10"
+                                BackgroundColor="#3D7CCA"
+                                Clicked="SearchClickedCommand"
+                                CornerRadius="{OnPlatform Android='30',
+                                                              iOS='20'}"
+                                HeightRequest="40"
+                                HorizontalOptions="CenterAndExpand"
+                                Source="searchicon"
+                                VerticalOptions="CenterAndExpand"
+                                WidthRequest="40"/>
+                        </Grid>
+
+                        <Label
+                            x:Name="LblSerialError"
+                            Padding="10,0,0,0"
+                            FontFamily="OpenSansRegular"
+                            FontSize="{OnPlatform Android='14',
+                                                      iOS='14'}"
+                            IsVisible="false"
+                            Text=""
+                            TextColor="Red"/>
+                    </VerticalStackLayout>
+                    <Grid RowDefinitions="*"
+                            Grid.Row="1">
+                        <RefreshView
+                            Grid.Row="0"
+                            Command="{Binding RefreshCommand}"
+                            IsRefreshing="{Binding IsRefreshing}"
+                            IsVisible="{Binding IsCAorLUuserVisible}"
+                            RefreshColor="#3D7CCA">
+
+                            <CollectionView
+                                x:Name="lstCAorLuPallets"
+                                BackgroundColor="#F4F7FC"
+                                ItemsSource="{Binding CAorLuPalletCollection}"
+                                RemainingItemsThreshold="0"
+                                RemainingItemsThresholdReachedCommand="{Binding LoadMoreDataCommand}"
+                                VerticalScrollBarVisibility="Never">
+                                <CollectionView.ItemsLayout>
+                                    <LinearItemsLayout ItemSpacing="15"
+                                                       Orientation="Vertical"/>
+                                </CollectionView.ItemsLayout>
+                             <CollectionView.EmptyView>
+                                    <Label
+                                        FontFamily="OpenSansRegular"
+                                        FontSize="16"
+                                        HorizontalOptions="FillAndExpand" HorizontalTextAlignment="Center"
+                                        Text="No Pallets Found"
+                                        TextColor="#444444"
+                                        VerticalOptions="FillAndExpand" VerticalTextAlignment="Center"/>
+                                </CollectionView.EmptyView>
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <!-- <StackLayout Padding="2" BackgroundColor="#F4F7FC">
+                                                <Frame
+                                                    x:Name="lstCAorLuframe"
+                                                    BorderColor="#8FABC9"
+                                                    HasShadow="False"
+                                                    HorizontalOptions="FillAndExpand"
+                                                    Style="{StaticResource ViewCellFrameStyle}"
+                                                    VerticalOptions="FillAndExpand">
+                                                    <StackLayout
+                                                        HorizontalOptions="FillAndExpand"
+                                                        Orientation="Horizontal"
+                                                        Spacing="{OnPlatform Android='10',
+                                                                             iOS='8'}">
+                                                        <Label
+                                                            FontFamily="OpenSansSemiBold"
+                                                            FontSize="16"
+                                                            Text="{Binding serialNumber}"
+                                                            TextColor="#444444"
+                                                            VerticalTextAlignment="Center" />
+                                                        <Image HorizontalOptions="EndAndExpand" Source="forward.png" />
+                                                    </StackLayout>
+                                                    <Frame.GestureRecognizers>
+                                                        <TapGestureRecognizer
+                                                            BindingContext="{Binding Source={x:Reference lstCAorLuPallets}, Path=BindingContext}"
+                                                            Command="{Binding GoToPalletDetailPageCommand}"
+                                                            CommandParameter="{Binding Source={x:Reference lstCAorLuframe}, Path=BindingContext}" />
+                                                    </Frame.GestureRecognizers>
+                                                </Frame>
+                                            </StackLayout> -->
+
+                                        <Frame x:Name="lstCAorLuframe"
+                                               BorderColor="#8FABC9"
+                                               HasShadow="False"
+                                               HorizontalOptions="FillAndExpand"
+                                               Style="{StaticResource ViewCellFrameStyle}"
+                                               VerticalOptions="FillAndExpand">
+                                            <Grid ColumnDefinitions="*,auto">
+                                                <Label Grid.Column="0"
+                                                       FontFamily="OpenSansSemiBold"
+                                                       FontSize="16"
+                                                       Text="{Binding serialNumber}"
+                                                       TextColor="#444444"
+                                                       VerticalTextAlignment="Center"/>
+                                                <Image Grid.Column="1"
+                                                       Source="forward.png"/>
+
+                                            </Grid>
+                                            <Frame.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    BindingContext="{Binding Source={x:Reference lstCAorLuPallets}, Path=BindingContext}"
+                                                    Command="{Binding GoToPalletDetailPageCommand}"
+                                                    CommandParameter="{Binding Source={x:Reference lstCAorLuframe}, Path=BindingContext}"/>
+                                            </Frame.GestureRecognizers>
+                                        </Frame>
+
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                                <!-- <CollectionView.Footer>
+                                        <ActivityIndicator
+                                            HeightRequest="40"
+                                            HorizontalOptions="Center"
+                                            IsRunning="True"
+                                            IsVisible="{Binding IsLoading}"
+                                            WidthRequest="40"/>
+                                    </CollectionView.Footer> -->
+                            </CollectionView>
+
+                        </RefreshView>
+
+                        <RefreshView
+                            Grid.Row="0"
+                            Command="{Binding RefreshCommand}"
+                            IsRefreshing="{Binding IsRefreshing}"
+                            IsVisible="{Binding IsMAorWUuserVisible}"
+                            RefreshColor="#3D7CCA">
+
+                            <CollectionView
+                                x:Name="lstPallets"
+                                BackgroundColor="#F4F7FC"
+                                ItemsSource="{Binding PalletCollection}"
+                                RemainingItemsThreshold="2"
+                                RemainingItemsThresholdReachedCommand="{Binding LoadMoreDataCommand}"
+                                VerticalScrollBarVisibility="Never">
+                                <CollectionView.ItemsLayout>
+                                    <LinearItemsLayout ItemSpacing="15"
+                                                       Orientation="Vertical"/>
+                                </CollectionView.ItemsLayout>
+                                <CollectionView.EmptyView>
+                                    <Label
+                                        FontFamily="OpenSansRegular"
+                                        FontSize="16"
+                                        HorizontalOptions="FillAndExpand" HorizontalTextAlignment="Center"
+                                        Text="No Pallets Found"
+                                        TextColor="#444444"
+                                        VerticalOptions="FillAndExpand" VerticalTextAlignment="Center"/>
+                                </CollectionView.EmptyView>
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackLayout Padding="2"
+                                                     BackgroundColor="#F4F7FC">
+                                            <Frame
+                                                x:Name="lstframe"
+                                                BorderColor="#8FABC9"
+                                                HasShadow="False"
+                                                HorizontalOptions="FillAndExpand"
+                                                Style="{StaticResource ViewCellFrameStyle}"
+                                                VerticalOptions="FillAndExpand">
+                                                <StackLayout
+                                                    HorizontalOptions="FillAndExpand"
+                                                    Orientation="Horizontal"
+                                                    Spacing="{OnPlatform Android='10',
+                                                                             iOS='8'}">
+                                                    <Label
+                                                        FontFamily="OpenSansSemiBold"
+                                                        FontSize="16"
+                                                        Text="{Binding serialNumber}"
+                                                        TextColor="#444444"
+                                                        VerticalTextAlignment="Center"/>
+                                                    <Image HorizontalOptions="EndAndExpand"
+                                                           Source="forward.png"/>
+                                                </StackLayout>
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer
+                                                        BindingContext="{Binding Source={x:Reference lstPallets}, Path=BindingContext}"
+                                                        Command="{Binding GoToPalletDetailPageCommand}"
+                                                        CommandParameter="{Binding Source={x:Reference lstframe}, Path=BindingContext}"/>
+                                                </Frame.GestureRecognizers>
+                                            </Frame>
+                                        </StackLayout>
+
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                                <CollectionView.Footer>
+                                    <ActivityIndicator
+                                        HeightRequest="40"
+                                        HorizontalOptions="Center"
+                                        IsRunning="True"
+                                        IsVisible="{Binding IsLoading}"
+                                        WidthRequest="40"/>
+                                </CollectionView.Footer>
+                            </CollectionView>
+
+                        </RefreshView>
+
+                    </Grid>
+
+                    <Frame Grid.Row="0"
+                            Grid.RowSpan="2"
+                           Margin="0,0,0,20"
+                           Padding="12"
+                           BackgroundColor="White"
+                           CornerRadius="10"
+                           HasShadow="False"
+                           HorizontalOptions="CenterAndExpand"
+                           IsVisible="{Binding NoInternetConnected}"
+                           VerticalOptions="End">
+                        <!--
+                            xct:ShadowEffect.Color="#3D7CCA"
+                            xct:ShadowEffect.OffsetY="4"
+                            xct:ShadowEffect.Radius="4"
+                        -->
+                        <Label
+                            FontFamily="OpenSansRegular"
+                            FontSize="14"
+                            Text="No internet access!!"
+                            TextColor="#000000"/>
+                    </Frame>
+                </Grid>
+            </Grid>
+            <customviews:CustomLoader IsVisible="{Binding IsBusy}"/>
+
+        </Grid>
+
+    </ContentPage.Content>
+</ContentPage>

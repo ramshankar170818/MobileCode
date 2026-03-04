@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QuiltsMobileApp.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:CustomView="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+    xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+    NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:StringToBoolConverter x:Key="StringToBoolConverter" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+
+        <Grid BackgroundColor="#F4F7FC">
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+            <Grid
+                Padding="15,50,15,15"
+                BackgroundColor="#F4F7FC"
+                RowDefinitions="Auto,*"
+                RowSpacing="0">
+                <StackLayout
+                    Grid.Row="0"
+                    IsVisible="{Binding MasterAdminHomeIsVisible}"
+                    VerticalOptions="FillAndExpand">
+                    <Image
+                        HeightRequest="40"
+                        HorizontalOptions="Center"
+                        Source="logo"
+                        Style="{StaticResource LogoHeaderStyle}" />
+                    <StackLayout Margin="0,20,0,0">
+                        <Label>
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span
+                                        FontFamily="OpenSansMedium"
+                                        FontSize="{OnPlatform Android='18',
+                                                              iOS='14'}"
+                                        Text="Hello "
+                                        TextColor="Black" />
+                                    <Span
+                                        FontAttributes="Bold"
+                                        FontFamily="OpenSansBold"
+                                        FontSize="{OnPlatform Android='24',
+                                                              iOS='20'}"
+                                        Text="{Binding UserFullName}"
+                                        TextColor="Black" />
+                                    <Span
+                                        FontAttributes="Bold"
+                                        FontSize="{OnPlatform Android='24',
+                                                              iOS='20'}"
+                                        Text=","
+                                        TextColor="Black" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </StackLayout>
+                    <ScrollView VerticalScrollBarVisibility="Never">
+                        <Grid
+                            Margin="0,30,0,0"
+                            ColumnSpacing="15"
+                            HorizontalOptions="FillAndExpand"
+                            RowSpacing="15"
+                            VerticalOptions="FillAndExpand">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Frame
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Padding="15"
+                                BorderColor="#8FABC9"
+                                CornerRadius="20"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                VerticalOptions="FillAndExpand">
+                                <StackLayout
+                                    HorizontalOptions="FillAndExpand"
+                                    Spacing="30"
+                                    VerticalOptions="FillAndExpand">
+                                    <ImageButton
+                                        Padding="15"
+                                        BackgroundColor="Transparent"
+                                        BorderColor="#CFE3F6"
+                                        BorderWidth="{OnPlatform Android='1.5',
+                                                                 iOS='3'}"
+                                        Command="{Binding GotoAssignQuiltsPageCommand}"
+                                        CornerRadius="{OnPlatform Android='30',
+                                                                  iOS='32'}"
+                                        HeightRequest="{OnPlatform Android='60',
+                                                                   iOS='64'}"
+                                        HorizontalOptions="StartAndExpand"
+                                        Source="assign_quilts.png"
+                                        WidthRequest="{OnPlatform Android='60',
+                                                                  iOS='64'}" />
+                                    <StackLayout Spacing="5" VerticalOptions="EndAndExpand">
+                                        <Label
+                                            FontFamily="OpenSansBold"
+                                            FontSize="{OnPlatform Android='21',
+                                                                  iOS='19'}"
+                                            Text="Assign"
+                                            TextColor="#3D7CCA" />
+                                        <StackLayout
+                                            HorizontalOptions="FillAndExpand"
+                                            Orientation="Horizontal"
+                                            VerticalOptions="End">
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="{OnPlatform Android='17',
+                                                                      iOS='16'}"
+                                                Text="Quilts"
+                                                TextColor="#3D7CCA"
+                                                VerticalOptions="Center" />
+                                            <Image
+                                                HeightRequest="32"
+                                                HorizontalOptions="EndAndExpand"
+                                                Source="forward.png">
+
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding GotoAssignQuiltsPageCommand}" />
+
+                                                </Image.GestureRecognizers>
+                                            </Image>
+
+                                        </StackLayout>
+                                    </StackLayout>
+                                    <StackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding GotoAssignQuiltsPageCommand}" />
+                                    </StackLayout.GestureRecognizers>
+                                </StackLayout>
+                            </Frame>
+
+                            <Frame
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Padding="15"
+                                BorderColor="#8FABC9"
+                                CornerRadius="20"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                VerticalOptions="FillAndExpand">
+                                <StackLayout
+                                    HorizontalOptions="FillAndExpand"
+                                    Spacing="30"
+                                    VerticalOptions="FillAndExpand">
+                                    <ImageButton
+                                        Padding="15"
+                                        BackgroundColor="Transparent"
+                                        BorderColor="#CFE3F6"
+                                        BorderWidth="{OnPlatform Android='1.5',
+                                                                 iOS='3'}"
+                                        Command="{Binding GotoShipQuiltsPageCommand}"
+                                        CornerRadius="{OnPlatform Android='30',
+                                                                  iOS='32'}"
+                                        HeightRequest="{OnPlatform Android='60',
+                                                                   iOS='64'}"
+                                        HorizontalOptions="StartAndExpand"
+                                        Source="ship_quilts_icon.png"
+                                        WidthRequest="{OnPlatform Android='60',
+                                                                  iOS='64'}" />
+
+                                    <StackLayout Spacing="5" VerticalOptions="EndAndExpand">
+                                        <Label
+                                            FontFamily="OpenSansBold"
+                                            FontSize="{OnPlatform Android='21',
+                                                                  iOS='19'}"
+                                            Text="Ship"
+                                            TextColor="#3D7CCA" />
+                                        <StackLayout
+                                            HorizontalOptions="FillAndExpand"
+                                            Orientation="Horizontal"
+                                            VerticalOptions="End">
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="{OnPlatform Android='17',
+                                                                      iOS='16'}"
+                                                Text="Quilts"
+                                                TextColor="#3D7CCA" />
+                                            <Image
+                                                HeightRequest="32"
+                                                HorizontalOptions="EndAndExpand"
+                                                Source="forward.png">
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding GotoShipQuiltsPageCommand}" />
+
+                                                </Image.GestureRecognizers>
+
+                                            </Image>
+
+                                        </StackLayout>
+                                    </StackLayout>
+                                    <StackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding GotoShipQuiltsPageCommand}" />
+                                    </StackLayout.GestureRecognizers>
+                                </StackLayout>
+                            </Frame>
+
+                            <Frame
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Padding="15"
+                                BorderColor="#8FABC9"
+                                CornerRadius="20"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                VerticalOptions="FillAndExpand">
+                                <StackLayout Spacing="30" VerticalOptions="FillAndExpand">
+                                    <ImageButton
+                                        Padding="15"
+                                        BackgroundColor="Transparent"
+                                        BorderColor="#CFE3F6"
+                                        BorderWidth="{OnPlatform Android='1.5',
+                                                                 iOS='3'}"
+                                        Command="{Binding GotoReceiveQuiltsPageCommand}"
+                                        CornerRadius="{OnPlatform Android='30',
+                                                                  iOS='32'}"
+                                        HeightRequest="{OnPlatform Android='60',
+                                                                   iOS='64'}"
+                                        HorizontalOptions="StartAndExpand"
+                                        Source="receive_quilts.png"
+                                        WidthRequest="{OnPlatform Android='60',
+                                                                  iOS='64'}" />
+
+                                    <StackLayout Spacing="5" VerticalOptions="EndAndExpand">
+                                        <Label
+                                            FontFamily="OpenSansBold"
+                                            FontSize="{OnPlatform Android='21',
+                                                                  iOS='19'}"
+                                            Text="Receive"
+                                            TextColor="#3D7CCA" />
+                                        <StackLayout
+                                            HorizontalOptions="FillAndExpand"
+                                            Orientation="Horizontal"
+                                            VerticalOptions="End">
+                                            <Label
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="{OnPlatform Android='17',
+                                                                      iOS='16'}"
+                                                Text="Quilts"
+                                                TextColor="#3D7CCA" />
+                                            <Image
+                                                HeightRequest="32"
+                                                HorizontalOptions="EndAndExpand"
+                                                Source="forward.png">
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding GotoReceiveQuiltsPageCommand}" />
+
+                                                </Image.GestureRecognizers>
+                                            </Image>
+                                        </StackLayout>
+                                    </StackLayout>
+                                    <StackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding GotoReceiveQuiltsPageCommand}" />
+                                    </StackLayout.GestureRecognizers>
+                                </StackLayout>
+                            </Frame>
+
+                            <Frame
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Padding="15"
+                                BorderColor="#8FABC9"
+                                CornerRadius="20"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                VerticalOptions="FillAndExpand">
+                                <StackLayout Spacing="30" VerticalOptions="FillAndExpand">
+                                    <ImageButton
+                                        Padding="15"
+                                        BackgroundColor="Transparent"
+                                        BorderColor="#CFE3F6"
+                                        BorderWidth="{OnPlatform Android='1.5',
+                                                                 iOS='3'}"
+                                        Command="{Binding GotoQuiltsMaintenancePageCommand}"
+                                        CornerRadius="{OnPlatform Android='30',
+                                                                  iOS='32'}"
+                                        HeightRequest="{OnPlatform Android='60',
+                                                                   iOS='64'}"
+                                        HorizontalOptions="StartAndExpand"
+                                        Source="quilt_maintenance.png"
+                                        WidthRequest="{OnPlatform Android='60',
+                                                                  iOS='64'}" />
+
+                                    <StackLayout Spacing="5" VerticalOptions="EndAndExpand">
+                                        <Label
+                                            FontFamily="OpenSansBold"
+                                            FontSize="{OnPlatform Android='21',
+                                                                  iOS='19'}"
+                                            Text="Quilt"
+                                            TextColor="#3D7CCA" />
+                                        <Grid
+                                            ColumnDefinitions="*,auto"
+                                            ColumnSpacing="0"
+                                            HorizontalOptions="FillAndExpand"
+                                            VerticalOptions="End">
+                                            <Label
+                                                BackgroundColor="Transparent"
+                                                FontFamily="OpenSansSemiBold"
+                                                FontSize="{OnPlatform Android='17',
+                                                                      iOS='16'}"
+                                                HorizontalOptions="StartAndExpand"
+                                                Text="Maintenance"
+                                                TextColor="#3D7CCA"
+                                                VerticalTextAlignment="Center" />
+                                            <Image
+                                                Grid.Column="1"
+                                                HeightRequest="32"
+                                                HorizontalOptions="EndAndExpand"
+                                                Source="forward.png">
+
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding GotoQuiltsMaintenancePageCommand}" />
+
+                                                </Image.GestureRecognizers>
+                                            </Image>
+                                        </Grid>
+                                    </StackLayout>
+                                    <StackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding GotoQuiltsMaintenancePageCommand}" />
+                                    </StackLayout.GestureRecognizers>
+                                </StackLayout>
+                            </Frame>
+                        </Grid>
+                    </ScrollView>
+                </StackLayout>
+
+                <StackLayout
+                    Grid.Row="1"
+                    Padding="10,0,10,50"
+                    IsVisible="{Binding CompanyAdminHomeIsVisible}"
+                    VerticalOptions="FillAndExpand">
+                    <StackLayout Margin="60,10,60,20">
+                        <Image HorizontalOptions="CenterAndExpand" Source="logo.png" />
+                    </StackLayout>
+                    <StackLayout Margin="0,20,0,0">
+                        <Label>
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span
+                                        FontFamily="OpenSansMedium"
+                                        FontSize="{OnPlatform Android='18',
+                                                              iOS='14'}"
+                                        Text="Hello "
+                                        TextColor="Black" />
+                                    <Span
+                                        FontAttributes="Bold"
+                                        FontFamily="OpenSansBold"
+                                        FontSize="{OnPlatform Android='24',
+                                                              iOS='20'}"
+                                        Text="{Binding UserFullName}"
+                                        TextColor="Black" />
+                                    <Span
+                                        FontAttributes="Bold"
+                                        FontSize="{OnPlatform Android='24',
+                                                              iOS='20'}"
+                                        Text=","
+                                        TextColor="Black" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </StackLayout>
+
+                    <ScrollView VerticalScrollBarVisibility="Never">
+                        <StackLayout Margin="0,25,1,20" Spacing="20">
+                            <Grid
+                                ColumnDefinitions="*,*"
+                                ColumnSpacing="10"
+                                RowDefinitions="Auto,Auto">
+                                <Frame
+                                    Grid.Column="0"
+                                    Padding="15"
+                                    BorderColor="#8FABC9"
+                                    CornerRadius="20"
+                                    HasShadow="False"
+                                    HorizontalOptions="FillAndExpand">
+                                    <StackLayout Spacing="30">
+                                        <ImageButton
+                                            Padding="15"
+                                            BackgroundColor="Transparent"
+                                            BorderColor="#CFE3F6"
+                                            BorderWidth="{OnPlatform Android='1.5',
+                                                                     iOS='3'}"
+                                            Command="{Binding GotoCompanyAdminShipQuiltsPageCommand}"
+                                            CornerRadius="{OnPlatform Android='30',
+                                                                      iOS='32'}"
+                                            HeightRequest="{OnPlatform Android='60',
+                                                                       iOS='64'}"
+                                            HorizontalOptions="StartAndExpand"
+                                            Source="ship_quilts_icon.png"
+                                            WidthRequest="{OnPlatform Android='60',
+                                                                      iOS='64'}" />
+                                        <StackLayout Spacing="5" VerticalOptions="EndAndExpand">
+                                            <Label
+                                                FontFamily="OpenSansBold"
+                                                FontSize="{OnPlatform Android='20',
+                                                                      iOS='18'}"
+                                                Text="Ship"
+                                                TextColor="#3D7CCA" />
+                                            <StackLayout Orientation="Horizontal">
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="{OnPlatform Android='16',
+                                                                          iOS='14'}"
+                                                    HorizontalOptions="StartAndExpand"
+                                                    Text="Quilts"
+                                                    TextColor="#3D7CCA" />
+                                                <Image
+                                                    HeightRequest="32"
+                                                    HorizontalOptions="EndAndExpand"
+                                                    Source="forward.png">
+                                                    <Image.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding GotoCompanyAdminShipQuiltsPageCommand}" />
+
+                                                    </Image.GestureRecognizers>
+
+                                                </Image>
+
+                                            </StackLayout>
+                                        </StackLayout>
+                                        <StackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding GotoCompanyAdminShipQuiltsPageCommand}" />
+                                        </StackLayout.GestureRecognizers>
+                                    </StackLayout>
+                                </Frame>
+
+                                <Frame
+                                    Grid.Column="1"
+                                    Padding="15"
+                                    BorderColor="#8FABC9"
+                                    CornerRadius="20"
+                                    HasShadow="False"
+                                    HorizontalOptions="FillAndExpand">
+                                    <StackLayout Spacing="30">
+                                        <ImageButton
+                                            Padding="15"
+                                            BackgroundColor="Transparent"
+                                            BorderColor="#CFE3F6"
+                                            BorderWidth="{OnPlatform Android='1.5',
+                                                                     iOS='3'}"
+                                            Command="{Binding GotoCompanyAdminReceiveQuiltsPageCommand}"
+                                            CornerRadius="{OnPlatform Android='30',
+                                                                      iOS='32'}"
+                                            HeightRequest="{OnPlatform Android='60',
+                                                                       iOS='64'}"
+                                            HorizontalOptions="StartAndExpand"
+                                            Source="receive_quilts.png"
+                                            WidthRequest="{OnPlatform Android='60',
+                                                                      iOS='64'}" />
+                                        <StackLayout Spacing="5" VerticalOptions="EndAndExpand">
+                                            <Label
+                                                FontFamily="OpenSansBold"
+                                                FontSize="{OnPlatform Android='20',
+                                                                      iOS='18'}"
+                                                Text="Receive"
+                                                TextColor="#3D7CCA" />
+                                            <StackLayout Orientation="Horizontal">
+                                                <Label
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="{OnPlatform Android='16',
+                                                                          iOS='14'}"
+                                                    HorizontalOptions="StartAndExpand"
+                                                    Text="Quilts"
+                                                    TextColor="#3D7CCA" />
+                                                <Image
+                                                    HeightRequest="32"
+                                                    HorizontalOptions="EndAndExpand"
+                                                    Source="forward.png">
+                                                    <Image.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding GotoCompanyAdminReceiveQuiltsPageCommand}" />
+                                                    </Image.GestureRecognizers>
+                                                </Image>
+                                            </StackLayout>
+                                        </StackLayout>
+                                        <StackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding GotoCompanyAdminReceiveQuiltsPageCommand}" />
+                                        </StackLayout.GestureRecognizers>
+                                    </StackLayout>
+                                </Frame>
+
+                                <Frame
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Margin="0,12,0,0"
+                                    Padding="15"
+                                    BorderColor="#8FABC9"
+                                    CornerRadius="20"
+                                    HasShadow="False"
+                                    HorizontalOptions="FillAndExpand"
+                                    IsVisible="{Binding QuiltMaintaintainceVisible}"
+                                    VerticalOptions="FillAndExpand">
+                                    <StackLayout Spacing="30" VerticalOptions="FillAndExpand">
+                                        <ImageButton
+                                            Padding="15"
+                                            BackgroundColor="Transparent"
+                                            BorderColor="#CFE3F6"
+                                            BorderWidth="{OnPlatform Android='1.5',
+                                                                     iOS='3'}"
+                                            Command="{Binding GotoQuiltsMaintenancePageCommand}"
+                                            CornerRadius="{OnPlatform Android='30',
+                                                                      iOS='32'}"
+                                            HeightRequest="{OnPlatform Android='60',
+                                                                       iOS='64'}"
+                                            HorizontalOptions="StartAndExpand"
+                                            Source="quilt_maintenance.png"
+                                            WidthRequest="{OnPlatform Android='60',
+                                                                      iOS='64'}" />
+
+                                        <StackLayout Spacing="5" VerticalOptions="EndAndExpand">
+                                            <Label
+                                                FontFamily="OpenSansBold"
+                                                FontSize="{OnPlatform Android='20',
+                                                                      iOS='18'}"
+                                                Text="Quilt"
+                                                TextColor="#3D7CCA" />
+                                            <Grid
+                                                ColumnDefinitions="*,auto"
+                                                ColumnSpacing="0"
+                                                HorizontalOptions="FillAndExpand"
+                                                VerticalOptions="End">
+                                                <Label
+                                                    Grid.Column="0"
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="{OnPlatform Android='16',
+                                                                          iOS='14'}"
+                                                    HorizontalOptions="StartAndExpand"
+                                                    Text="Maintenance"
+                                                    TextColor="#3D7CCA" />
+                                                <Image
+                                                    Grid.Column="1"
+                                                    HeightRequest="32"
+                                                    HorizontalOptions="EndAndExpand"
+                                                    Source="forward.png">
+
+                                                    <Image.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding GotoQuiltsMaintenancePageCommand}" />
+                                                    </Image.GestureRecognizers>
+                                                </Image>
+                                            </Grid>
+                                        </StackLayout>
+                                        <StackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding GotoQuiltsMaintenancePageCommand}" />
+                                        </StackLayout.GestureRecognizers>
+                                    </StackLayout>
+                                </Frame>
+                            </Grid>
+                        </StackLayout>
+                    </ScrollView>
+                </StackLayout>
+            </Grid>
+
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+
+        </Grid>
+
+    </ContentPage.Content>
+</ContentPage>

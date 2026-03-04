@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<TabbedPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QuiltsMobileApp.TabbedPage1"
+             xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core"
+             ios:Page.PrefersHomeIndicatorAutoHidden="True"
+            xmlns:android="clr-namespace:Xamarin.Forms.PlatformConfiguration.AndroidSpecific;assembly=Xamarin.Forms.Core" 
+            xmlns:views="clr-namespace:QuiltsMobileApp.Views"
+            android:TabbedPage.ToolbarPlacement="Bottom"
+            SelectedTabColor="#3D7CCA" UnselectedTabColor="#8FABC9"
+            NavigationPage.HasNavigationBar="False" >
+    
+  <NavigationPage Title="Home" IconImageSource="Home.png">
+        <x:Arguments>
+            <views:HomePage/>
+        </x:Arguments>
+     
+    </NavigationPage>
+    <NavigationPage Title="Pallets" IconImageSource="Box.png">
+        <x:Arguments>
+            <views:PalletsPage/>
+        </x:Arguments>
+    </NavigationPage>
+    <NavigationPage Title="Quilts" IconImageSource="Layers.png" >
+        <x:Arguments>
+            <views:QuiltsPage/>
+        </x:Arguments>
+    </NavigationPage>
+    <NavigationPage Title="Profile" IconImageSource="User.png">
+        <x:Arguments>
+            <views:ProfilePage/>
+        </x:Arguments>
+    </NavigationPage>
+   
+</TabbedPage>

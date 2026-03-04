@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="QuiltsMobileApp.GeneralDevicesStyle">
+    <OnIdiom  x:TypeArguments="x:Double" Tablet="30" Phone="20" x:Key="PageSpacing" />
+
+    <OnPlatform  x:TypeArguments="Thickness" iOS="15,0,15,0" Android="15,0,15,0" x:Key="PagePadding" />
+    <OnPlatform  x:TypeArguments="Thickness" iOS="0,50,0,20" Android="0,20,0,20" x:Key="PageMargin" />
+    <OnPlatform  x:TypeArguments="Thickness" iOS="0,55,0,20" Android="0,20,0,20" x:Key="PageMarginNew" />
+    <Style TargetType="Label" x:Key="MainTitleStyle">
+        <Setter Property="FontSize" Value="{OnPlatform Android='18',iOS='20'}"/>
+        <Setter Property="FontFamily" Value="OpenSansBold"/>
+    </Style>
+
+    <Style TargetType="Frame" x:Key="EntryFrameStyle">
+        <Setter Property="CornerRadius" Value="{OnPlatform Android='32',iOS='28'}"/>
+        <Setter Property="Padding" Value="{OnPlatform Android='16',iOS='16'}"/>
+         <Setter Property="BackgroundColor" Value="#FFFFFF"/>
+    </Style>
+
+    <Style TargetType="Frame" x:Key="OnBardingEntryFrameStyle">
+        <Setter Property="CornerRadius" Value="{OnPlatform Android='35',iOS='26'}"/>
+        <Setter Property="Padding" Value="{OnPlatform Android='20,10,20,10',iOS='20,10,20,10'}"/>
+        <Setter Property="HeightRequest" Value="{OnPlatform Android='40',iOS='35'}"/>
+        <Setter Property="BackgroundColor" Value="#FFFFFF"/>
+    </Style>
+
+    <Style TargetType="Frame" x:Key="MarginCustNameFrameStyle">
+        <Setter Property="Margin" Value="{OnPlatform Android='20,130,20,0',iOS='20,130,20,0'}"/>
+         <Setter Property="BackgroundColor" Value="#FFFFFF"/>
+    </Style>
+    <Style TargetType="Frame" x:Key="MarginOrdrNameFrameStyle">
+        <Setter Property="Margin" Value="{OnPlatform Android='10,200,20,0',iOS='20,205,20,0'}"/>
+         <Setter Property="BackgroundColor" Value="#FFFFFF"/>
+    </Style>
+
+    <Style TargetType="Button" x:Key="ButtonStyle">
+        <Setter Property="CornerRadius" Value="{OnPlatform Android='35',iOS='26'}"/>
+        <Setter Property="FontSize" Value="{OnPlatform Android='16',iOS='17'}"/>
+        <Setter Property="HeightRequest" Value="{OnPlatform Android='60',iOS='55'}"/>
+    </Style>
+
+    <Style TargetType="Button" x:Key="HeaderButtonStyle">
+        <Setter Property="CornerRadius" Value="{OnPlatform Android='22',iOS='20'}"/>
+        <Setter Property="FontSize" Value="{OnPlatform Android='14',iOS='14'}"/>
+        <Setter Property="Padding" Value="{OnPlatform Android='10',iOS='8'}"/>
+        <Setter Property="WidthRequest" Value="{OnPlatform Android='125',iOS='118'}"/>
+        <Setter Property="HeightRequest" Value="{OnPlatform Android='45',iOS='40'}"/>
+        <Setter Property="FontFamily" Value="OpenSansBold"/>
+ 
+    </Style>
+
+    <Style TargetType="Button" x:Key="ScanQRCodeButtonStyle">
+        <Setter Property="CornerRadius" Value="{OnPlatform Android='30',iOS='26'}"/>
+        <Setter Property="FontSize" Value="{OnPlatform Android='16',iOS='17'}"/>
+        <Setter Property="WidthRequest" Value="{OnPlatform Android='170',iOS='164'}"/>
+        <Setter Property="HeightRequest" Value="{OnPlatform Android='56',iOS='56'}"/>
+        <Setter Property="HorizontalOptions" Value="CenterAndExpand"/>
+        <Setter Property="TextColor" Value="White"/>
+        <Setter Property="FontFamily" Value="OpenSansBold"/>
+        <Setter Property="BackgroundColor" Value="#3D7CCA"/>
+        <Setter Property="VerticalOptions" Value="End"/>
+        <Setter Property="Margin" Value="0,0,0,20"/>
+        <Setter Property="TextTransform" Value="None"/>
+    </Style>
+
+    <Style TargetType="ScrollView" x:Key="ScrollStyle">
+        <Setter Property="HeightRequest" Value="{OnPlatform Android='800',iOS='700'}"/>
+        <Setter Property="BackgroundColor" Value="#F4F7FC"/>
+    </Style>
+
+    <Style TargetType="Image" x:Key="LogoHeaderStyle">
+        <Setter Property="Margin" Value="{OnPlatform Android='8,10,8,10',iOS='6,8,6,8'}"/>
+    </Style>
+
+    <Style TargetType="Frame" x:Key="ViewCellFrameStyle">
+        <Setter Property="CornerRadius" Value="{OnPlatform Android='10',iOS='10'}"/>
+        <Setter Property="Padding" Value="{OnPlatform Android='16',iOS='16'}"/>
+    </Style>
+    <Style TargetType="StackLayout" x:Key="ForgotPageHeaderStyle">
+        <Setter Property="Margin" Value="{OnPlatform Android='0,50,0,100',iOS='0,100,0,100'}"/>
+    </Style>
+</ResourceDictionary>

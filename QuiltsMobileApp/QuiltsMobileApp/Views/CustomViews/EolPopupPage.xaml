@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<pages:PopupPage
+ xmlns:pages="http://rotorgames.com" xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+    x:Class="QuiltsMobileApp.Views.CustomViews.EolPopupPage"
+    CloseWhenBackgroundIsClicked="False">
+    <Frame  CornerRadius="20"  HasShadow="False" VerticalOptions="CenterAndExpand" 
+            Margin="10" BackgroundColor="White">
+                        <StackLayout  VerticalOptions="Center" 
+                                     Spacing="{OnPlatform Android='35',iOS='30'}"
+                                     Padding="{OnPlatform Android='10',iOS='10'}" 
+                                     HorizontalOptions="FillAndExpand">
+                            <Label x:Name="messageLabel"
+                                   FontFamily="OpenSansSemiBold"
+                                   FontSize="15" TextColor="#444444"
+                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center" />
+            <Frame  HasShadow="False" HorizontalOptions="FillAndExpand" Style="{StaticResource EntryFrameStyle}" BorderColor="#8FABC9">
+                <controls:CustomEntry x:Name="eolLabel"
+                                      Placeholder="Protected Count" 
+                                      Keyboard="Telephone"
+                                      PlaceholderColor="#8FABC9"
+                                      FontFamily="OpenSansRegular" 
+                                      TextColor="#444444"  
+                                      FontSize="{OnPlatform Android='16',iOS='15'}" 
+                                      VerticalOptions="FillAndExpand"
+                                      HorizontalOptions="FillAndExpand"/>
+            </Frame>
+            <Frame  HasShadow="False" HorizontalOptions="FillAndExpand" Style="{StaticResource EntryFrameStyle}" BorderColor="#8FABC9">
+                <Grid ColumnDefinitions="*,auto">
+                    <controls:CustomPicker x:Name="locationsDropdown" Grid.Column="0" ItemDisplayBinding="{Binding name}"  Image="Drop_down" BorderColor="Transparent" FontFamily="OpenSansRegular" TextColor="#444444"  FontSize="{OnPlatform Android='16',iOS='15'}" Title="Source Location" TitleColor="#8FABC9"/>
+                    <Image Source="Drop_down" HeightRequest="25" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="DropDown_Tapped" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Grid>
+            </Frame>
+            <Grid  HorizontalOptions="FillAndExpand">
+                               
+                                <Button Text="Submit" TextTransform="None" TextColor="White" 
+                                        Style="{StaticResource HeaderButtonStyle}" 
+                                        HorizontalOptions="CenterAndExpand" VerticalOptions="EndAndExpand" 
+                                        Clicked="YesButton_Clicked" BackgroundColor="#3D7CCA"/>
+                            </Grid>
+                        </StackLayout>
+                    </Frame>
+         
+</pages:PopupPage>

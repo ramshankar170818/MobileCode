@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<pages:PopupPage
+ xmlns:pages="http://rotorgames.com" xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="QuiltsMobileApp.Views.CustomViews.LogoutPopupPage"
+    CloseWhenBackgroundIsClicked="True">
+    <Frame  CornerRadius="20"  HasShadow="False" VerticalOptions="CenterAndExpand" 
+            Margin="10" BackgroundColor="White">
+                        <StackLayout x:Name="logoutstack" VerticalOptions="Center" 
+                                     Spacing="{OnPlatform Android='35',iOS='30'}"
+                                     Padding="{OnPlatform Android='10',iOS='10'}" 
+                                     HorizontalOptions="FillAndExpand">
+                            <Label Text="Are you sure you want to logout?"
+                                   FontFamily="OpenSansSemiBold"
+                                   FontSize="15" TextColor="#444444"
+                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center" />
+                            <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                                <Button Text="No" 
+                                        TextTransform="None" TextColor="#3D7CCA" 
+                                        BackgroundColor="White"
+                                        BorderColor="#3D7CCA"
+                                        Style="{StaticResource HeaderButtonStyle}"
+                                        BorderWidth="1"  HorizontalOptions="CenterAndExpand"
+                                        Clicked="NoButton_Clicked"/>
+                                <Button Text="Yes" TextTransform="None" TextColor="White" 
+                                        Style="{StaticResource HeaderButtonStyle}" 
+                                        HorizontalOptions="CenterAndExpand" VerticalOptions="EndAndExpand" 
+                                        Clicked="YesButton_Clicked" BackgroundColor="#3D7CCA"/>
+                            </StackLayout>
+                        </StackLayout>
+                    </Frame>
+         
+</pages:PopupPage>

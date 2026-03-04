@@ -1,0 +1,1108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QuiltsMobileApp.Views.HelpPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:QuiltsMobileApp.Controls"
+    xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+    xmlns:customviews="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+    xmlns:system="clr-namespace:System;assembly=mscorlib"
+    NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:SelectedTabBgColorConverter x:Key="SelectedTabBgColorConverter"/>
+        <converters:SelectedTabLabelColorConverter x:Key="SelectedTabLabelColorConverter"/>
+        <converters:SelectedTabVisibilityConverter x:Key="SelectedTabVisibilityConverter"/>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+        <converters:StringToBoolConverter x:Key="StringToBoolConverter"/>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <Grid>
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped1"/>
+            </Grid.GestureRecognizers>
+            <Grid
+                Padding="{StaticResource PagePadding}"
+                BackgroundColor="#F4F7FC"
+                RowDefinitions="Auto,Auto,*"
+                RowSpacing="0">
+
+                <Grid
+                    Grid.Row="0"
+                    Margin="{StaticResource PageMargin}"
+                    VerticalOptions="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width=".5*"/>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="3*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackLayout
+                        Grid.Column="0"
+                        HorizontalOptions="FillAndExpand"
+                        VerticalOptions="FillAndExpand">
+                        <ImageButton
+                            BackgroundColor="Transparent"
+                            Command="{Binding BackButtonCommand}"
+                            HorizontalOptions="CenterAndExpand"
+                            Source="back.png"
+                            VerticalOptions="CenterAndExpand"/>
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BackButtonCommand}"/>
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+
+                    <Label
+                        Grid.Column="1"
+                        Style="{StaticResource MainTitleStyle}"
+                        Text="Help"
+                        TextColor="#444444"
+                        VerticalOptions="Center"/>
+                </Grid>
+
+                <Grid Grid.Row="1"
+                        VerticalOptions="Start">
+                    <Frame
+                        Padding="0"
+                        BackgroundColor="#ffffff"
+                        BorderColor="#3D7CCA"
+                        CornerRadius="15"
+                        HasShadow="False"
+                        IsClippedToBounds="True"
+                        x:Name="supportFrame">
+
+                        <Grid>
+                            <Grid
+                                Padding="0"
+                                ColumnDefinitions="*,1,*,1,*,1,Auto"
+                                ColumnSpacing="0"
+                                IsVisible="{Binding FeedbackTabIsVisible}">
+                                <Label
+                                    Grid.Column="0"
+                                    Padding="10"
+                                    BackgroundColor="{Binding SelectedTab, Converter={StaticResource SelectedTabBgColorConverter}, ConverterParameter=FAQs}"
+                                    FontAttributes="Bold"
+                                    FontFamily="OpenSansBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='15'}"
+                                    VerticalTextAlignment="Center"
+                                    HorizontalTextAlignment="Center"
+                                    Text="FAQs"
+                                    TextColor="{Binding SelectedTab, Converter={StaticResource SelectedTabLabelColorConverter}, ConverterParameter=FAQs}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TabChangeCommand}"
+                                                CommandParameter="FAQs"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <BoxView
+                                    Grid.Column="1"
+                                    BackgroundColor="#3D7CCA"
+                                    WidthRequest="1"
+                                    Color="#3D7CCA"/>
+                                <Label
+                                    Grid.Column="2"
+                                    Padding="10"
+                                    BackgroundColor="{Binding SelectedTab, Converter={StaticResource SelectedTabBgColorConverter}, ConverterParameter=UserGuide}"
+                                    FontAttributes="Bold"
+                                    FontFamily="OpenSansBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='15'}"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    Text="User Guide"
+                                    LineBreakMode="WordWrap"
+                                    TextColor="{Binding SelectedTab, Converter={StaticResource SelectedTabLabelColorConverter}, ConverterParameter=UserGuide}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TabChangeCommand}"
+                                                CommandParameter="UserGuide"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <BoxView
+                                    Grid.Column="3"
+                                    BackgroundColor="#3D7CCA"
+                                    WidthRequest="1"
+                                    Color="#3D7CCA"/>
+                                <Label
+                                    Grid.Column="4"
+                                    Padding="10"
+                                    BackgroundColor="{Binding SelectedTab, Converter={StaticResource SelectedTabBgColorConverter}, ConverterParameter=Feedback}"
+                                    FontAttributes="Bold"
+                                    FontFamily="OpenSansBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='15'}"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    Text="Feedback"
+                                    TextColor="{Binding SelectedTab, Converter={StaticResource SelectedTabLabelColorConverter}, ConverterParameter=Feedback}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TabChangeCommand}"
+                                                CommandParameter="Feedback"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <BoxView
+                                    Grid.Column="5"
+                                    BackgroundColor="#3D7CCA"
+                                    IsVisible="{Binding SupportTabIsVisible}"
+                                    WidthRequest="1"
+                                    Color="#3D7CCA"/>
+                                <Label
+                                    Grid.Column="6"
+                                    Padding="10"
+                                    BackgroundColor="{Binding SelectedTab, Converter={StaticResource SelectedTabBgColorConverter}, ConverterParameter=Support}"
+                                    FontAttributes="Bold"
+                                    FontFamily="OpenSansBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='15'}"
+                                    VerticalTextAlignment="Center"
+                                    HorizontalTextAlignment="Center"
+                                    IsVisible="{Binding SupportTabIsVisible}"
+                                    Text="Support"
+                                    TextColor="{Binding SelectedTab, Converter={StaticResource SelectedTabLabelColorConverter}, ConverterParameter=Support}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TabChangeCommand}"
+                                                CommandParameter="Support"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Grid>
+
+                            <Grid
+                                Padding="0"
+                                BackgroundColor="Transparent"
+                                ColumnDefinitions="*,1,*,1,*"
+                                ColumnSpacing="0"
+                                IsVisible="{Binding FeedbackTabIsVisible, Converter={StaticResource InverseBoolConverter}}">
+                                <Label
+                                    Grid.Column="0"
+                                    Padding="10"
+                                    BackgroundColor="{Binding SelectedTab, Converter={StaticResource SelectedTabBgColorConverter}, ConverterParameter=FAQs}"
+                                    FontAttributes="Bold"
+                                    FontFamily="OpenSansBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='15'}"
+                                    HorizontalOptions="FillAndExpand"
+                                    HorizontalTextAlignment="Center"
+                                    Text="FAQs"
+                                    TextColor="{Binding SelectedTab, Converter={StaticResource SelectedTabLabelColorConverter}, ConverterParameter=FAQs}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TabChangeCommand}"
+                                                CommandParameter="FAQs"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <BoxView
+                                    Grid.Column="1"
+                                    BackgroundColor="#3D7CCA"
+                                    WidthRequest="1"
+                                    Color="#3D7CCA"/>
+                                <Label
+                                    Grid.Column="2"
+                                    Padding="10"
+                                    BackgroundColor="{Binding SelectedTab, Converter={StaticResource SelectedTabBgColorConverter}, ConverterParameter=UserGuide}"
+                                    FontAttributes="Bold"
+                                    FontFamily="OpenSansBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='15'}"
+                                    HorizontalOptions="FillAndExpand"
+                                    HorizontalTextAlignment="Center"
+                                    Text="User Guide"
+                                    LineBreakMode="WordWrap"
+                                    TextColor="{Binding SelectedTab, Converter={StaticResource SelectedTabLabelColorConverter}, ConverterParameter=UserGuide}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TabChangeCommand}"
+                                                CommandParameter="UserGuide"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <BoxView
+                                    Grid.Column="3"
+                                    BackgroundColor="#3D7CCA"
+                                    IsVisible="{Binding SupportTabIsVisible}"
+                                    WidthRequest="1"
+                                    Color="#3D7CCA"/>
+                                <Label
+                                    Grid.Column="4"
+                                    Padding="10"
+                                    BackgroundColor="{Binding SelectedTab, Converter={StaticResource SelectedTabBgColorConverter}, ConverterParameter=Support}"
+                                    FontAttributes="Bold"
+                                    FontFamily="OpenSansBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='15'}"
+                                    HorizontalOptions="FillAndExpand"
+                                    HorizontalTextAlignment="Center"
+                                    IsVisible="{Binding SupportTabIsVisible}"
+                                    Text="Support"
+                                    TextColor="{Binding SelectedTab, Converter={StaticResource SelectedTabLabelColorConverter}, ConverterParameter=Support}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TabChangeCommand}"
+                                                CommandParameter="Support"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Grid>
+                        </Grid>
+                    </Frame>
+                </Grid>
+
+                <Grid
+                    Grid.Row="2"
+                    Padding="5,20,5,20"
+                    VerticalOptions="FillAndExpand">
+
+                    <Grid
+                        IsVisible="{Binding SelectedTab, Converter={StaticResource SelectedTabVisibilityConverter}, ConverterParameter=FAQs}"
+                        RowDefinitions="Auto,*,Auto"
+                        RowSpacing="20"
+                        VerticalOptions="FillAndExpand">
+                        <Label
+                            Grid.Row="0"
+                            FontFamily="OpenSansRegular"
+                            FontSize="{OnPlatform Android='19',
+                                                  iOS='20'}"
+                            HorizontalOptions="StartAndExpand"
+                            Text="Frequently Asked Questions (FAQs)"
+                            TextColor="Black"
+                            VerticalOptions="Center"/>
+
+
+                        <ListView
+                            x:Name="FAQList"
+                            Grid.Row="1"
+                            BackgroundColor="Transparent"
+                            HasUnevenRows="True"
+                            ItemsSource="{Binding AllFAQs}"
+                            SelectionMode="None"
+                            SeparatorVisibility="None">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <ViewCell>
+                                        <Grid>
+                                            <Frame
+                                                x:Name="lstItem"
+                                                Margin="0,10,2,10"
+                                                Padding="0,7,0,7"
+                                                BorderColor="#3D7CCA"
+                                                CornerRadius="10"
+                                                HasShadow="False">
+                                                <Grid ColumnDefinitions="auto,*,auto"
+                                                      RowDefinitions="*,auto"
+                                                        RowSpacing="0"
+                                                      ColumnSpacing="0">
+                                                    <ImageButton Grid.Column="0"
+                                                            Grid.Row="0"
+                                                            Grid.RowSpan="2"
+                                                                 Padding="7,7,7,7"
+                                                                 BackgroundColor="Transparent"
+                                                                 Clicked="ExpandButton_Clicked"
+                                                                 CommandParameter="{Binding .}"
+                                                                 HeightRequest="50"
+                                                                 Source="forward.png"
+                                                                 VerticalOptions="CenterAndExpand"
+                                                                 WidthRequest="40"/>
+
+                                                    <Label Grid.Row="0"
+                                                            Grid.Column="1"
+                                                           FontFamily="OpenSansRegular"
+                                                           FontSize="{OnPlatform Android='16',
+                                                                                  iOS='16'}"
+                                                           HorizontalOptions="Start"
+                                                           Text="{Binding question}"
+                                                           TextColor="Black"
+                                                           VerticalOptions="Center"/>
+                                                    <Label Grid.Row="1"
+                                                            Grid.Column="1"
+                                                           FontFamily="OpenSansRegular"
+                                                           FontSize="{OnPlatform Android='13',
+                                                                                  iOS='13'}"
+                                                           HorizontalOptions="StartAndExpand"
+                                                           IsVisible="{Binding AnswerIsVisible}"
+                                                           Text="{Binding answer}"
+                                                           TextColor="Black"
+                                                           VerticalOptions="Center"/>
+                                                    <Button Grid.Column="2"
+                                                            Grid.Row="0"
+                                                            Grid.RowSpan="2"
+                                                            Padding="10,0,0,10"
+                                                            BackgroundColor="Transparent"
+                                                            Clicked="ActionButton_Clicked"
+                                                            FontAttributes="Bold"
+                                                            FontFamily="OpenSansBold"
+                                                            FontSize="{OnPlatform Android='26',
+                                                                              iOS='30'}"
+                                                            HeightRequest="40"
+                                                            HorizontalOptions="EndAndExpand"
+                                                            IsVisible="{Binding ActionButtonIsVisible}"
+                                                            Rotation="90"
+                                                            Text="..."
+                                                            TextColor="#3D7CCA"
+                                                            TextTransform="None"
+                                                            VerticalOptions="Start"
+                                                            WidthRequest="40"/>
+
+
+                                                    <!-- <Label Grid.Row="1"
+                                                           FontFamily="OpenSansRegular"
+                                                           FontSize="{OnPlatform Android='16',
+                                                                                  iOS='18'}"
+                                                           HorizontalOptions="StartAndExpand"
+                                                           IsVisible="{Binding AnswerIsVisible}"
+                                                           Text="{Binding answer}"
+                                                           TextColor="Black"
+                                                           VerticalOptions="Center"/> -->
+                                                </Grid>
+                                            </Frame>
+                                            <ContentView IsVisible="False">
+                                                <Frame
+                                                    x:Name="actionPopup"
+                                                    Margin="0,0,40,0"
+                                                    Padding="10"
+                                                    BorderColor="#3D7CCA"
+                                                    CornerRadius="10"
+                                                    HasShadow="False"
+                                                    HorizontalOptions="EndAndExpand"
+                                                    VerticalOptions="Center"
+                                                    WidthRequest="80">
+                                                    <StackLayout>
+                                                        <Label
+                                                            FontAttributes="Bold"
+                                                            FontFamily="OpenSansBold"
+                                                            FontSize="{OnPlatform Android='15',
+                                                                                  iOS='16'}"
+                                                            Text="Edit">
+                                                            <Label.GestureRecognizers>
+                                                                <TapGestureRecognizer
+                                                                    BindingContext="{Binding Source={x:Reference FAQList}, Path=BindingContext}"
+                                                                    Command="{Binding EditFAQCommand}"
+                                                                    CommandParameter="{Binding Source={x:Reference lstItem}, Path=BindingContext}"/>
+                                                            </Label.GestureRecognizers>
+
+                                                        </Label>
+                                                        <Label
+                                                            FontAttributes="Bold"
+                                                            FontFamily="OpenSansBold"
+                                                            FontSize="{OnPlatform Android='15',
+                                                                                  iOS='16'}"
+                                                            Text="Delete">
+                                                            <Label.GestureRecognizers>
+                                                                <TapGestureRecognizer
+                                                                    BindingContext="{Binding Source={x:Reference FAQList}, Path=BindingContext}"
+                                                                    Command="{Binding DeleteFAQCommand}"
+                                                                    CommandParameter="{Binding Source={x:Reference lstItem}, Path=BindingContext}"/>
+                                                            </Label.GestureRecognizers>
+                                                        </Label>
+                                                    </StackLayout>
+                                                </Frame>
+                                                <ContentView.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="ActionPopup_Tapped"/>
+                                                </ContentView.GestureRecognizers>
+                                            </ContentView>
+                                        </Grid>
+                                    </ViewCell>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+
+                        <Button
+                            Grid.Row="2"
+                            Padding="20,0,20,0"
+                            BackgroundColor="#3D7CCA"
+                            Command="{Binding AddFAQCommand}"
+                            CornerRadius="{OnPlatform iOS='22',
+                                                      Android='28'}"
+                            FontAttributes="Bold"
+                            FontFamily="OpenSansBold"
+                            FontSize="17"
+                            HeightRequest="40"
+                            HorizontalOptions="Center"
+                            IsVisible="{Binding CanAddFAQ}"
+                            Text="Add FAQs"
+                            TextColor="White"
+                            TextTransform="None"
+                            VerticalOptions="End"
+                            WidthRequest="200"/>
+                    </Grid>
+
+                    <Grid
+                        IsVisible="{Binding SelectedTab, Converter={StaticResource SelectedTabVisibilityConverter}, ConverterParameter=UserGuide}"
+                        RowDefinitions="Auto,*,Auto"
+                        RowSpacing="20"
+                        VerticalOptions="FillAndExpand">
+                        <Label
+                            Grid.Row="0"
+                            FontFamily="OpenSansRegular"
+                            FontSize="{OnPlatform Android='19',
+                                                  iOS='20'}"
+                            HorizontalOptions="StartAndExpand"
+                            Text="User Guide"
+                            TextColor="Black"
+                            VerticalOptions="Center"/>
+
+                        <ListView
+                            x:Name="UserGuideList"
+                            Grid.Row="1"
+                            BackgroundColor="Transparent"
+                            HasUnevenRows="True"
+                            ItemsSource="{Binding AllUserGuides}"
+                            SelectionMode="None"
+                            SeparatorVisibility="None">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <ViewCell>
+                                        <Grid>
+                                            <Frame
+                                                x:Name="lstUserGuideItem"
+                                                Margin="0,10,2,10"
+                                                Padding="0,3,0,3"
+                                                BorderColor="#3D7CCA"
+                                                CornerRadius="10"
+                                                HasShadow="False">
+                                                <StackLayout Orientation="Horizontal"
+                                                        Spacing="0">
+                                                    <ImageButton
+                                                        Padding="7"
+                                                        BackgroundColor="Transparent"
+                                                        HeightRequest="40"
+                                                        Source="pdf"
+                                                        VerticalOptions="Start"
+                                                        WidthRequest="40"/>
+                                                    <Label
+                                                        FontFamily="OpenSansRegular"
+                                                        FontSize="{OnPlatform Android='16',
+                                                                              iOS='20'}"
+                                                        HorizontalOptions="StartAndExpand"
+                                                        LineBreakMode="TailTruncation"
+                                                        MaxLines="1"
+                                                        Text="{Binding originalFileName}"
+                                                        TextColor="Black"
+                                                        VerticalOptions="Center"/>
+                                                    <ImageButton
+                                                        Padding="5"
+                                                        BackgroundColor="Transparent"
+                                                        BindingContext="{Binding Source={x:Reference UserGuideList}, Path=BindingContext}"
+                                                        Command="{Binding ViewUserGuidePDFCommand}"
+                                                        CommandParameter="{Binding Source={x:Reference lstUserGuideItem}, Path=BindingContext}"
+                                                        HeightRequest="40"
+                                                        HorizontalOptions="End"
+                                                        Source="eye.png"
+                                                        VerticalOptions="Center"
+                                                        WidthRequest="40"/>
+
+                                                    <ImageButton
+                                                        Padding="7"
+                                                        BackgroundColor="Transparent"
+                                                        BindingContext="{Binding Source={x:Reference UserGuideList}, Path=BindingContext}"
+                                                        Command="{Binding DownloadUserGuideCommand}"
+                                                        CommandParameter="{Binding Source={x:Reference lstUserGuideItem}, Path=BindingContext}"
+                                                        HeightRequest="40"
+                                                        HorizontalOptions="End"
+                                                        Source="download"
+                                                        VerticalOptions="Center"
+                                                        WidthRequest="40"/>
+
+                                                    <ImageButton
+                                                        Padding="6"
+                                                        BackgroundColor="Transparent"
+                                                        BindingContext="{Binding Source={x:Reference UserGuideList}, Path=BindingContext}"
+                                                        Command="{Binding RemoveUserGuideCommand}"
+                                                        CommandParameter="{Binding Source={x:Reference lstUserGuideItem}, Path=BindingContext}"
+                                                        HeightRequest="40"
+                                                        HorizontalOptions="End"
+                                                        IsVisible="{Binding CanUploadUserGuide}"
+                                                        Source="delete.png"
+                                                        VerticalOptions="Center"
+                                                        WidthRequest="40"/>
+
+
+                                                </StackLayout>
+                                            </Frame>
+                                        </Grid>
+                                    </ViewCell>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+
+                        <Button
+                            Grid.Row="2"
+                            Padding="20,0,20,0"
+                            BackgroundColor="#3D7CCA"
+                            Command="{Binding UploadUserGuideCommand}"
+                            CornerRadius="{OnPlatform iOS='22',
+                                                      Android='28'}"
+                            FontAttributes="Bold"
+                            FontFamily="OpenSansBold"
+                            FontSize="17"
+                            HeightRequest="40"
+                            HorizontalOptions="Center"
+                            IsVisible="{Binding CanUploadUserGuide}"
+                            Text="Upload"
+                            TextColor="White"
+                            TextTransform="None"
+                            VerticalOptions="End"
+                            WidthRequest="200"/>
+                    </Grid>
+
+                    <Grid IsVisible="{Binding SelectedTab, Converter={StaticResource SelectedTabVisibilityConverter}, ConverterParameter=Feedback}">
+                        <Grid
+                            IsVisible="{Binding CanAddFeedback, Converter={StaticResource InverseBoolConverter}}"
+                            RowDefinitions="Auto,*"
+                            RowSpacing="20"
+                            VerticalOptions="FillAndExpand">
+
+                            <Label
+                                Grid.Row="0"
+                                FontFamily="OpenSansRegular"
+                                FontSize="{OnPlatform Android='19',
+                                                      iOS='20'}"
+                                HorizontalOptions="StartAndExpand"
+                                Text="Customer Feedback"
+                                TextColor="Black"
+                                VerticalOptions="Center"/>
+
+
+                            <ListView
+                                x:Name="FeedbackList"
+                                Grid.Row="1"
+                                BackgroundColor="Transparent"
+                                HasUnevenRows="True"
+                                ItemsSource="{Binding AllFeedbacks}"
+                                SelectionMode="None"
+                                SeparatorVisibility="None">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <ViewCell>
+                                            <Grid>
+                                                <Frame
+                                                    x:Name="lstFeedbackItem"
+                                                    Margin="0,10,2,10"
+                                                    Padding="10"
+                                                    BorderColor="#3D7CCA"
+                                                    CornerRadius="10"
+                                                    HasShadow="False">
+                                                    <Grid ColumnDefinitions="*,Auto">
+                                                        <StackLayout HorizontalOptions="FillAndExpand">
+                                                            <Label
+                                                                FontFamily="OpenSansRegular"
+                                                                FontSize="{OnPlatform Android='16',
+                                                                                      iOS='20'}"
+                                                                HorizontalOptions="StartAndExpand"
+                                                                LineBreakMode="CharacterWrap"
+                                                                MaxLines="2"
+                                                                Text="{Binding location}"
+                                                                TextColor="Black"
+                                                                VerticalOptions="Center"/>
+                                                            <Label
+                                                                FontFamily="OpenSansRegular"
+                                                                FontSize="{OnPlatform Android='14',
+                                                                                      iOS='18'}"
+                                                                HorizontalOptions="StartAndExpand"
+                                                                Text="{Binding customer}"
+                                                                TextColor="Black"
+                                                                VerticalOptions="Center"/>
+                                                            <Label
+                                                                FontFamily="OpenSansRegular"
+                                                                FontSize="{OnPlatform Android='12',
+                                                                                      iOS='14'}"
+                                                                HorizontalOptions="StartAndExpand"
+                                                                Text="{Binding description}"
+                                                                TextColor="Black"
+                                                                VerticalOptions="Center"/>
+                                                        </StackLayout>
+                                                        <Label
+                                                            Grid.Column="1"
+                                                            FontFamily="OpenSansRegular"
+                                                            FontSize="{OnPlatform Android='10',
+                                                                                  iOS='12'}"
+                                                            HorizontalOptions="EndAndExpand"
+                                                            Text="{Binding createdDate, StringFormat='{0:MM/dd/yyyy}'}"
+                                                            TextColor="Black"
+                                                            VerticalOptions="Start"/>
+                                                    </Grid>
+                                                </Frame>
+                                            </Grid>
+                                        </ViewCell>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </Grid>
+
+                        <Grid
+                            IsVisible="{Binding CanAddFeedback}"
+                            RowDefinitions="Auto,*"
+                            RowSpacing="20"
+                            VerticalOptions="FillAndExpand">
+                            <Label
+                                Grid.Row="0"
+                                FontFamily="OpenSansRegular"
+                                FontSize="{OnPlatform Android='19',
+                                                      iOS='20'}"
+                                HorizontalOptions="StartAndExpand"
+                                Text="Please share your feedback with us. (if any)"
+                                TextColor="Black"
+                                VerticalOptions="Center"/>
+                            <Grid
+                                Grid.Row="1"
+                                RowDefinitions="200,auto"
+                                RowSpacing="15">
+                                <Frame
+                                    Grid.Row="0"
+                                    BorderColor="#8FABC9"
+                                    HasShadow="False"
+                                    HorizontalOptions="FillAndExpand"
+                                    Style="{StaticResource EntryFrameStyle}">
+                                    <controls:CustomEntry
+                                        x:Name="txtFeedback"
+                                        Margin="5,0,0,0"
+                                        FontFamily="OpenSansRegular"
+                                        FontSize="{OnPlatform Android='16',
+                                                              iOS='15'}"
+                                        HeightRequest="200"
+                                        HorizontalOptions="FillAndExpand"
+                                        PlaceholderColor="#8FABC9"
+                                        Text="{Binding CustomerFeedback}"
+                                        TextColor="#444444"
+                                        VerticalOptions="FillAndExpand"
+                                        VerticalTextAlignment="Start"/>
+
+                                </Frame>
+                                <Button
+                                    Grid.Row="1"
+                                    Padding="20,0,20,0"
+                                    BackgroundColor="#3D7CCA"
+                                    Command="{Binding SubmitFeedbackCommand}"
+                                    CornerRadius="30"
+                                    FontAttributes="Bold"
+                                    FontFamily="OpenSansBold"
+                                    FontSize="17"
+                                    HeightRequest="45"
+                                    HorizontalOptions="Center"
+                                    Text="Submit"
+                                    TextColor="White"
+                                    TextTransform="None"
+                                    VerticalOptions="End"
+                                    WidthRequest="200"/>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+
+
+                    <Grid IsVisible="{Binding SelectedTab, Converter={StaticResource SelectedTabVisibilityConverter}, ConverterParameter=Support}">
+                        <!--<Frame CornerRadius="10" Padding="10" HasShadow="False" BorderColor="#3D7CCA">-->
+                        <Grid RowDefinitions="auto,*">
+                            <Label
+                                Grid.Row="0"
+                                FontFamily="OpenSansMedium"
+                                FontSize="{OnPlatform Android='19',
+                                                      iOS='20'}"
+                                HorizontalOptions="CenterAndExpand"
+                                Text="Quilt Tracker Support Ticket"
+                                TextColor="Black"
+                                VerticalOptions="Center"/>
+                            <ScrollView Grid.Row="1"
+                                    VerticalScrollBarVisibility="Never">
+                                <StackLayout Spacing="10"
+                                        VerticalOptions="FillAndExpand">
+                                    <!--<Label Grid.Row="0" Text="Project" TextColor="Black" FontSize="{OnPlatform Android='16',iOS='17'}" VerticalOptions="Center" HorizontalOptions="StartAndExpand" FontFamily="OpenSansRegular"/>-->
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        Style="{StaticResource EntryFrameStyle}">
+                                        <controls:CustomEntry
+                                            Margin="5,0,0,0"
+                                            FontFamily="OpenSansRegular"
+                                            FontSize="{OnPlatform Android='16',
+                                                                  iOS='15'}"
+                                            HorizontalOptions="FillAndExpand"
+                                            Placeholder="Project"
+                                            PlaceholderColor="#8FABC9"
+                                            Text="{Binding Project}"
+                                            TextColor="#444444"
+                                            VerticalOptions="FillAndExpand"/>
+                                    </Frame>
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        Style="{StaticResource OnBardingEntryFrameStyle}"
+                                        VerticalOptions="Start">
+                                        <Grid ColumnDefinitions="*,auto">
+                                            <controls:CustomPicker
+                                                x:Name="issuePicker"
+                                                Title="Issue Type"
+                                                Grid.Column="0"
+                                                BorderColor="Transparent"
+                                                FontFamily="OpenSansRegular"
+                                                FontSize="{OnPlatform Android='16',
+                                                                      iOS='15'}"
+                                                Image="drop_down"
+                                                ItemDisplayBinding="{Binding name}"
+                                                ItemsSource="{Binding IssueTypes}"
+                                                SelectedItem="{Binding SelectedIssue, Mode=TwoWay}"
+                                                TextColor="#444444"
+                                                TitleColor="#8FABC9"/>
+                                            <Image
+                                                Grid.Column="1"
+                                                ClassId="IssueTypes"
+                                                HeightRequest="25"
+                                                HorizontalOptions="End"
+                                                Source="drop_down.png"
+                                                VerticalOptions="Center">
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="DropDown_Tapped"/>
+                                                </Image.GestureRecognizers>
+                                            </Image>
+                                        </Grid>
+                                    </Frame>
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        Style="{StaticResource EntryFrameStyle}">
+                                        <Grid>
+                                            <Label
+                                                x:Name="SummaryEditorPlaceholder"
+                                                FontFamily="OpenSansRegular"
+                                                FontSize="{OnPlatform Android='16',
+                                                                      iOS='15'}"
+                                                IsVisible="False"
+                                                Text="Summary of the Issue"
+                                                TextColor="#8FABC9"/>
+                                            <controls:CustomEditor
+                                                x:Name="SummaryEditor"
+                                                AutoSize="TextChanges"
+                                                BackgroundColor="Transparent"
+                                                Focused="CustomEditor_Focused"
+                                                FontFamily="OpenSansRegular"
+                                                FontSize="{OnPlatform Android='16',
+                                                                      iOS='15'}"
+                                                HorizontalOptions="FillAndExpand"
+                                                MaxLength="100"
+                                                Placeholder="Summary of the Issue"
+                                                PlaceholderColor="#8FABC9"
+                                                Text="{Binding SummaryOfIssue}"
+                                                TextColor="#444444"
+                                                Unfocused="CustomEditor_Unfocused"
+                                                VerticalOptions="FillAndExpand"/>
+
+                                        </Grid>
+                                    </Frame>
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        Style="{StaticResource EntryFrameStyle}">
+                                        <Grid>
+                                            <controls:CustomPicker
+                                                x:Name="severityPicker"
+                                                Title="Severity"
+                                                BorderColor="Transparent"
+                                                FontFamily="OpenSansRegular"
+                                                FontSize="{OnPlatform Android='16',
+                                                                      iOS='15'}"
+                                                Image="drop_down"
+                                                ItemDisplayBinding="{Binding name}"
+                                                ItemsSource="{Binding Severities}"
+                                                SelectedItem="{Binding SelectedSeverity, Mode=TwoWay}"
+                                                TextColor="#444444"
+                                                TitleColor="#8FABC9"/>
+                                            <Image
+                                                ClassId="Severities"
+                                                HeightRequest="25"
+                                                HorizontalOptions="End"
+                                                Source="drop_down.png"
+                                                VerticalOptions="Center">
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="DropDown_Tapped"/>
+                                                </Image.GestureRecognizers>
+                                            </Image>
+                                        </Grid>
+                                    </Frame>
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        Style="{StaticResource EntryFrameStyle}">
+                                        <controls:CustomEntry
+                                            FontFamily="OpenSansRegular"
+                                            FontSize="{OnPlatform Android='16',
+                                                                  iOS='15'}"
+                                            HorizontalOptions="FillAndExpand"
+                                            MaxLength="500"
+                                            Placeholder="Description"
+                                            PlaceholderColor="#8FABC9"
+                                            Text="{Binding Description}"
+                                            TextColor="#444444"
+                                            VerticalOptions="FillAndExpand"/>
+                                    </Frame>
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        Style="{StaticResource EntryFrameStyle}">
+                                        <Grid>
+                                            <controls:CustomPicker
+                                                x:Name="appModePicker"
+                                                Title="Application Mode"
+                                                BorderColor="Transparent"
+                                                FontFamily="OpenSansRegular"
+                                                FontSize="{OnPlatform Android='16',
+                                                                      iOS='15'}"
+                                                Image="drop_down"
+                                                ItemDisplayBinding="{Binding name}"
+                                                ItemsSource="{Binding AppModes}"
+                                                SelectedItem="{Binding SelectedAppMode, Mode=TwoWay}"
+                                                TextColor="#444444"
+                                                TitleColor="#8FABC9"/>
+                                            <Image
+                                                ClassId="AppModes"
+                                                HeightRequest="25"
+                                                HorizontalOptions="End"
+                                                Source="drop_down.png"
+                                                VerticalOptions="Center">
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="DropDown_Tapped"/>
+                                                </Image.GestureRecognizers>
+                                            </Image>
+                                        </Grid>
+                                    </Frame>
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        IsVisible="false"
+                                        Style="{StaticResource EntryFrameStyle}">
+                                        <Frame.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding SelectedAppMode.name}"
+                                                TargetType="Frame"
+                                                Value="Web">
+                                                <Setter Property="IsVisible"
+                                                        Value="True"/>
+                                            </DataTrigger>
+                                        </Frame.Triggers>
+                                        <Grid>
+                                            <controls:CustomPicker
+                                                x:Name="browserPicker"
+                                                Title="Browser Used"
+                                                BorderColor="Transparent"
+                                                FontFamily="OpenSansRegular"
+                                                FontSize="{OnPlatform Android='16',
+                                                                      iOS='15'}"
+                                                Image="drop_down"
+                                                ItemDisplayBinding="{Binding name}"
+                                                ItemsSource="{Binding Browsers}"
+                                                SelectedItem="{Binding SelectedBrowser, Mode=TwoWay}"
+                                                TextColor="#444444"
+                                                TitleColor="#8FABC9"/>
+                                            <Image
+                                                ClassId="Browsers"
+                                                HeightRequest="25"
+                                                HorizontalOptions="End"
+                                                Source="drop_down.png"
+                                                VerticalOptions="Center">
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="DropDown_Tapped"/>
+                                                </Image.GestureRecognizers>
+                                            </Image>
+                                        </Grid>
+                                    </Frame>
+
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        IsVisible="false"
+                                        Style="{StaticResource EntryFrameStyle}">
+                                        <Frame.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding SelectedBrowser.name}"
+                                                TargetType="Frame"
+                                                Value="Other">
+                                                <Setter Property="IsVisible"
+                                                        Value="True"/>
+                                            </DataTrigger>
+                                        </Frame.Triggers>
+                                        <controls:CustomEntry
+                                            FontFamily="OpenSansRegular"
+                                            FontSize="{OnPlatform Android='16',
+                                                                  iOS='15'}"
+                                            HorizontalOptions="FillAndExpand"
+                                            Placeholder="Other Browser"
+                                            PlaceholderColor="#8FABC9"
+                                            Text="{Binding OtherBrowser}"
+                                            TextColor="#444444"
+                                            VerticalOptions="FillAndExpand"/>
+                                    </Frame>
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        IsVisible="false"
+                                        Style="{StaticResource EntryFrameStyle}">
+                                        <Frame.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding SelectedAppMode.name}"
+                                                TargetType="Frame"
+                                                Value="Mobile">
+                                                <Setter Property="IsVisible"
+                                                        Value="True"/>
+                                            </DataTrigger>
+                                        </Frame.Triggers>
+                                        <Grid>
+                                            <controls:CustomPicker
+                                                x:Name="mobilePlatformPicker"
+                                                Title="Mobile Platform"
+                                                BorderColor="Transparent"
+                                                FontFamily="OpenSansRegular"
+                                                FontSize="{OnPlatform Android='16',
+                                                                      iOS='15'}"
+                                                Image="drop_down"
+                                                ItemDisplayBinding="{Binding name}"
+                                                ItemsSource="{Binding MobilePlatforms}"
+                                                SelectedItem="{Binding SelectedMobilePlatform, Mode=TwoWay}"
+                                                TextColor="#444444"
+                                                TitleColor="#8FABC9"/>
+                                            <Image
+                                                ClassId="MobilePlatforms"
+                                                HeightRequest="25"
+                                                HorizontalOptions="End"
+                                                Source="drop_down.png"
+                                                VerticalOptions="Center">
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="DropDown_Tapped"/>
+                                                </Image.GestureRecognizers>
+                                            </Image>
+                                        </Grid>
+                                    </Frame>
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        Style="{StaticResource EntryFrameStyle}">
+                                        <controls:CustomEntry
+                                            FontFamily="OpenSansRegular"
+                                            FontSize="{OnPlatform Android='16',
+                                                                  iOS='15'}"
+                                            HorizontalOptions="FillAndExpand"
+                                            Keyboard="Telephone"
+                                            MaxLength="10"
+                                            Placeholder="Contact Number"
+                                            PlaceholderColor="#8FABC9"
+                                            Text="{Binding ContactNumber}"
+                                            TextColor="#444444"
+                                            VerticalOptions="FillAndExpand"
+                                            x:Name="contactNumberEntry"/>
+                                    </Frame>
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        Style="{StaticResource EntryFrameStyle}">
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label
+                                                x:Name="EntryDatePicker"
+                                                FontSize="{OnPlatform Android='16',
+                                                                      iOS='15'}"
+                                                HorizontalOptions="FillAndExpand"
+                                                Text="{Binding Source={x:Static system:DateTime.Now}, StringFormat='{0:MM/dd/yyyy}'}"
+                                                TextColor="#444444"
+                                                VerticalTextAlignment="Center"/>
+                                            <DatePicker
+                                                x:Name="datePicker"
+                                                IsVisible="false"
+                                                Unfocused="DatePicker_Unfocused"/>
+                                            <Image
+                                                BackgroundColor="Transparent"
+                                                HorizontalOptions="End"
+                                                Source="drop_down.png"
+                                                    HeightRequest="25">
+
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
+                                                </Image.GestureRecognizers>
+                                            </Image>
+                                        </StackLayout>
+                                        <Frame.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
+                                        </Frame.GestureRecognizers>
+                                    </Frame>
+
+                                    <Frame
+                                        BorderColor="#8FABC9"
+                                        HasShadow="False"
+                                        HorizontalOptions="FillAndExpand"
+                                        IsVisible="{Binding SelectedSupportTicketFilename, Converter={StaticResource StringToBoolConverter}}"
+                                        Style="{StaticResource EntryFrameStyle}">
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label
+                                                Margin="0,0,4,0"
+                                                FontSize="{OnPlatform Android='16',
+                                                                      iOS='15'}"
+                                                HorizontalOptions="FillAndExpand"
+                                                LineBreakMode="TailTruncation"
+                                                MaxLines="2"
+                                                Text="{Binding SelectedSupportTicketFilename}"
+                                                TextColor="#444444"
+                                                VerticalTextAlignment="Center"/>
+                                            <Image
+                                                BackgroundColor="Transparent"
+                                                HeightRequest="24"
+                                                HorizontalOptions="End"
+                                                Source="delete.png">
+                                                <Image.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding RemoveFileCommand}"/>
+                                                </Image.GestureRecognizers>
+                                            </Image>
+                                        </StackLayout>
+                                        <Frame.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding RemoveFileCommand}"/>
+                                        </Frame.GestureRecognizers>
+                                    </Frame>
+                                    <Button
+                                        Padding="20,0,20,0"
+                                        BackgroundColor="#3D7CCA"
+                                        Command="{Binding SelectFileForSupportTicketCommand}"
+                                        CornerRadius="{OnPlatform iOS='22',
+                                                                  Android='28'}"
+                                        FontAttributes="Bold"
+                                        FontFamily="OpenSansBold"
+                                        FontSize="17"
+                                        HeightRequest="45"
+                                        HorizontalOptions="Center"
+                                        Text="Select File"
+                                        TextColor="White"
+                                        TextTransform="None"
+                                        VerticalOptions="End"
+                                        WidthRequest="200"/>
+
+                                    <StackLayout Orientation="Horizontal"
+                                            Spacing="10">
+                                        <Button
+                                            Padding="20,0,20,0"
+                                            BackgroundColor="#3D7CCA"
+                                            Command="{Binding SubmitSupportCommand}"
+                                            CornerRadius="{OnPlatform iOS='22',
+                                                                      Android='28'}"
+                                            FontAttributes="Bold"
+                                            FontFamily="OpenSansBold"
+                                            FontSize="17"
+                                            HeightRequest="45"
+                                            HorizontalOptions="FillAndExpand"
+                                            Text="Submit"
+                                            TextColor="White"
+                                            TextTransform="None"
+                                            VerticalOptions="End"/>
+                                        <!--<Button Text="Cancel" TextColor="#8FABC9" BackgroundColor="White" HorizontalOptions="FillAndExpand" VerticalOptions="End" CornerRadius="{OnPlatform iOS='22', Android='28'}" Padding="20,0,20,0"  Command="{Binding AddFAQCommand}" FontFamily="OpenSansBold" TextTransform="None" FontSize="17" FontAttributes="Bold" BorderColor="#8FABC9" BorderWidth="1"/>-->
+                                    </StackLayout>
+                                </StackLayout>
+                            </ScrollView>
+                        </Grid>
+                    </Grid>
+
+
+                </Grid>
+
+
+
+            </Grid>
+
+
+            <customviews:CustomLoader IsVisible="{Binding IsBusy}"/>
+
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

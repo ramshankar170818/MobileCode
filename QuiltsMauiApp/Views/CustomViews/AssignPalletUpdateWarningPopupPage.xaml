@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pages:PopupPage
+    xmlns:pages="clr-namespace:RGPopup.Maui.Pages;assembly=RGPopup.Maui"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+    xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+    x:Class="QuiltsMobileApp.Views.CustomViews.AssignPalletUpdateWarningPopupPage"
+    CloseWhenBackgroundIsClicked="False"
+    BackgroundClickedCommand="{Binding ToggleUpdatePalletPopupCommand}" 
+    BackgroundClickedCommandParameter="{x:Reference UpdatePalletPopup}">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+
+    </ContentPage.Resources>
+    <Grid x:Name="UpdatePalletPopup" BackgroundColor= "#80444444" 
+                  
+                   VerticalOptions="FillAndExpand">
+               
+                      <Frame  CornerRadius="20" Margin="10" BackgroundColor="White"
+                              HasShadow="False" HorizontalOptions="FillAndExpand" 
+                              VerticalOptions="CenterAndExpand">
+                        <StackLayout Padding="{OnPlatform Android='20',iOS='0,0,0,0'}"
+                                     Spacing="15">
+                <ImageButton Source="group.png" Aspect="AspectFit" 
+                                         BackgroundColor="Transparent" 
+                                         HorizontalOptions="CenterAndExpand"  
+                                         VerticalOptions="Center"/>
+                            <Label HorizontalOptions="CenterAndExpand"
+                                   HorizontalTextAlignment="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="You have not chosen all of the quilts from the pallet(s)"
+                                              FontSize="{OnPlatform Android='14',iOS='14'}"
+                                              FontFamily="OpenSansRegular" TextColor="#444444"/>
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Text="Do you wish to update the pallet?" 
+                                   FontFamily="OpenSansSemiBold" TextColor="Black" 
+                                   FontSize="{OnPlatform Android='14',iOS='14'}"
+                                   HorizontalTextAlignment="Center" 
+                                   VerticalTextAlignment="Center" />
+                            <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                                <Button Text="No" TextTransform="None"
+                                        FontFamily="OpenSansBold" TextColor="#3D7CCA"
+                                        Style="{StaticResource HeaderButtonStyle}"
+                                        BackgroundColor="White"
+                                        BorderColor="#3D7CCA"
+                                        BorderWidth="1"
+                                        HorizontalOptions="CenterAndExpand"
+                                        Command="{Binding CancelPopupCommand}"/>
+
+                                <Button Text="Yes" TextTransform="None" 
+                                        TextColor="White" Style="{StaticResource HeaderButtonStyle}" 
+                                        HorizontalOptions="CenterAndExpand" VerticalOptions="EndAndExpand" 
+                                        Clicked="Button_Clicked"
+                                        BackgroundColor="{Binding IsUpdatePalletCode,Converter={x:StaticResource SelectedButtonColorConverter}}"/>
+
+                            </StackLayout>
+                        </StackLayout>
+                    </Frame>
+
+
+            </Grid>
+           
+</pages:PopupPage>

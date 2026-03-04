@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+             x:Class="QuiltsMobileApp.Views.ProfilePage"
+             NavigationPage.HasNavigationBar="False"
+             xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:CustomView="clr-namespace:QuiltsMobileApp.Views.CustomViews">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+
+        <Grid BackgroundColor="#F4F7FC">
+            <Grid RowDefinitions="Auto,Auto"
+                  RowSpacing="0"
+                  BackgroundColor="#F4F7FC"
+                  Margin="15,10,15,10">
+                <StackLayout Orientation="Horizontal"
+                             Grid.Row="0"
+                             VerticalOptions="Center"
+                             Margin="{StaticResource PageMarginNew}">
+
+                    <Label Text="My Profile"
+                           VerticalOptions="Center"
+                           Style="{StaticResource MainTitleStyle}"
+                           TextColor="#444444"
+                           HorizontalOptions="StartAndExpand" />
+                    <Label Text="..."
+                           FontFamily="OpenSansBold"
+                           Rotation="90"
+                           TextTransform="None"
+                           TextColor="#3D7CCA"
+                           FontSize="{OnPlatform Android='30',iOS='34'}"
+                           FontAttributes="Bold"
+                           HorizontalOptions="EndAndExpand">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding EditProfileThreeDotCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </StackLayout>
+                <StackLayout Grid.Row="1">
+                    <Frame 
+                           HasShadow="{OnPlatform Android='True',iOS='False'}"
+                           CornerRadius="{OnPlatform Android='15',iOS='14'}"
+                           HorizontalOptions="FillAndExpand">
+                        <!--xct:ShadowEffect.Color="{OnPlatform Android='#444444',iOS='#8FABC9'}"
+                        xct:ShadowEffect.Radius="{OnPlatform Android='8', iOS='5'}"
+                        xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                        xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='4'}"
+                        xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='4'}"-->
+                        <StackLayout  Spacing="15">
+                            <StackLayout Spacing="5">
+                                <Label  Text="Name"
+                                        FontFamily="OpenSansSemiBold"
+                                        FontSize="{OnPlatform Android='15',iOS='16'}"
+                                        TextColor="#8FABC9" />
+                                <Label>
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding User.firstName} "
+                                                  FontSize="{OnPlatform Android='16',iOS='17'}"
+                                                  TextColor="#444444"
+                                                  FontFamily="OpenSansSemiBold" />
+                                            <Span Text=" " />
+                                            <Span Text="{Binding User.lastName}"
+                                                  FontSize="{OnPlatform Android='16',iOS='17'}"
+                                                  TextColor="#444444"
+                                                  FontFamily="OpenSansSemiBold" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </StackLayout>
+                            <StackLayout Spacing="5">
+                                <Label  Text="Role"
+                                        FontFamily="OpenSansSemiBold"
+                                        FontSize="{OnPlatform Android='15',iOS='16'}"
+                                        TextColor="#8FABC9" />
+                                <Label  Text="{Binding UserRole}"
+                                        FontFamily="OpenSansSemiBold"
+                                        FontSize="{OnPlatform Android='16',iOS='17'}"
+                                        TextColor="#444444" />
+
+                            </StackLayout>
+                            <StackLayout Spacing="5">
+                                <Label  Text="Email Address"
+                                        FontFamily="OpenSansSemiBold"
+                                        FontSize="{OnPlatform Android='15',iOS='16'}"
+                                        TextColor="#8FABC9" />
+                                <Label  Text="{Binding User.email}"
+                                        FontFamily="OpenSansSemiBold"
+                                        FontSize="{OnPlatform Android='16',iOS='17'}"
+                                        TextColor="#444444" />
+
+                            </StackLayout>
+
+                            <StackLayout Spacing="5"
+                                         IsVisible="{Binding IsLocationVisible}">
+                                <Label  Text="Location"
+                                        FontFamily="OpenSansSemiBold"
+                                        FontSize="{OnPlatform Android='15',iOS='16'}"
+                                        TextColor="#8FABC9" />
+                                <Label  Text="{Binding Location}"
+                                        FontFamily="OpenSansSemiBold"
+                                        FontSize="{OnPlatform Android='16',iOS='17'}"
+                                        TextColor="#444444" />
+
+                            </StackLayout>
+                            <StackLayout Spacing="5">
+                                <Label  Text="Mobile Number"
+                                        FontSize="{OnPlatform Android='15',iOS='16'}"
+                                        FontFamily="OpenSansSemiBold"
+                                        TextColor="#8FABC9" />
+                                <Label  Text="{Binding User.phoneNumber}"
+                                        FontFamily="OpenSansSemiBold"
+                                        FontSize="{OnPlatform Android='16',iOS='16'}"
+                                        TextColor="#444444" />
+
+                            </StackLayout>
+                        </StackLayout>
+                    </Frame>
+
+                </StackLayout>
+
+            </Grid>
+
+            <Grid BackgroundColor="Transparent"
+                  Opacity=".97"
+                  IsVisible="{Binding IsEditPopupbupVisible}"
+                  Grid.RowSpan="1"
+                  VerticalOptions="FillAndExpand">
+                <ContentView>
+                    <ContentView.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding TogglePopupCommand}" />
+                    </ContentView.GestureRecognizers>
+                </ContentView>
+                <StackLayout VerticalOptions="StartAndExpand"
+                             Margin="{OnPlatform Android='0,20,25,0',iOS='0,55,25,0'}"
+                             HorizontalOptions="EndAndExpand">
+
+                    <Frame CornerRadius="{OnPlatform Android='15',iOS='14'}"
+                          
+                           HasShadow="{OnPlatform Android='True',iOS='False'}"
+                           Padding="0">
+                        <!--xct:ShadowEffect.Color="{OnPlatform Android='#444444',iOS='#8FABC9'}"
+                        xct:ShadowEffect.Radius="{OnPlatform Android='8', iOS='5'}"
+                        xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                        xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='4'}"
+                        xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='4'}"-->
+                        <StackLayout Margin="0,5,0,5">
+                            <StackLayout Orientation="Horizontal"
+                                         Margin="10"
+                                         VerticalOptions="CenterAndExpand">
+                                <Image Source="Edit" />
+                                <Label Text="Edit profile"
+                                       VerticalTextAlignment="Center"
+                                       FontFamily="OpenSansSemiBold"
+                                       TextColor="#444444"
+                                       BackgroundColor="White"
+                                       FontSize="{OnPlatform Android='16',iOS='17'}" />
+                                <StackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding GoToEditProfilePageCommand}" />
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+                            <BoxView BackgroundColor="#CFE3F6"
+                                     VerticalOptions="Center"
+                                     HorizontalOptions="FillAndExpand"
+                                     HeightRequest="1" />
+                            <StackLayout Orientation="Horizontal"
+                                         Margin="10"
+                                         VerticalOptions="CenterAndExpand">
+                                <Image Source="Password" />
+                                <Label Text="Change Password"
+                                       VerticalTextAlignment="Center"
+                                       FontFamily="OpenSansSemiBold"
+                                       TextColor="#444444"
+                                       BackgroundColor="White"
+                                       FontSize="{OnPlatform Android='16',iOS='17'}" />
+                                <StackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding GoToChangePasswordPageCommand}" />
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+                            <BoxView BackgroundColor="#CFE3F6"
+                                     VerticalOptions="Center"
+                                     HorizontalOptions="FillAndExpand"
+                                     HeightRequest="1" />
+
+                            <StackLayout Orientation="Horizontal"
+                                         Margin="10"
+                                         VerticalOptions="CenterAndExpand">
+                                <Image Source="logout" />
+                                <Label Text="Logout"
+                                       VerticalTextAlignment="Center"
+                                       FontFamily="OpenSansSemiBold"
+                                       TextColor="#444444"
+                                       BackgroundColor="White"
+                                       FontSize="{OnPlatform Android='16',iOS='17'}" />
+                                <StackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding LogoutPopupCommand}" />
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+
+                            <BoxView BackgroundColor="#CFE3F6"
+                                     VerticalOptions="Center"
+                                     HorizontalOptions="FillAndExpand"
+                                     HeightRequest="1" />
+
+                            <StackLayout Orientation="Horizontal"
+                                         Margin="10"
+                                         VerticalOptions="CenterAndExpand">
+                                <Image Source="Help" HeightRequest="25"/>
+                                <Label Text="Help"
+                                       VerticalTextAlignment="Center"
+                                       FontFamily="OpenSansSemiBold"
+                                       TextColor="#444444"
+                                       BackgroundColor="White"
+                                       FontSize="{OnPlatform Android='16',iOS='17'}" />
+                                <StackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding HelpCommand}" />
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+                        </StackLayout>
+                    </Frame>
+                </StackLayout>
+            </Grid>
+
+            <Frame HasShadow="False"
+                   Padding="12"
+                   BackgroundColor="White"
+                   CornerRadius="10"
+                   IsVisible="{Binding NoInternetConnected}"
+                   Margin="0,0,0,20"
+                   VerticalOptions="End"
+                   HorizontalOptions="CenterAndExpand"
+                   >
+                <!--xct:ShadowEffect.Color="#3D7CCA"
+                xct:ShadowEffect.OffsetY="4"
+                xct:ShadowEffect.Radius="4"-->
+                <Label Text="No internet access!!"
+                       TextColor="#000000"
+                       FontFamily="OpenSansRegular"
+                       FontSize="14" />
+            </Frame>
+
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+        </Grid>
+
+    </ContentPage.Content>
+
+</ContentPage>

@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QuiltsMobileApp.Views.AssignAndSaveQuiltPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:CustomView="clr-namespace:QuiltsMobileApp.Views.CustomViews"
+    xmlns:converters="clr-namespace:QuiltsMobileApp.Converters"
+    xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <converters:SelectedButtonColorConverter x:Key="SelectedButtonColorConverter" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <Grid BackgroundColor="#F4F7FC">
+            <Grid
+                Padding="{StaticResource PagePadding}"
+                BackgroundColor="#F4F7FC"
+                RowDefinitions="Auto,*"
+                RowSpacing="0">
+                <StackLayout
+                    Grid.Row="0"
+                    Margin="{StaticResource PageMarginNew}"
+                    Orientation="Horizontal"
+                    Spacing="0"
+                    VerticalOptions="Center">
+                    <ImageButton
+                        BackgroundColor="Transparent"
+                        Command="{Binding BackButtonCommand}"
+                        HeightRequest="32"
+                        Source="back.png" />
+                    <Label
+                        FontFamily="Open Sans"
+                        Style="{StaticResource MainTitleStyle}"
+                        Text="Assign Quilts"
+                        TextColor="#444444"
+                        VerticalTextAlignment="Center" />
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+                    </StackLayout.GestureRecognizers>
+                </StackLayout>
+                <StackLayout Grid.Row="1">
+                    <ScrollView HorizontalScrollBarVisibility="Never" VerticalScrollBarVisibility="Never">
+                        <StackLayout Spacing="15" VerticalOptions="FillAndExpand">
+                            <Frame
+                                BorderColor="#8FABC9"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                Style="{StaticResource OnBardingEntryFrameStyle}"
+                                VerticalOptions="FillAndExpand">
+                                <Label
+                                    FontFamily="OpenSansSemiBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='14'}"
+                                    HorizontalOptions="Start"
+                                    Text="{Binding CustomerName}"
+                                    TextColor="#444444"
+                                    VerticalOptions="CenterAndExpand" />
+                            </Frame>
+
+                            <Frame
+                                BorderColor="#8FABC9"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                Style="{StaticResource EntryFrameStyle}"
+                                VerticalOptions="FillAndExpand">
+                                <Label
+                                    Margin="5,0,0,0"
+                                    FontFamily="OpenSansSemiBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='14'}"
+                                    HorizontalOptions="StartAndExpand"
+                                    Text="{Binding CustomerNumber}"
+                                    TextColor="#444444"
+                                    VerticalOptions="CenterAndExpand" />
+                            </Frame>
+
+                            <Frame
+                                BorderColor="#8FABC9"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                Style="{StaticResource OnBardingEntryFrameStyle}">
+                                <Label
+                                    FontFamily="OpenSansSemiBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='14'}"
+                                    HorizontalOptions="Start"
+                                    Text="{Binding OrderNumber}"
+                                    TextColor="#444444"
+                                    VerticalOptions="CenterAndExpand" />
+                            </Frame>
+
+                            <Frame
+                                BorderColor="#8FABC9"
+                                HasShadow="False"
+                                HorizontalOptions="FillAndExpand"
+                                IsVisible="{Binding IsLocationInfoVisible}"
+                                Style="{StaticResource EntryFrameStyle}"
+                                VerticalOptions="FillAndExpand">
+                                <Label
+                                    Margin="5,0,0,0"
+                                    FontFamily="OpenSansSemiBold"
+                                    FontSize="{OnPlatform Android='16',
+                                                          iOS='15'}"
+                                    HorizontalOptions="StartAndExpand"
+                                    Text="{Binding ShipToLocationDetails.shipToLocation}"
+                                    TextColor="#444444"
+                                    VerticalOptions="CenterAndExpand" />
+                            </Frame>
+
+                            <StackLayout
+                                BackgroundColor="#F4F7FC"
+                                HorizontalOptions="FillAndExpand"
+                                IsVisible="{Binding IsOrderinfoVisible}"
+                                VerticalOptions="FillAndExpand">
+                                <CollectionView
+                                    x:Name="ordrinfolist"
+                                    EmptyView="No info available"
+                                    HeightRequest="{Binding OrderInfoRowHeight}"
+                                    ItemSizingStrategy="MeasureFirstItem"
+                                    ItemsSource="{Binding QuiltTypeListForOrder}"
+                                    VerticalScrollBarVisibility="Always">
+                                    <CollectionView.Header>
+                                        <StackLayout Spacing="10">
+                                            <Label
+                                                x:Name="HeaderLabel"
+                                                FontFamily="OpenSansBold"
+                                                FontSize="{OnPlatform Android='18',
+                                                                      iOS='16'}"
+                                                HorizontalTextAlignment="Center"
+                                                Text="Order Info"
+                                                TextColor="#444444" />
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width=".9*" />
+                                                    <ColumnDefinition Width=".9*" />
+                                                    <ColumnDefinition Width="1.2*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Label
+                                                    Grid.Column="0"
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="{OnPlatform Android='16',
+                                                                          iOS='14'}"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="Part Number"
+                                                    TextColor="#444444" />
+                                                <Label
+                                                    Grid.Column="1"
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="{OnPlatform Android='16',
+                                                                          iOS='14'}"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="Quilts Order"
+                                                    TextColor="#444444" />
+                                                <Label
+                                                    Grid.Column="2"
+                                                    FontFamily="OpenSansSemiBold"
+                                                    FontSize="{OnPlatform Android='16',
+                                                                          iOS='14'}"
+                                                    HorizontalTextAlignment="Center"
+                                                    Text="Quilts Remaining"
+                                                    TextColor="#444444" />
+                                            </Grid>
+                                            <BoxView
+                                                BackgroundColor="#C1C1C1"
+                                                HeightRequest=".7"
+                                                HorizontalOptions="FillAndExpand"
+                                                VerticalOptions="Center" />
+                                        </StackLayout>
+                                    </CollectionView.Header>
+                                    <CollectionView.ItemsLayout>
+                                        <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                                    </CollectionView.ItemsLayout>
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackLayout BackgroundColor="Transparent">
+                                                <Grid HorizontalOptions="CenterAndExpand">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width=".9*" />
+                                                        <ColumnDefinition Width=".9*" />
+                                                        <ColumnDefinition Width="1.2*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <Label
+                                                        Grid.Row="0"
+                                                        Grid.Column="0"
+                                                        FontFamily="OpenSansMedium"
+                                                        FontSize="{OnPlatform Android='16',
+                                                                              iOS='14'}"
+                                                        HorizontalTextAlignment="Center"
+                                                        Text="{Binding partNumber}"
+                                                        TextColor="#444444" />
+                                                    <Label
+                                                        Grid.Row="0"
+                                                        Grid.Column="1"
+                                                        FontFamily="OpenSansMedium"
+                                                        FontSize="{OnPlatform Android='16',
+                                                                              iOS='14'}"
+                                                        HorizontalTextAlignment="Center"
+                                                        Text="{Binding totalQuiltsOrdered}"
+                                                        TextColor="#444444" />
+                                                    <Label
+                                                        Grid.Row="0"
+                                                        Grid.Column="2"
+                                                        FontFamily="OpenSansMedium"
+                                                        FontSize="{OnPlatform Android='16',
+                                                                              iOS='14'}"
+                                                        HorizontalTextAlignment="Center"
+                                                        Text="{Binding quiltsRemaining}"
+                                                        TextColor="#444444" />
+                                                    <BoxView
+                                                        Grid.Row="1"
+                                                        Grid.ColumnSpan="3"
+                                                        BackgroundColor="#C1C1C1"
+                                                        HeightRequest=".5"
+                                                        HorizontalOptions="FillAndExpand"
+                                                        IsVisible="{Binding Seperator}"
+                                                        VerticalOptions="Center" />
+                                                </Grid>
+                                            </StackLayout>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </StackLayout>
+                        </StackLayout>
+                    </ScrollView>
+                </StackLayout>
+                <StackLayout
+                    Grid.Row="1"
+                    Margin="0,0,0,20"
+                    Spacing="0"
+                    VerticalOptions="End">
+                    <Button
+                        Command="{Binding SaveAndAssignCommand}"
+                        Style="{StaticResource ScanQRCodeButtonStyle}"
+                        Text="Save &amp; Assign" />
+                    <!--
+                        xct:ShadowEffect.Color="#3D7CCA"
+                        xct:ShadowEffect.Radius="{OnPlatform Android='8', iOS='5'}"
+                        xct:ShadowEffect.Opacity="{OnPlatform Android='1',iOS='0.3'}"
+                        xct:ShadowEffect.OffsetX="{OnPlatform Android='0',iOS='2'}"
+                        xct:ShadowEffect.OffsetY="{OnPlatform Android='0', iOS='2'}"
+                    -->
+                    <Label
+                        FontFamily="OpenSansBold"
+                        FontSize="{OnPlatform Android='18',
+                                              iOS='16'}"
+                        HorizontalOptions="Center"
+                        Text="Save &amp; Ship"
+                        TextColor="#3D7CCA"
+                        VerticalOptions="End">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SaveAndShipCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </StackLayout>
+            </Grid>
+            <CustomView:CustomLoader IsVisible="{Binding IsBusy}" />
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
